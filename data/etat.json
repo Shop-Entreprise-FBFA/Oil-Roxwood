@@ -14894,6 +14894,13 @@
     "quantite": 500,
     "qui": "Stella Collins",
     "fact": 253228
+   },
+   {
+    "date": "2026-11-28",
+    "client": "LTD Roxwood",
+    "quantite": 250,
+    "qui": "Stella Collins",
+    "fact": 253233
    }
   ],
   "collection": [
@@ -17098,7 +17105,7 @@
     "rib": "20072",
     "tel": "982",
     "adresse": "Roxwood",
-    "lastCmd": "2026-11-14",
+    "lastCmd": "2026-11-28",
     "notes": [
      {
       "t": 1789651609747,
@@ -17488,8 +17495,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253233,
+  "compteur": 253234,
   "factures": [
+   {
+    "num": 253233,
+    "date": "2026-11-28",
+    "client": "LTD Roxwood",
+    "emetteur": "Stella Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD%",
+      "qte": 250,
+      "tva": 0,
+      "pu": 150,
+      "ht": 37500,
+      "ttc": 37500,
+      "desc": "bidons d'essence promo"
+     }
+    ],
+    "offert": 0,
+    "ht": 37500,
+    "ttc": 37500,
+    "poids": 500,
+    "statut": "attente",
+    "envoi": {
+     "t": 1795901539861,
+     "par": "Diego Herrera",
+     "statut": "en_cours",
+     "ordre": 1795901542276,
+     "rapport": ""
+    }
+   },
    {
     "num": 253232,
     "date": "2026-11-27",
@@ -66399,15 +66436,15 @@
    "sem": 46
   }
  },
- "_cid": "tfru2ljmorn",
- "_maj": 1795901532974,
- "_rev": "arxyuhj02e7-mx0xep16",
+ "_cid": "74kor2dxtfq",
+ "_maj": 1795901539862,
+ "_rev": "js401uu5ubo-mx0xetns",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1795883288930,
+  "fact": 1795901539862,
   "users": 1795867627837,
   "weeks": 1795655061205,
-  "sheets": 1795899124840,
+  "sheets": 1795901539253,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1795899161747,
@@ -66424,7 +66461,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795901532974,
+  "_tables": 1795901539834,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68560,13 +68597,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-28T21:32:20.154Z",
+  "maj": "2026-11-28T21:32:26.152Z",
   "semaine": 48,
   "totalBarils": 22138,
   "ca": 110690,
   "objectif": 375000,
   "effectif": 103,
-  "clientsServis": 215,
+  "clientsServis": 216,
   "theme": "",
   "top3": [
    {
@@ -75535,6 +75572,56 @@
     "id": 1795899163965,
     "statut": "fait",
     "rapport": "Rappel oral annoncé dans le ticket de zepekinio42_52858."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253233,
+     "salon": "1440251913601024062",
+     "reedition": false,
+     "facture": {
+      "num": 253233,
+      "date": "2026-11-28",
+      "client": "LTD Roxwood",
+      "emetteur": "Stella Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD%",
+        "qte": 250,
+        "tva": 0,
+        "pu": 150,
+        "ht": 37500,
+        "ttc": 37500,
+        "desc": "bidons d'essence promo"
+       }
+      ],
+      "offert": 0,
+      "ht": 37500,
+      "ttc": 37500,
+      "poids": 500,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "LTD Roxwood",
+      "rib": "20072",
+      "tel": "982",
+      "adresse": "Roxwood",
+      "lastCmd": "2026-11-28",
+      "notes": [
+       {
+        "t": 1789651609747,
+        "par": "Julio Collins",
+        "txt": "je suis parti leur parler et mon dit qu'il avait du stock",
+        "imgs": 0
+       }
+      ],
+      "type": "entreprise",
+      "salon": "1440251913601024062"
+     },
+     "par": "Diego Herrera"
+    },
+    "id": 1795901542276
    }
   ],
   "oilroxwood_coffres": [
