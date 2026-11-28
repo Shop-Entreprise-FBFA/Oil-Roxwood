@@ -16051,11 +16051,11 @@
     "nom": "Luc Rouza",
     "grade": "Raffineur Confirmé",
     "menus": true,
-    "boissons": false,
-    "bidons": false,
+    "boissons": true,
+    "bidons": true,
     "date": "2026-11-28",
     "don": "Emma Collins-rodriguez",
-    "permis": ""
+    "permis": "ok"
    },
    {
     "nom": "Darian Nguyen",
@@ -22840,6 +22840,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22863,14 +22871,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -66332,15 +66332,15 @@
    "sem": 46
   }
  },
- "_cid": "tfru2ljmorn",
- "_maj": 1795894331972,
- "_rev": "6ri5t3p5wp9-mx0t4apc",
+ "_cid": "5qgf52n90gw",
+ "_maj": 1795894353523,
+ "_rev": "nt32ncqbzc-mx0t4qqy",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795883288930,
   "users": 1795867627837,
   "weeks": 1795655061205,
-  "sheets": 1795894290123,
+  "sheets": 1795894353523,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1795883242247,
@@ -66357,7 +66357,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795894331972,
+  "_tables": 1795894352234,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68486,7 +68486,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-28T19:32:16.560Z",
+  "maj": "2026-11-28T19:32:37.354Z",
   "semaine": 48,
   "totalBarils": 22138,
   "ca": 110690,
