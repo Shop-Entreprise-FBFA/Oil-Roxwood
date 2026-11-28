@@ -16132,11 +16132,11 @@
     "nom": "Fred Berthier",
     "grade": "Raffineur",
     "menus": true,
-    "boissons": false,
-    "bidons": false,
+    "boissons": true,
+    "bidons": true,
     "date": "2026-11-28",
     "don": "Emma Collins-rodriguez",
-    "permis": ""
+    "permis": "ok"
    },
    {
     "nom": "Freddy Carlson",
@@ -22932,6 +22932,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22955,14 +22963,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -66449,15 +66449,15 @@
    "sem": 46
   }
  },
- "_cid": "tfru2ljmorn",
- "_maj": 1795905492988,
- "_rev": "5bx6wslmne6-mx0zri2w",
+ "_cid": "5qgf52n90gw",
+ "_maj": 1795905546703,
+ "_rev": "rzuvhs4kb-mx0zsnf6",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
   "users": 1795867627837,
   "weeks": 1795655061205,
-  "sheets": 1795905434865,
+  "sheets": 1795905546703,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1795905143568,
@@ -66474,7 +66474,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795905492988,
+  "_tables": 1795905545402,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68617,7 +68617,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-28T22:38:16.904Z",
+  "maj": "2026-11-28T22:39:10.482Z",
   "semaine": 48,
   "totalBarils": 22138,
   "ca": 110690,
