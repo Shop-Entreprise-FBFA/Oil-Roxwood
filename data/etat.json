@@ -22882,14 +22882,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22913,6 +22905,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -61920,6 +61920,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1795899163971,
+    "nom": "dagobert michel",
+    "discord": "1217280117923905538",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-11-28",
+    "motif": "abandon de vehicule",
+    "par": "Diego Herrera",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1795655121553,
     "nom": "Flavio Bellini",
     "discord": "410157854855528449",
@@ -63890,6 +63905,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1795899163430,
+    "u": "Diego Herrera",
+    "a": "Rappel oral · Conduite inappropriée — « abandon de vehicule »",
+    "nom": "dagobert michel",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1795899163971
+   },
    {
     "t": 1795655121170,
     "u": "Marco Bellini",
@@ -66374,9 +66399,9 @@
    "sem": 46
   }
  },
- "_cid": "ueh779g6pgh",
- "_maj": 1795899125559,
- "_rev": "4u7qhzlmn6y-mx0vzpgb",
+ "_cid": "74kor2dxtfq",
+ "_maj": 1795899161779,
+ "_rev": "gzwot7pbeq-mx0vztbf",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795883288930,
@@ -66385,7 +66410,7 @@
   "sheets": 1795899124840,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795899124840,
+  "journal": 1795899161747,
   "pending": 1795655061205,
   "prodDer": 1795895552165,
   "runners": 1795655061205,
@@ -66399,7 +66424,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795899099726,
+  "_tables": 1795899161779,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -66412,9 +66437,9 @@
   "_ventesIgnore": 1795655061205,
   "_avertVus": 1795655061205,
   "_signeVus": 1795899124840,
-  "sanctions": 1795655121941,
-  "historique": 1795655061205,
+  "sanctions": 1795899161747,
   "_sancFix1": 1795655061205,
+  "historique": 1795655061205,
   "_evtFix1": 1795655061205,
   "_stkFix1": 1795655061205,
   "stocks": 1795655061205,
@@ -66424,6 +66449,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795899163431,
+   "u": "Diego Herrera",
+   "a": "Sanction : dagobert michel — Rappel oral (Conduite inappropriée)"
+  },
   {
    "t": 1795899126524,
    "u": "Diego Herrera",
@@ -67918,11 +67948,6 @@
    "t": 1794850102035,
    "u": "Diego Herrera",
    "a": "Contrat(s) signé(s) via Discord : Madisson Callahan"
-  },
-  {
-   "t": 1794850102019,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Madisson Callahan"
   }
  ],
  "prodDer": {
@@ -68535,7 +68560,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-28T20:52:41.246Z",
+  "maj": "2026-11-28T20:52:46.252Z",
   "semaine": 48,
   "totalBarils": 22138,
   "ca": 110690,
@@ -75492,6 +75517,22 @@
     "id": 1795883250799,
     "statut": "fait",
     "rapport": "Facture n°253228 postee dans le salon 1461345077187051570."
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "1217280117923905538",
+     "nom": "dagobert michel",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "R",
+     "etape": "Rappel oral",
+     "rappel": true,
+     "motif": "abandon de vehicule",
+     "par": "Diego Herrera",
+     "convocation": ""
+    },
+    "id": 1795899163965
    }
   ],
   "oilroxwood_coffres": [
