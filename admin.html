@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-143';
+const APP_VERSION='C-145';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,15 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-145',d:'29/11/2026',t:'Produits dérivés : déclarer une vente à son prix, validation par la direction',items:[
+   ['🧾','Déclarer une vente','Dans l’onglet Ventes, le vendeur choisit le produit, la quantité et le prix réellement pratiqué (pré-rempli avec le catalogue). Le total et l’écart s’affichent en direct.'],
+   ['⏳','Validation en cas d’écart','Prix identique au catalogue : la vente est validée tout de suite. Prix différent : elle part en « à valider » et ne compte dans aucun chiffre tant que le patron ou le co-patron (rôle Direction) ne l’a pas validée, modifiée ou refusée.'],
+   ['✏️','Corriger le prix d’une ancienne vente','Clic sur le prix d’un produit dans le journal des ventes (patron et co-patron).']
+ ]},
+ {v:'C-144',d:'29/11/2026',t:'Produits dérivés : une baisse de prix ne touche plus les ventes faites',items:[
+   ['🔒','Le prix est figé sur chaque vente','10 figurines vendues 5 000 $ puis un prix baissé à 3 000 $ : les 10 ventes restent à 5 000 $, même si la baisse est faite le jour même. Seules les ventes suivantes prennent 3 000 $. Avant, le journal des ventes et le classement recalculaient tout avec le prix actuel.'],
+   ['🧾','Journal, totaux et classement vendeurs corrigés','Ils utilisent maintenant le prix de chaque vente.']
+ ]},
  {v:'C-143',d:'29/11/2026',t:'Produits dérivés : le lot est retiré en entier',items:[
    ['💰','Bénéfice = ventes − prix total du lot','Un lot de 100 pièces payé 430 000 $ est retiré en entier dès l’achat : le produit reste en déficit tant que les ventes n’ont pas remboursé le lot, puis passe en bénéfice. Avant, seul le coût des pièces vendues était retiré.'],
    ['📅','Achats comptés la semaine où ils sont payés','Dans « Semaines & impôts », une semaine avec un gros achat est à perte (pas d’impôt) ; les semaines suivantes remboursent le lot.'],
@@ -6937,6 +6946,7 @@ function pdStyle(){
   .pd-box .num{font-variant-numeric:tabular-nums;white-space:nowrap}
   .pd-kpi .pill{margin-top:4px}
   .pd-m{color:var(--muted);font-size:.76rem}
+  .pd-chip .pd-px{width:auto;padding:0 7px;color:var(--accent);border:1px dashed var(--line);font-weight:700;cursor:pointer}
   .pd-hd{color:var(--muted);font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;border-top:0!important}
   @media(max-width:900px){.pd-row{grid-template-columns:1fr 1fr}}
   `;
@@ -6944,16 +6954,17 @@ function pdStyle(){
 }
 function pdVentesHTML(){
   const D=pdData();
-  const rowHT=r=>D.cols.reduce((a,c)=>a+nn(r.q&&r.q[c.n])*nn(c.p),0);
+  const rowHT=r=>D.cols.reduce((a,c)=>a+nn(r.q&&r.q[c.n])*pdPrixVente(c,r),0);
   const qte=(r,c)=>nn(r.q&&r.q[c.n]);
   const ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'?';
-  const tot=D.rows.reduce((a,r)=>a+rowHT(r),0);
-  const art=D.rows.reduce((a,r)=>a+D.cols.reduce((b,c)=>b+qte(r,c),0),0);
-  const parCol=D.cols.map(c=>{ const q=D.rows.reduce((a,r)=>a+qte(r,c),0); return {q,ca:q*nn(c.p)}; });
+  const RV=D.rows.filter(pdOk);   // ventes validées : seules elles comptent dans les chiffres
+  const tot=RV.reduce((a,r)=>a+rowHT(r),0);
+  const art=RV.reduce((a,r)=>a+D.cols.reduce((b,c)=>b+qte(r,c),0),0);
+  const parCol=D.cols.map(c=>{ const q=RV.reduce((a,r)=>a+qte(r,c),0); return {q,ca:RV.reduce((a,r)=>a+qte(r,c)*pdPrixVente(c,r),0)}; });
   const maxQ=Math.max(1,...parCol.map(x=>x.q));
   const star=parCol.reduce((b,x,i)=>x.q>(b<0?0:parCol[b].q)?i:b,-1);
   const vend=new Map();
-  D.rows.forEach(r=>{ const k=String(r.qui||'').trim()||'(sans vendeur)'; vend.set(k,(vend.get(k)||0)+rowHT(r)); });
+  RV.forEach(r=>{ const k=String(r.qui||'').trim()||'(sans vendeur)'; vend.set(k,(vend.get(k)||0)+rowHT(r)); });
   const classement=[...vend.entries()].sort((a,b)=>b[1]-a[1]);
   const maxV=Math.max(1,...classement.map(x=>x[1]));
   const ordre=D.rows.map((r,ri)=>({r,ri})).sort((a,b)=>String(b.r.date||'').localeCompare(String(a.r.date||''))||b.ri-a.ri);
@@ -6961,8 +6972,8 @@ function pdVentesHTML(){
   const nomJs=c=>`decodeURIComponent('${encodeURIComponent(c.n)}')`;
   const ligne=({r,ri})=>`<div class="pd-row">
       <input type="date" value="${esc(r.date||'')}" onchange="pdCell(${ri},null,this.value)">
-      <div style="display:flex;align-items:center"><span class="pd-av">${esc(ini(r.qui))}</span><input type="text" list="pdVendeurs" value="${esc(r.qui||'')}" placeholder="Vendeur…" onchange="pdCell(${ri},'_qui',this.value)"></div>
-      <div>${D.cols.filter(c=>qte(r,c)>0).map(c=>`<span class="pd-chip"><b>${fmt(qte(r,c))}×</b> ${esc(c.n)}<button title="Retirer un" onclick="pdQ(${ri},${nomJs(c)},-1)">−</button><button title="Ajouter un" onclick="pdQ(${ri},${nomJs(c)},1)">+</button></span>`).join('')}
+      <div style="display:flex;align-items:center"><span class="pd-av">${esc(ini(r.qui))}</span><input type="text" list="pdVendeurs" value="${esc(r.qui||'')}" placeholder="Vendeur…" onchange="pdCell(${ri},'_qui',this.value)">${r.st==='att'?'<span class="bt-pill g" title="En attente de validation : ne compte pas encore">⏳</span>':r.st==='ref'?'<span class="bt-pill ko" title="Refusée : ne compte pas">✕</span>':''}</div>
+      <div>${D.cols.filter(c=>qte(r,c)>0).map(c=>`<span class="pd-chip"><b>${fmt(qte(r,c))}×</b> ${esc(c.n)} <button class="pd-px" title="Changer le prix de cette vente" onclick="pdVentePrix(${ri},${nomJs(c)})">${fmt(pdPrixVente(c,r))} $</button><button title="Retirer un" onclick="pdQ(${ri},${nomJs(c)},-1)">−</button><button title="Ajouter un" onclick="pdQ(${ri},${nomJs(c)},1)">+</button></span>`).join('')}
         <select class="pd-sel" onchange="pdAjout(${ri},this.value)"><option value="">＋ produit</option>${D.cols.map((c,ci)=>`<option value="${ci}">${esc(c.n)}</option>`).join('')}</select></div>
       <b style="text-align:right">${fmt(Math.round(rowHT(r)))} $</b>
       <button class="btn btn-sm btn-red" title="Supprimer cette vente" onclick="pdRowDel(${ri})">✕</button>
@@ -6970,7 +6981,7 @@ function pdVentesHTML(){
   return `
   <div class="pd-kpis">
     <div class="pd-kpi"><small>Chiffre d'affaires HT</small><div class="g">${fmt(Math.round(tot))} $</div></div>
-    <div class="pd-kpi"><small>Ventes</small><div>${fmt(D.rows.length)}</div></div>
+    <div class="pd-kpi"><small>Ventes</small><div>${fmt(RV.length)}</div></div>
     <div class="pd-kpi"><small>Articles vendus</small><div>${fmt(art)}</div></div>
     <div class="pd-kpi"><small>Produit star</small><div style="font-size:1.25rem;padding-top:7px">${star>=0?`${esc(D.cols[star].n)} <span style="color:var(--muted);font-size:.9rem">×${fmt(parCol[star].q)}</span>`:'—'}</div></div>
   </div>
@@ -6996,6 +7007,17 @@ function pdVentesHTML(){
   </div>
   <datalist id="pdVendeurs">${nomsPostes().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
 }
+/* Corrige le prix unitaire d’UNE vente déjà saisie (les autres ventes ne bougent pas). */
+function pdVentePrix(ri,k){
+  const D=pdData(), r=D.rows[ri], c=D.cols.find(x=>x.n===k); if(!r||!c) return;
+  if(!pdPeutValider()) return toast('⚠️ Seuls le patron et le co-patron peuvent changer le prix d’une vente');
+  const v=prompt('Prix unitaire de cette vente pour « '+k+' » (en $)',pdPrixVente(c,r));
+  if(v===null) return;
+  const n=+String(v).replace(/\s/g,'').replace(',','.'); if(!(n>=0)) return toast('⚠️ Prix invalide');
+  r.pr=r.pr||{}; r.pr[k]=n;
+  jlog('Produits dérivés : prix de la vente du '+(r.date||'?')+' ('+k+') → '+fmt(n)+' $');
+  save(); sbPushNow(); prodder();
+}
 function pdQ(ri,k,d){ const D=pdData(), r=D.rows[ri]; if(!r) return; r.q=r.q||{}; pdCell(ri,k,Math.max(0,nn(r.q[k])+d)); }
 function pdAjout(ri,ci){ if(ci==='') return; const D=pdData(), c=D.cols[+ci]; if(!c) return; const r=D.rows[ri]; r.q=r.q||{}; pdCell(ri,c.n,nn(r.q[c.n])+1); }
 function pdColAdd(){
@@ -7018,14 +7040,14 @@ function pdColDel(ci){
 function pdColPrix(ci,v){ const D=pdData(), c=D.cols[ci]; if(!c) return;
   /* Un produit déjà vendu à un prix connu : on passe par l’historique, sinon toutes les anciennes ventes prendraient le nouveau prix. */
   if(D.prix.some(h=>h.produit===c.n)||(nn(c.p)>0&&nn(v)!==nn(c.p))) return pdPrixSet(c.n,new Date().toISOString().slice(0,10),v,'Modification du prix');
-  c.p=Math.max(0,+v||0); save(); sbPushNow(); prodder(); }
+  pdFige(c.n); c.p=Math.max(0,+v||0); save(); sbPushNow(); prodder(); }
 function pdRowAdd(){ const D=pdData(); D.rows.push({date:new Date().toISOString().slice(0,10),qui:(currentUser()||{}).user||'',q:{}}); save(); prodder(); }
 function pdRowDel(ri){ const D=pdData(); if(!confirm('Supprimer cette vente ?')) return; D.rows.splice(ri,1); save(); sbPushNow(); prodder(); }
 function pdCell(ri,k,v){
   const D=pdData(), r=D.rows[ri]; if(!r) return;
   if(k===null) r.date=v;
   else if(k==='_qui') r.qui=String(v||'').trim();
-  else{ r.q=r.q||{}; r.q[k]=Math.max(0,+v||0); }
+  else{ r.q=r.q||{}; r.q[k]=Math.max(0,+v||0); const c=D.cols.find(x=>x.n===k); if(c&&r.q[k]>0&&!(r.pr&&r.pr[k]!=null)){ r.pr=r.pr||{}; r.pr[k]=pdPrixA(c,r.date); } }
   save(); prodder();
 }
 
@@ -7050,6 +7072,14 @@ function pdPrixA(c,date){
   D.prix.forEach(h=>{ if(h.produit===c.n&&h.date<=d&&(!b||h.date>=b.date)) b=h; });
   return b?nn(b.prix):nn(c.p);
 }
+/* Prix d’une ligne de vente : celui FIGÉ sur la vente (r.pr[produit]) ; à défaut, celui de l’historique à sa date.
+   Une baisse de prix ne touche donc jamais les ventes déjà faites, même le jour même. */
+const pdOk=r=>r.st!=='att'&&r.st!=='ref';
+function pdPrixVente(c,r){ const f=r&&r.pr&&r.pr[c.n]; return (f!=null&&f!=='')?nn(f):pdPrixA(c,r&&r.date); }
+function pdFige(nom){
+  const D=pdData(), c=D.cols.find(x=>x.n===nom); if(!c) return;
+  D.rows.forEach(r=>{ if(nn(r.q&&r.q[nom])>0&&!(r.pr&&r.pr[nom]!=null)){ r.pr=r.pr||{}; r.pr[nom]=pdPrixA(c,r.date); } });
+}
 function pdTauxSem(k){
   const D=pdData(); let t=0, kk='';
   Object.keys(D.sem).forEach(x=>{ if(x<=k&&x>=kk&&D.sem[x]&&D.sem[x].taux!=null&&D.sem[x].taux!==''){ kk=x; t=nn(D.sem[x].taux); } });
@@ -7060,14 +7090,14 @@ function pdCalc(){
   const prod=D.cols.map(c=>{
     let qa=0,ta=0; D.achats.forEach(a=>{ if(a.produit===c.n){ qa+=nn(a.qte); ta+=nn(a.total); } });
     const cout=qa>0?ta/qa:0; let qv=0,ca=0;
-    D.rows.forEach(r=>{ const q=nn(r.q&&r.q[c.n]); if(q){ qv+=q; ca+=q*pdPrixA(c,r.date); } });
+    D.rows.filter(pdOk).forEach(r=>{ const q=nn(r.q&&r.q[c.n]); if(q){ qv+=q; ca+=q*pdPrixVente(c,r); } });
     const stock=qa-qv;
     return {c,qa,ta,cout,qv,ca,stock,brut:ca-ta,reste:Math.max(0,ta-ca),marge:cout>0?nn(c.p)-cout:null,immo:Math.max(0,stock)*cout};
   });
   const sm={};
   const sem=k=>sm[k]=sm[k]||{k,n:0,ca:0,cout:0};
-  D.rows.forEach(r=>{ const k=pdLundi(r.date); if(!k) return; const w=sem(k); w.n++;
-    D.cols.forEach(c=>{ const q=nn(r.q&&r.q[c.n]); if(q){ w.ca+=q*pdPrixA(c,r.date); } }); });
+  D.rows.filter(pdOk).forEach(r=>{ const k=pdLundi(r.date); if(!k) return; const w=sem(k); w.n++;
+    D.cols.forEach(c=>{ const q=nn(r.q&&r.q[c.n]); if(q){ w.ca+=q*pdPrixVente(c,r); } }); });
   D.achats.forEach(a=>{ const k=pdLundi(a.date); if(k) sem(k).cout+=nn(a.total); });
   Object.keys(D.sem).forEach(sem); sem(lundiCourant());
   const sems=Object.values(sm).sort((a,b)=>b.k.localeCompare(a.k));
@@ -7084,10 +7114,12 @@ function pdAlertes(P){
     else if(p.qa>0&&p.stock>0&&p.qv*4<p.stock) out.push(['','Stock dormant',`${p.c.n} : ${fmt(p.stock)} restants, ${fmt(p.qv)} vendus`,'à baisser ?']);
     else if(p.qa>0&&p.stock>=0&&p.stock<=p.qa*0.15) out.push(['ok','Rupture proche',`${p.c.n} : plus que ${fmt(p.stock)} en stock`,'à racheter']);
   });
+  const n=pdAttente().length;
+  if(n&&pdPeutValider()) out.unshift(['g','Ventes à valider',`${n} vente(s) à un prix différent du catalogue`,'onglet Ventes']);
   return out;
 }
 function pdTabs(){
-  return `<div class="bt-tabs">${PD_TABS.map(([k,l])=>`<button class="bt-tab${(window._pdTab||'global')===k?' on':''}" onclick="window._pdTab='${k}';prodder()">${l}</button>`).join('')}</div>`;
+  return `<div class="bt-tabs">${PD_TABS.map(([k,l])=>`<button class="bt-tab${(window._pdTab||'global')===k?' on':''}" onclick="window._pdTab='${k}';prodder()">${l}${k==='ventes'&&pdPeutValider()&&pdAttente().length?` <span class="bt-pill g">${pdAttente().length}</span>`:''}</button>`).join('')}</div>`;
 }
 function pdRentaHTML(P){
   const sansAchat=!P.prod.some(p=>p.qa>0);
@@ -7182,6 +7214,7 @@ function pdSimApply(){
 function pdPrixSet(nom,date,v,raison){
   const D=pdData(), c=D.cols.find(x=>x.n===nom); if(!c) return;
   v=Math.max(0,+v||0);
+  pdFige(nom);
   if(!D.prix.some(h=>h.produit===nom)) D.prix.push({produit:nom,date:'0000-00-00',prix:nn(c.p),raison:'Prix de départ'});
   D.prix=D.prix.filter(h=>!(h.produit===nom&&h.date===date&&h.date>='1000'));
   D.prix.push({produit:nom,date,prix:v,raison:String(raison||'').trim()});
@@ -7266,15 +7299,92 @@ function pdGlobalHTML(P){
   </div>`;
 }
 
+/* ===== Déclaration de vente : le vendeur saisit le prix réellement pratiqué.
+   Même prix que le catalogue → vente validée tout de suite. Prix différent → « à valider » :
+   elle ne compte pas tant que le patron ou le co-patron (rôle Direction) ne l’a pas validée. ===== */
+function pdPeutValider(){
+  if(sessionStorage.getItem('orx_user')==='SECOURS') return true;
+  if(!S.users||!S.users.length) return true;
+  const cu=currentUser(); return !!cu&&cu.role==='direction';
+}
+function pdMoi(){ const cu=currentUser(); return cu?cu.user:(sessionStorage.getItem('orx_user')==='SECOURS'?'Direction':''); }
+function pdAttente(){ return pdData().rows.map((r,ri)=>({r,ri})).filter(x=>x.r.st==='att'); }
+function pdLignesVente(r){ const D=pdData(); return D.cols.filter(c=>nn(r.q&&r.q[c.n])>0).map(c=>({c,q:nn(r.q[c.n]),p:pdPrixVente(c,r),cat:(r.cat&&r.cat[c.n]!=null)?nn(r.cat[c.n]):pdPrixA(c,r.date)})); }
+function pdEcartPill(p,cat){
+  if(!cat) return '<span class="bt-pill">—</span>';
+  const e=Math.round((p-cat)/cat*100);
+  return e===0?'<span class="bt-pill ok">catalogue</span>':`<span class="bt-pill ${e<0?'ko':'g'}">${e>0?'+':'−'}${Math.abs(e)} %</span>`;
+}
+function pdDeclHTML(){
+  const D=pdData(), today=new Date().toISOString().slice(0,10), moi=pdMoi(), peut=pdPeutValider();
+  if(!D.cols.some(c=>c.n===window._pdDP)) window._pdDP=D.cols[0]&&D.cols[0].n;
+  const c0=D.cols.find(c=>c.n===window._pdDP);
+  const att=pdAttente();
+  const miennes=D.rows.map((r,ri)=>({r,ri})).filter(x=>String(x.r.qui||'').toLowerCase()===String(moi).toLowerCase()&&x.r.decl).sort((a,b)=>String(b.r.date||'').localeCompare(String(a.r.date||''))||b.ri-a.ri).slice(0,8);
+  const ligneAtt=({r,ri})=>pdLignesVente(r).map(l=>`<tr><td>${esc((r.date||'').slice(8)+'/'+(r.date||'').slice(5,7))}</td><td>${esc(r.qui||'')}</td><td>${esc(l.c.n)}</td><td class="num">${fmt(l.q)}</td><td class="num">${fmt(l.p)} $</td><td class="num pd-m">${fmt(l.cat)} $</td><td>${pdEcartPill(l.p,l.cat)}</td><td class="num"><b>${fmt(l.q*l.p)} $</b></td>
+     <td style="white-space:nowrap"><button class="btn btn-sm btn-gold" onclick="pdValider(${ri})">✓ Valider</button> <button class="btn btn-sm" onclick="pdVentePrix(${ri},decodeURIComponent('${encodeURIComponent(l.c.n)}'))">Modifier</button> <button class="btn btn-sm btn-red" onclick="pdRefuser(${ri})" title="Refuser">✕</button></td></tr>`).join('');
+  const st=r=>r.st==='att'?'<span class="bt-pill g">⏳ à valider</span>':r.st==='ref'?'<span class="bt-pill ko">refusée</span>':'<span class="bt-pill ok">validée</span>';
+  return `<div class="grid" style="grid-template-columns:400px 1fr;gap:16px;margin-bottom:16px;align-items:start">
+   <div class="panel"><h3>＋ Déclarer une vente</h3>
+     <div class="lbl">Produit</div><select class="field" id="pdD_p" style="width:100%" onchange="window._pdDP=this.value;pdDeclPrixDefaut()">${D.cols.map(c=>`<option${c.n===window._pdDP?' selected':''}>${esc(c.n)}</option>`).join('')}</select>
+     <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Quantité</div><input class="field" type="number" min="1" id="pdD_q" value="1" oninput="pdDeclApercu()" style="width:100%"></div>
+       <div><div class="lbl">Prix unitaire ($)</div><input class="field" type="number" min="0" id="pdD_x" value="${c0?nn(c0.p):''}" oninput="pdDeclApercu()" style="width:100%"></div></div>
+     <div class="lbl" style="margin-top:10px">Date</div><input class="field" type="date" id="pdD_d" value="${today}" style="width:100%">
+     <div id="pdD_ap" style="margin:12px 0"></div>
+     <div class="lbl">Vendeur</div><div class="field" style="display:flex;align-items:center;gap:8px">${esc(moi||'—')} <span class="bt-pill">auto</span></div>
+     <div class="lbl" style="margin-top:10px">Note (facultatif)</div><input class="field" type="text" id="pdD_n" placeholder="Client, remise, promo…" style="width:100%">
+     <div style="margin-top:14px"><button class="btn btn-gold" onclick="pdDeclarer()">Enregistrer la vente</button></div>
+     <div class="hint" style="margin-top:8px">Le prix saisi est <b>gardé tel quel</b> sur cette vente. S’il est différent du catalogue, la vente part en validation chez le patron ou le co-patron.</div></div>
+   <div>
+    ${peut?`<div class="panel" style="margin-bottom:16px;overflow-x:auto"><h3>⏳ Ventes à valider ${att.length?`<span class="bt-pill g">${att.length}</span>`:''}</h3>
+      ${att.length?`<table><thead><tr><th>Date</th><th>Vendeur</th><th>Produit</th><th>Qté</th><th>Prix déclaré</th><th>Catalogue</th><th>Écart</th><th>Total</th><th></th></tr></thead><tbody>${att.map(ligneAtt).join('')}</tbody></table>
+      <div style="margin-top:10px"><button class="btn btn-sm" onclick="pdToutValider()">Tout valider</button></div>`:'<div class="empty">Aucune vente en attente</div>'}
+      <div class="hint" style="margin-top:8px">Tant qu’une vente n’est pas validée, elle ne compte dans aucun chiffre.</div></div>`:''}
+    <div class="panel" style="overflow-x:auto"><h3>🧾 Mes ventes déclarées</h3>
+      ${miennes.length?`<table><thead><tr><th>Date</th><th>Produit</th><th>Qté</th><th>Prix</th><th>Total</th><th>Écart</th><th>Statut</th></tr></thead><tbody>${miennes.map(({r})=>pdLignesVente(r).map(l=>`<tr><td>${esc((r.date||'').slice(8)+'/'+(r.date||'').slice(5,7))}</td><td>${esc(l.c.n)}</td><td class="num">${fmt(l.q)}</td><td class="num">${fmt(l.p)} $</td><td class="num"><b>${fmt(l.q*l.p)} $</b></td><td>${pdEcartPill(l.p,l.cat)}</td><td>${st(r)}</td></tr>`).join('')).join('')}</tbody></table>`:'<div class="empty">Aucune vente déclarée par toi pour l’instant</div>'}</div>
+   </div></div>`;
+}
+function pdDeclPrixDefaut(){ const c=pdData().cols.find(x=>x.n===window._pdDP); if(c&&$('#pdD_x')) $('#pdD_x').value=nn(c.p); pdDeclApercu(); }
+function pdDeclApercu(){
+  const c=pdData().cols.find(x=>x.n===($('#pdD_p')||{}).value); const el=$('#pdD_ap'); if(!c||!el) return;
+  const q=nn($('#pdD_q').value), x=nn($('#pdD_x').value), cat=nn(c.p), diff=cat>0&&x!==cat;
+  el.innerHTML=`<div class="panel kpi" style="margin:0"><div class="lbl">Total de la vente</div><div class="val" style="font-size:32px;color:var(--green)">${fmt(q*x)} $</div><div class="delta">${fmt(q)} × ${fmt(x)} $ · catalogue ${fmt(cat)} $ ${cat>0?pdEcartPill(x,cat):''}</div></div>${diff?'<div class="bt-note" style="margin:10px 0 0">⏳ Prix différent du catalogue : la vente sera <b>envoyée en validation</b> au patron / co-patron.</div>':''}`;
+}
+function pdDeclarer(){
+  const D=pdData(), nom=$('#pdD_p').value, c=D.cols.find(x=>x.n===nom), q=nn($('#pdD_q').value), x=$('#pdD_x').value, d=$('#pdD_d').value;
+  if(!c||!(q>0)||x===''||!(+x>=0)||!d) return toast('⚠️ Produit, quantité, prix et date requis');
+  const px=+x, cat=pdPrixA(c,d), ecart=Math.round(px)!==Math.round(cat);
+  D.rows.push({date:d,qui:pdMoi(),q:{[nom]:q},pr:{[nom]:px},cat:{[nom]:cat},decl:1,st:ecart?'att':'ok',note:String($('#pdD_n').value||'').trim()});
+  jlog('Produits dérivés : vente déclarée '+fmt(q)+' × '+nom+' à '+fmt(px)+' $'+(ecart?' (à valider)':''));
+  save(); sbPushNow(); prodder();
+  toast(ecart?'⏳ Prix différent du catalogue : envoyée à la direction pour validation':'✅ Vente enregistrée');
+}
+function pdValider(ri){
+  if(!pdPeutValider()) return toast('⚠️ Réservé au patron et au co-patron');
+  const r=pdData().rows[ri]; if(!r) return; r.st='ok'; r.vpar=pdMoi();
+  jlog('Produits dérivés : vente de '+(r.qui||'?')+' validée'); save(); sbPushNow(); prodder(); toast('✅ Vente validée');
+}
+function pdRefuser(ri){
+  if(!pdPeutValider()) return toast('⚠️ Réservé au patron et au co-patron');
+  const r=pdData().rows[ri]; if(!r||!confirm('Refuser cette vente ? Elle ne comptera pas.')) return; r.st='ref'; r.vpar=pdMoi();
+  jlog('Produits dérivés : vente de '+(r.qui||'?')+' refusée'); save(); sbPushNow(); prodder();
+}
+function pdToutValider(){
+  if(!pdPeutValider()) return toast('⚠️ Réservé au patron et au co-patron');
+  const a=pdAttente(); if(!a.length||!confirm('Valider les '+a.length+' vente(s) en attente ?')) return;
+  a.forEach(x=>{ x.r.st='ok'; x.r.vpar=pdMoi(); }); jlog('Produits dérivés : '+a.length+' vente(s) validée(s)'); save(); sbPushNow(); prodder();
+}
+
 function prodder(){
   pdStyle();
   const D=pdData(), t=window._pdTab||'global', P=pdCalc();
-  const corps=t==='achats'?pdAchatsHTML(P):t==='sem'?pdSemHTML(P):t==='prix'?pdPrixHTML(P):t==='ventes'?pdVentesHTML():t==='renta'?pdRentaHTML(P):pdGlobalHTML(P);
+  const corps=t==='achats'?pdAchatsHTML(P):t==='sem'?pdSemHTML(P):t==='prix'?pdPrixHTML(P):t==='ventes'?pdDeclHTML()+pdVentesHTML():t==='renta'?pdRentaHTML(P):pdGlobalHTML(P);
   $('#main').innerHTML=`<div class="topbar">
     <div><h2>Produits dérivés</h2><div class="sub">${D.cols.length} produit(s) · ${D.rows.length} vente(s) · bénéfice, stock, impôt et prix</div></div>
     <div style="display:flex;gap:10px"><button class="btn btn-gold" onclick="window._pdTab='ventes';pdRowAdd()">＋ Vente</button></div></div>
   ${pdTabs()}${corps}`;
   if(t==='prix') pdSim();
+  if(t==='ventes') pdDeclApercu();
 }
 
 /* ================== QUOTAS COMMERCIAUX ================== */
