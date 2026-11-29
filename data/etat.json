@@ -66450,8 +66450,8 @@
   }
  },
  "_cid": "achgws0hk5",
- "_maj": 1795950900497,
- "_rev": "jksi2eoqe9n-mx1qtgll",
+ "_maj": 1795950942770,
+ "_rev": "ffkl3q3t9pj-mx1qtmgd",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -66460,9 +66460,9 @@
   "sheets": 1795905546703,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795950876158,
+  "journal": 1795950942770,
   "pending": 1795655061205,
-  "prodDer": 1795950876158,
+  "prodDer": 1795950942770,
   "runners": 1795655061205,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -66474,7 +66474,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795950900497,
+  "_tables": 1795950942770,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -66499,6 +66499,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795950944630,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : achat de 100 × traineau de Noel pour 365 500 $"
+  },
   {
    "t": 1795950878017,
    "u": "Diego Herrera",
@@ -67993,11 +67998,6 @@
    "t": 1794851096919,
    "u": "?",
    "a": "Rôle aligné sur Discord : Julio Collins · Responsable commercial → Commercial"
-  },
-  {
-   "t": 1794850460020,
-   "u": "Julio Collins",
-   "a": "Achats de fer : 1 relevé(s) repris du salon"
   }
  ],
  "prodDer": {
@@ -68441,7 +68441,15 @@
     }
    }
   ],
-  "achats": [],
+  "achats": [
+   {
+    "id": "mx1qtlrp",
+    "date": "2026-11-29",
+    "produit": "traineau de Noel",
+    "qte": 100,
+    "total": 365500
+   }
+  ],
   "prix": [],
   "sem": {}
  },
@@ -68628,7 +68636,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T11:15:37.929Z",
+  "maj": "2026-11-29T11:15:45.517Z",
   "semaine": 48,
   "totalBarils": 22138,
   "ca": 110690,
