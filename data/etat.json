@@ -67126,8 +67126,8 @@
   }
  },
  "_cid": "jsutx28a6z",
- "_maj": 1795963980506,
- "_rev": "6eybcej0wfs-mx1yl33y",
+ "_maj": 1795963986465,
+ "_rev": "ki9vqth4co8-mx1yl7bg",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795963729717,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795963980506,
+  "journal": 1795963986465,
   "pending": 1795655061205,
-  "prodDer": 1795963980506,
+  "prodDer": 1795963986465,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67175,6 +67175,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795963988798,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de la vente du 2026-10-03 (4 objets) → 54 000 $"
+  },
+  {
+   "t": 1795963985771,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de la vente du 2026-09-19 (4 objets) → 54 000 $"
+  },
   {
    "t": 1795963982839,
    "u": "Diego Herrera",
@@ -68664,16 +68674,6 @@
    "t": 1795179351759,
    "u": "Diego Herrera",
    "a": "Stock : coffre créé « Entrepot RH »"
-  },
-  {
-   "t": 1795179310646,
-   "u": "Diego Herrera",
-   "a": "Stock : coffre « Entrepot Commercial » recompté (1 produit, 460 unités)"
-  },
-  {
-   "t": 1795179308714,
-   "u": "Diego Herrera",
-   "a": "Stock : produit créé « Bidons d'Essences »"
   }
  ],
  "prodDer": {
@@ -68869,6 +68869,9 @@
     "qui": "Diego Herrera",
     "q": {
      "4 objets": 1
+    },
+    "pr": {
+     "4 objets": 54000
     }
    },
    {
@@ -68877,6 +68880,9 @@
     "q": {
      "4 objets": 1,
      "Octobre Rose 2K26": 0
+    },
+    "pr": {
+     "4 objets": 54000
     }
    },
    {
@@ -69512,7 +69518,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:53:04.126Z",
+  "maj": "2026-11-29T14:53:09.580Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
