@@ -15507,6 +15507,13 @@
     "client": "Employé — Darian Nguyen ⚡",
     "quantite": 48,
     "qui": "Stella Collins"
+   },
+   {
+    "date": "2026-11-29",
+    "client": "Sunshine familly",
+    "quantite": 100,
+    "qui": "William Rodriguez-collins",
+    "fact": 253234
    }
   ],
   "collection": [
@@ -16935,7 +16942,7 @@
     "rib": "",
     "type": "famille",
     "salon": "1573707559066407094",
-    "lastCmd": "2026-11-26"
+    "lastCmd": "2026-11-29"
    },
    {
     "nom": "Abatoir",
@@ -18108,8 +18115,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253234,
+  "compteur": 253235,
   "factures": [
+   {
+    "num": 253234,
+    "date": "2026-11-29",
+    "client": "Sunshine familly",
+    "emetteur": "William Rodriguez-collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 100,
+      "tva": 0.05,
+      "pu": 180,
+      "ht": 18000,
+      "ttc": 18900,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 18000,
+    "ttc": 18900,
+    "poids": 200,
+    "statut": "attente"
+   },
    {
     "num": 253233,
     "date": "2026-11-28",
@@ -23541,6 +23571,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23564,14 +23602,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -67132,15 +67162,15 @@
    "sem": 46
   }
  },
- "_cid": "wg28a1v6vp",
- "_maj": 1795975398312,
- "_rev": "7sw9hzaq9r8-mx25dvyo",
+ "_cid": "7870zdgyjlg",
+ "_maj": 1795975412477,
+ "_rev": "2ftw87xtild-mx25e1v9",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1795973705802,
+  "fact": 1795975412463,
   "users": 1795959517628,
   "weeks": 1795655061205,
-  "sheets": 1795963729717,
+  "sheets": 1795975412463,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1795965255981,
@@ -67157,7 +67187,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795975398312,
+  "_tables": 1795975412463,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67171,8 +67201,8 @@
   "_avertVus": 1795655061205,
   "_signeVus": 1795899124840,
   "sanctions": 1795899161747,
-  "_sancFix1": 1795655061205,
   "historique": 1795655061205,
+  "_sancFix1": 1795655061205,
   "_evtFix1": 1795655061205,
   "_stkFix1": 1795655061205,
   "stocks": 1795655061205,
@@ -69549,13 +69579,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T18:03:25.584Z",
+  "maj": "2026-11-29T18:03:33.237Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
   "objectif": 375000,
   "effectif": 93,
-  "clientsServis": 216,
+  "clientsServis": 217,
   "theme": "",
   "top3": [
    {
