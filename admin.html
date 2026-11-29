@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-145';
+const APP_VERSION='C-146';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-146',d:'29/11/2026',t:'Produits dérivés : les packs',items:[
+   ['🧩','Packs (offres qui réunissent plusieurs produits)','Bouton 🧩 sur un produit : tu indiques ce qu’il contient (ex. « 4 objets » = crudo + flarex + sparky + piper). Chaque pack vendu sort du stock de chacun de ses produits, et son prix de vente est réparti entre eux au prorata de leurs prix catalogue, pour que leur bénéfice en tienne compte. Le pack n’est jamais compté deux fois dans les totaux.']
+ ]},
  {v:'C-145',d:'29/11/2026',t:'Produits dérivés : déclarer une vente à son prix, validation par la direction',items:[
    ['🧾','Déclarer une vente','Dans l’onglet Ventes, le vendeur choisit le produit, la quantité et le prix réellement pratiqué (pré-rempli avec le catalogue). Le total et l’écart s’affichent en direct.'],
    ['⏳','Validation en cas d’écart','Prix identique au catalogue : la vente est validée tout de suite. Prix différent : elle part en « à valider » et ne compte dans aucun chiffre tant que le patron ou le co-patron (rôle Direction) ne l’a pas validée, modifiée ou refusée.'],
@@ -7087,10 +7090,27 @@ function pdTauxSem(k){
 }
 function pdCalc(){
   const D=pdData();
+  const packs=D.cols.filter(c=>c.comp&&c.comp.length);
+  const coutDeBase={};
+  D.cols.forEach(c=>{ let qa=0,ta=0; D.achats.forEach(a=>{ if(a.produit===c.n){ qa+=nn(a.qte); ta+=nn(a.total); } }); coutDeBase[c.n]=qa>0?ta/qa:0; });
   const prod=D.cols.map(c=>{
     let qa=0,ta=0; D.achats.forEach(a=>{ if(a.produit===c.n){ qa+=nn(a.qte); ta+=nn(a.total); } });
     const cout=qa>0?ta/qa:0; let qv=0,ca=0;
+    const estPack=!!(c.comp&&c.comp.length);
     D.rows.filter(pdOk).forEach(r=>{ const q=nn(r.q&&r.q[c.n]); if(q){ qv+=q; ca+=q*pdPrixVente(c,r); } });
+    /* Packs : chaque pack vendu sort du stock de CHACUN de ses produits, et son prix de vente est réparti entre eux
+       au prorata de leurs prix catalogue (sinon le bénéfice d’un produit ne tiendrait pas compte des packs). */
+    let qvDirect=qv;
+    if(!estPack) packs.forEach(P=>{ const el=P.comp.find(x=>x.n===c.n); if(!el) return;
+      D.rows.filter(pdOk).forEach(r=>{ const q=nn(r.q&&r.q[P.n]); if(!q) return;
+        const poids=P.comp.map(x=>{ const cc=D.cols.find(y=>y.n===x.n); return (cc?pdPrixA(cc,r.date):0)*nn(x.q); });
+        const tp=poids.reduce((a,b)=>a+b,0), mon=P.comp.findIndex(x=>x.n===c.n);
+        const part=tp>0?poids[mon]/tp:1/P.comp.length;
+        qv+=q*nn(el.q); ca+=q*pdPrixVente(P,r)*part; }); });
+    if(estPack){
+      const co=c.comp.reduce((a,x)=>a+nn(x.q)*(coutDeBase[x.n]||0),0), tousCouts=c.comp.every(x=>(coutDeBase[x.n]||0)>0);
+      return {c,pack:true,qa:0,ta:0,cout:tousCouts?co:0,qv,ca,stock:0,brut:0,reste:0,marge:tousCouts?nn(c.p)-co:null,immo:0};
+    }
     const stock=qa-qv;
     return {c,qa,ta,cout,qv,ca,stock,brut:ca-ta,reste:Math.max(0,ta-ca),marge:cout>0?nn(c.p)-cout:null,immo:Math.max(0,stock)*cout};
   });
@@ -7127,13 +7147,17 @@ function pdRentaHTML(P){
   const lig=P.prod.map(p=>{
     const m=p.marge, pill=m==null?'<span class="bt-pill">coût inconnu</span>':m<0?'<span class="bt-pill ko">Perte</span>':(p.qa>0&&p.brut<0)?`<span class="bt-pill g">Reste ${fmt(Math.round(p.reste))} $ à récupérer</span>`:(p.qa>0&&p.stock>0&&p.qv*4<p.stock)?'<span class="bt-pill">Stock dormant</span>':'<span class="bt-pill ok">Rentable</span>';
     const pc=p.qa>0?Math.max(0,Math.min(100,Math.round(p.stock/p.qa*100))):0;
+    const nomJs=`decodeURIComponent('${encodeURIComponent(p.c.n)}')`, ci=pdData().cols.indexOf(p.c);
+    const cell=`<td style="white-space:nowrap"><button class="btn btn-sm" title="${p.pack?'Modifier la composition du pack':'Faire de ce produit un pack (offre qui réunit plusieurs produits)'}" onclick="pdPackOuvrir(${ci})">🧩${p.pack?' Pack':''}</button></td>`;
+    if(p.pack) return `<tr><td><b>${esc(p.c.n)}</b><div class="pd-m">🧩 ${p.c.comp.map(x=>(nn(x.q)>1?nn(x.q)+'× ':'')+esc(x.n)).join(' + ')}</div></td><td class="num">${fmt(nn(p.c.p))} $</td><td class="num">${p.cout>0?fmt(Math.round(p.cout))+' $':'—'}</td>
+      <td class="num" style="color:${p.marge==null?'inherit':pdCl(p.marge)}">${p.marge==null?'—':pdS(p.marge)}</td><td class="pd-m">sort du stock de ses ${p.c.comp.length} produits</td><td class="num">${fmt(p.qv)}</td><td class="num pd-m" colspan="2">${fmt(Math.round(p.ca))} $ répartis dans ses produits</td><td><span class="bt-pill g">Pack</span></td>${cell}</tr>`;
     return `<tr><td><b>${esc(p.c.n)}</b></td><td class="num">${fmt(nn(p.c.p))} $</td><td class="num">${p.cout>0?fmt(Math.round(p.cout))+' $':'—'}</td>
       <td class="num" style="color:${m==null?'inherit':pdCl(m)}">${m==null?'—':pdS(m)}</td>
       <td>${p.qa>0?`<div style="height:7px;background:var(--line);border-radius:4px;width:110px"><i style="display:block;height:100%;width:${pc}%;background:var(--accent);border-radius:4px"></i></div><div class="pd-m">${fmt(p.stock)} en stock / ${fmt(p.qa)} achetés</div>`:'<span class="pd-m">aucun achat</span>'}</td>
-      <td class="num">${fmt(p.qv)}</td><td class="num" style="color:${pdCl(p.brut)}"><b>${p.qa>0?pdS(p.brut):'—'}</b></td><td class="num pd-m">${p.qa>0?fmt(Math.round(p.immo))+' $':'—'}</td><td>${pill}</td></tr>`;
+      <td class="num">${fmt(p.qv)}</td><td class="num" style="color:${pdCl(p.brut)}"><b>${p.qa>0?pdS(p.brut):'—'}</b></td><td class="num pd-m">${p.qa>0?fmt(Math.round(p.immo))+' $':'—'}</td><td>${pill}</td>${cell}</tr>`;
   }).join('');
   return `<div class="panel" style="overflow-x:auto"><h3>Rentabilité par produit</h3>
-    <table><thead><tr><th>Produit</th><th>Prix de vente</th><th>Coût de revient</th><th>Marge / unité</th><th>Stock</th><th>Vendus</th><th>Bénéfice</th><th>Immobilisé</th><th></th></tr></thead><tbody>${lig}</tbody></table>
+    <table><thead><tr><th>Produit</th><th>Prix de vente</th><th>Coût de revient</th><th>Marge / unité</th><th>Stock</th><th>Vendus</th><th>Bénéfice</th><th>Immobilisé</th><th></th><th></th></tr></thead><tbody>${lig}</tbody></table>
     <div class="hint" style="margin-top:10px">${sansAchat?'<b>Aucun achat saisi.</b> Va dans « Achats & stock » : note chaque lot (quantité + prix total payé), le coût par pièce et le stock se calculent tout seuls.':'Bénéfice = ventes − prix total des lots achetés (ex. lot de 100 payé 430 000 $ : les 430 000 $ sont retirés dès le départ). Négatif = le lot n’est pas encore remboursé ; le coût par pièce ne sert qu’à la marge et au stock.'}</div></div>`;
 }
 function pdAchatsHTML(P){
@@ -7263,11 +7287,11 @@ function pdBarres(items){
 }
 function pdGlobalHTML(P){
   const D=pdData(), k=lundiCourant(), cur=P.sems.find(w=>w.k===k);
-  const ca=P.sems.reduce((a,w)=>a+w.ca,0), vendus=P.prod.reduce((a,p)=>a+p.qv,0), stock=P.prod.reduce((a,p)=>a+Math.max(0,p.stock),0);
+  const ca=P.sems.reduce((a,w)=>a+w.ca,0), vendus=P.prod.filter(p=>!p.pack).reduce((a,p)=>a+p.qv,0), stock=P.prod.reduce((a,p)=>a+Math.max(0,p.stock),0);
   const marge=ca>0?P.tot.brut/ca*100:0, perte=P.prod.filter(p=>p.cout>0&&nn(p.c.p)<p.cout).length;
   const fr=d=>d.slice(8)+'/'+d.slice(5,7);
   const sem=P.sems.slice(0,10).reverse().map(w=>({v:w.net,l:fr(w.k),t:Math.abs(w.net)>=1000?fmt(Math.round(w.net/1000))+' k':fmt(Math.round(w.net))}));
-  const clas=P.prod.filter(p=>p.qv>0||p.qa>0).sort((a,b)=>b.brut-a.brut), mxB=Math.max(1,...clas.map(p=>Math.abs(p.brut)));
+  const clas=P.prod.filter(p=>!p.pack&&(p.qv>0||p.qa>0)).sort((a,b)=>b.brut-a.brut), mxB=Math.max(1,...clas.map(p=>Math.abs(p.brut)));
   const al=pdAlertes(P);
   const ev=[];
   D.achats.forEach(a=>ev.push([a.date||'',`📦 Achat · ${fmt(nn(a.qte))} × ${esc(a.produit)}`,pdM(nn(a.total))]));
@@ -7293,7 +7317,7 @@ function pdGlobalHTML(P){
     <div class="panel"><h3>🏆 Bénéfice par produit</h3>${clas.length?clas.map(p=>`<div class="bt-bar"><span>${esc(p.c.n)}</span><div class="bt-barv"><i style="width:${Math.round(Math.abs(p.brut)/mxB*100)}%${p.brut<0?';background:#d9534f':''}"></i></div><b style="min-width:92px;text-align:right;color:${pdCl(p.brut)==='inherit'?'inherit':pdCl(p.brut)}">${p.qa>0?pdS(p.brut):'—'}</b></div>`).join(''):'<div class="empty">Aucune donnée</div>'}</div>
   </div>
   <div class="grid g3">
-    <div class="panel"><h3>📦 Stock</h3>${P.prod.map(p=>{ const pc=p.qa>0?Math.max(0,Math.min(100,Math.round(p.stock/p.qa*100))):0; return `<div class="bt-bar"><span>${esc(p.c.n)}</span><div class="bt-barv"><i style="width:${pc}%"></i></div><b style="min-width:54px;text-align:right;${p.stock<0?'color:var(--red)':''}">${fmt(p.stock)}</b></div>`; }).join('')||'<div class="empty">Aucun produit</div>'}</div>
+    <div class="panel"><h3>📦 Stock</h3>${P.prod.filter(p=>!p.pack).map(p=>{ const pc=p.qa>0?Math.max(0,Math.min(100,Math.round(p.stock/p.qa*100))):0; return `<div class="bt-bar"><span>${esc(p.c.n)}</span><div class="bt-barv"><i style="width:${pc}%"></i></div><b style="min-width:54px;text-align:right;${p.stock<0?'color:var(--red)':''}">${fmt(p.stock)}</b></div>`; }).join('')||'<div class="empty">Aucun produit</div>'}</div>
     <div class="panel"><h3>⚠️ Alertes</h3>${al.length?al.map(([c,t,d,b])=>`<div class="bt-li"><div class="sp"><b>${t}</b><div class="pd-m">${d}</div></div><span class="bt-pill ${c}">${b}</span></div>`).join(''):'<div class="empty">Rien à signaler</div>'}</div>
     <div class="panel"><h3>🕘 Derniers mouvements</h3>${ev.slice(0,6).map(e=>`<div class="bt-li"><div class="sp"><b style="font-weight:600">${e[1]}</b><div class="pd-m">${esc(fr(e[0]))}</div></div><span class="pd-m">${e[2]}</span></div>`).join('')||'<div class="empty">Aucun achat ni changement de prix</div>'}</div>
   </div>`;
@@ -7373,6 +7397,27 @@ function pdToutValider(){
   if(!pdPeutValider()) return toast('⚠️ Réservé au patron et au co-patron');
   const a=pdAttente(); if(!a.length||!confirm('Valider les '+a.length+' vente(s) en attente ?')) return;
   a.forEach(x=>{ x.r.st='ok'; x.r.vpar=pdMoi(); }); jlog('Produits dérivés : '+a.length+' vente(s) validée(s)'); save(); sbPushNow(); prodder();
+}
+
+/* Pack = produit qui réunit d’autres produits (ex. « 4 objets » = crudo + flarex + sparky + piper). */
+function pdPackOuvrir(ci){
+  const D=pdData(), c=D.cols[ci]; if(!c) return;
+  const autres=D.cols.filter((x,i)=>i!==ci&&!(x.comp&&x.comp.length));
+  openModal(`<h3 style="margin:0 0 6px">🧩 Pack « ${esc(c.n)} »</h3>
+    <div class="pd-m" style="margin-bottom:12px">Quantité de chaque produit dans une unité du pack (0 = pas dans le pack). Chaque pack vendu sort du stock de ces produits, et son prix est réparti entre eux.</div>
+    <div style="max-height:46vh;overflow:auto">${autres.map(x=>{ const e=(c.comp||[]).find(y=>y.n===x.n); return `<div class="bt-li"><div class="sp"><b>${esc(x.n)}</b></div><input class="field" type="number" min="0" step="1" style="width:80px;text-align:right" data-pk="${esc(x.n)}" value="${e?nn(e.q):0}"></div>`; }).join('')||'<div class="empty">Aucun autre produit</div>'}</div>
+    <div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-gold" onclick="pdPackSauver(${ci})">Enregistrer</button><button class="btn btn-ghost" onclick="closeModal()">Annuler</button>${c.comp&&c.comp.length?`<button class="btn btn-red" style="margin-left:auto" onclick="pdPackRetirer(${ci})">Ne plus être un pack</button>`:''}</div>`);
+}
+function pdPackSauver(ci){
+  const D=pdData(), c=D.cols[ci]; if(!c) return;
+  const comp=[...document.querySelectorAll('#modalBox [data-pk]')].map(i=>({n:i.getAttribute('data-pk'),q:Math.max(0,Math.floor(+i.value||0))})).filter(x=>x.q>0);
+  if(comp.length<2) return toast('⚠️ Un pack réunit au moins 2 produits');
+  c.comp=comp; jlog('Produits dérivés : « '+c.n+' » = pack de '+comp.map(x=>x.q+'× '+x.n).join(' + '));
+  closeModal(); save(); sbPushNow(); prodder(); toast('🧩 Pack enregistré');
+}
+function pdPackRetirer(ci){
+  const D=pdData(), c=D.cols[ci]; if(!c) return; delete c.comp; jlog('Produits dérivés : « '+c.n+' » n’est plus un pack');
+  closeModal(); save(); sbPushNow(); prodder();
 }
 
 function prodder(){
