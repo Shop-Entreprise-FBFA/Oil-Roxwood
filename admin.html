@@ -196,7 +196,7 @@ const GRADES = [
      gravit à la production — il s'attribue au mérite, à la main, dans la fiche du
      runner. D'où montee:null (aucune montée automatique) et merite:true (aucune
      descente automatique non plus : seule la direction le retire). */
-  {nom:'Responsable Runner', quota:5000, mult:2.5, montee:null,  cls:'bg4', merite:true},
+  {nom:'Responsable Runner', quota:3000, mult:2.5, montee:null,  cls:'bg4', merite:true},
 ];
 const GR_RESP = 4;     // index du Responsable Runner dans GRADES
 const GR_MAX_AUTO = 3; // dernier grade atteignable par montée automatique (Expert)
@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-149';
+const APP_VERSION='C-150';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-150',d:'30/11/2026',t:'Responsable Runner : quota à 3 000',items:[
+   ['🎯','Quota du Responsable Runner','Le quota hebdomadaire du grade Responsable Runner passe de 5 000 à 3 000 barils (valeur d’usine ; un réglage fait dans Paramètres reste prioritaire).']
+ ]},
  {v:'C-149',d:'29/11/2026',t:'Produits dérivés : plusieurs produits par vente',items:[
    ['🧾','Déclarer plusieurs produits d’un coup','Le formulaire affiche tous les produits : tu mets une quantité sur ceux vendus (prix catalogue pré-rempli, modifiable ligne par ligne). Une seule vente, un seul total. Si un prix diffère du catalogue, la vente part en validation.']
  ]},
