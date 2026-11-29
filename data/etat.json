@@ -67125,9 +67125,9 @@
    "sem": 46
   }
  },
- "_cid": "ed1vdzko4op",
- "_maj": 1795963801542,
- "_rev": "3dmfojmjqjp-mx1yhdj8",
+ "_cid": "jsutx28a6z",
+ "_maj": 1795963816513,
+ "_rev": "7nitl6pdaq4-mx1yhkqd",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795963729717,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795963801542,
+  "journal": 1795963816513,
   "pending": 1795655061205,
-  "prodDer": 1795963801542,
+  "prodDer": 1795963816513,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67150,7 +67150,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795963751840,
+  "_tables": 1795963801542,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67175,6 +67175,21 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795963818845,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de la vente du 2026-11-27 (ryujin) → 20 000 $"
+  },
+  {
+   "t": 1795963815824,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de la vente du 2026-11-27 (kokuen) → 20 000 $"
+  },
+  {
+   "t": 1795963812184,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de la vente du 2026-11-27 (tsuchigami) → 20 000 $"
+  },
   {
    "t": 1795963803875,
    "u": "Diego Herrera",
@@ -68659,21 +68674,6 @@
    "t": 1795110369126,
    "u": "Stella Collins",
    "a": "Rôle aligné depuis Discord (relevé du bot) : Emma Collins-rodriguez · Responsable commercial → Commercial"
-  },
-  {
-   "t": 1795089510717,
-   "u": "Stella Collins",
-   "a": "Sanctions Discord reprises : Yanis Fekir"
-  },
-  {
-   "t": 1795029416284,
-   "u": "Diego Herrera",
-   "a": "Absences Discord reprises : Mia Sanchez"
-  },
-  {
-   "t": 1795026352897,
-   "u": "Stella Collins",
-   "a": "Vente rapide sans facture : 1 bidon(s) — Employé Mark Dupont (vendeur : Stella Collins)"
   }
  ],
  "prodDer": {
@@ -69100,6 +69100,11 @@
      "ryujin": 1,
      "tsuchigami": 2,
      "kokuen": 3
+    },
+    "pr": {
+     "tsuchigami": 20000,
+     "kokuen": 20000,
+     "ryujin": 20000
     }
    },
    {
@@ -69465,7 +69470,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:50:11.012Z",
+  "maj": "2026-11-29T14:50:20.341Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
