@@ -23577,6 +23577,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23600,14 +23608,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -67202,9 +67202,9 @@
    "sem": 46
   }
  },
- "_cid": "jsutx28a6z",
- "_maj": 1795986647860,
- "_rev": "7rcb4voi8co-mx2c317n",
+ "_cid": "7870zdgyjlg",
+ "_maj": 1795986699795,
+ "_rev": "elumqqh4wlf-mx2c3z39",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795976205159,
@@ -67227,7 +67227,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795986647850,
+  "_tables": 1795986699795,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67241,13 +67241,14 @@
   "_avertVus": 1795655061205,
   "_signeVus": 1795899124840,
   "sanctions": 1795977007393,
-  "_sancFix1": 1795655061205,
   "historique": 1795982151331,
+  "_sancFix1": 1795655061205,
   "_evtFix1": 1795655061205,
   "_stkFix1": 1795655061205,
   "stocks": 1795655061205,
   "botcfg": 1795960381112,
-  "_botFix1": 1795822347563
+  "_botFix1": 1795822347563,
+  "evtFermes": 1795986647860
  },
  "_qcFix1": true,
  "_wkFix1": true,
@@ -69618,7 +69619,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T21:10:56.484Z",
+  "maj": "2026-11-29T21:11:40.389Z",
   "semaine": 48,
   "totalBarils": 191926,
   "ca": 959630,
@@ -82411,5 +82412,10 @@
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
- "_botFix1": true
+ "_botFix1": true,
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
+ }
 }
