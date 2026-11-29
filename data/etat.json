@@ -67125,9 +67125,9 @@
    "sem": 46
   }
  },
- "_cid": "x0rtoz397so",
- "_maj": 1795962467855,
- "_rev": "toclijqz6fp-mx1xoqsj",
+ "_cid": "2xb0yzsof3g",
+ "_maj": 1795962473881,
+ "_rev": "tvo7hqnn40s-mx1xoulv",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795959713564,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795962465570,
+  "journal": 1795962473881,
   "pending": 1795655061205,
-  "prodDer": 1795962465570,
+  "prodDer": 1795962473881,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67150,7 +67150,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795962467855,
+  "_tables": 1795962445499,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67175,6 +67175,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795962476575,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « crudo » → 13 500 $"
+  },
   {
    "t": 1795962468264,
    "u": "Diego Herrera",
@@ -68669,11 +68674,6 @@
    "t": 1795001332700,
    "u": "Diego Herrera",
    "a": "Sanctions Discord reprises : Yanis Fekir"
-  },
-  {
-   "t": 1795000247051,
-   "u": "Diego Herrera",
-   "a": "Sanctions Discord reprises : Idhir Ramaoui · Jérome Johns"
   }
  ],
  "prodDer": {
@@ -68692,7 +68692,7 @@
    },
    {
     "n": "crudo",
-    "p": 15000
+    "p": 13500
    },
    {
     "n": "4 objets",
@@ -69225,6 +69225,18 @@
     "date": "2026-11-29",
     "prix": 13500,
     "raison": ""
+   },
+   {
+    "produit": "crudo",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "crudo",
+    "date": "2026-11-29",
+    "prix": 13500,
+    "raison": ""
    }
   ],
   "sem": {
@@ -69440,7 +69452,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:27:55.171Z",
+  "maj": "2026-11-29T14:28:00.115Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
