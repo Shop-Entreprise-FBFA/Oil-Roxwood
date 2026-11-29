@@ -23571,6 +23571,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23594,14 +23602,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -62682,6 +62682,23 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1795977007627,
+    "srcId": "1795977000298",
+    "nom": "Otto jimminez",
+    "discord": "1213482703349882880",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-11-29",
+    "motif": "abandon de véhicule non cassé",
+    "par": "⚫ Tyler Collins (Discord)",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null,
+    "auto": true
+   },
+   {
     "id": 1795899163971,
     "nom": "dagobert michel",
     "discord": "1217280117923905538",
@@ -64667,6 +64684,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1795977007604,
+    "u": "⚫ Tyler Collins (Discord)",
+    "a": "Rappel oral · Conduite inappropriée — « abandon de véhicule non cassé » (donnée sur Discord)",
+    "nom": "Otto jimminez",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1795977007627
+   },
    {
     "t": 1795899163430,
     "u": "Diego Herrera",
@@ -67162,9 +67189,9 @@
    "sem": 46
   }
  },
- "_cid": "bot",
- "_maj": 1795977003173,
- "_rev": "5izr0xk8vej-mx26c2c2",
+ "_cid": "7870zdgyjlg",
+ "_maj": 1795977007393,
+ "_rev": "etppydxf1p-mx26c83u",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795976205159,
@@ -67173,7 +67200,7 @@
   "sheets": 1795975412463,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795965255981,
+  "journal": 1795977007393,
   "pending": 1795655061205,
   "prodDer": 1795965255981,
   "runners": 1795951703771,
@@ -67187,7 +67214,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795977003173,
+  "_tables": 1795977007393,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67200,9 +67227,9 @@
   "_ventesIgnore": 1795655061205,
   "_avertVus": 1795655061205,
   "_signeVus": 1795899124840,
-  "sanctions": 1795899161747,
-  "_sancFix1": 1795655061205,
+  "sanctions": 1795977007393,
   "historique": 1795655061205,
+  "_sancFix1": 1795655061205,
   "_evtFix1": 1795655061205,
   "_stkFix1": 1795655061205,
   "stocks": 1795655061205,
@@ -67213,6 +67240,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795977007604,
+   "u": "William Rodriguez-Collins",
+   "a": "Sanctions Discord reprises : Otto jimminez"
+  },
   {
    "t": 1795965258439,
    "u": "Diego Herrera",
@@ -68707,11 +68739,6 @@
    "t": 1795179908391,
    "u": "Diego Herrera",
    "a": "Stock : produit créé « HORNYS »"
-  },
-  {
-   "t": 1795179893446,
-   "u": "Diego Herrera",
-   "a": "Stock : produit créé « LINTERNA »"
   }
  ],
  "prodDer": {
@@ -69579,7 +69606,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T18:30:00.146Z",
+  "maj": "2026-11-29T18:30:07.626Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
