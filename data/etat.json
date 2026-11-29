@@ -67125,9 +67125,9 @@
    "sem": 46
   }
  },
- "_cid": "0lixaolazqn",
- "_maj": 1795962584830,
- "_rev": "rt0o6wgcd7l-mx1xr6om",
+ "_cid": "2xb0yzsof3g",
+ "_maj": 1795962614889,
+ "_rev": "li4e2sii5j-mx1xrth0",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795959713564,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795962473881,
+  "journal": 1795962614889,
   "pending": 1795655061205,
-  "prodDer": 1795962544410,
+  "prodDer": 1795962614889,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67150,7 +67150,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795962584830,
+  "_tables": 1795962614889,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67164,8 +67164,8 @@
   "_avertVus": 1795655061205,
   "_signeVus": 1795899124840,
   "sanctions": 1795899161747,
-  "historique": 1795655061205,
   "_sancFix1": 1795655061205,
+  "historique": 1795655061205,
   "_evtFix1": 1795655061205,
   "_stkFix1": 1795655061205,
   "stocks": 1795655061205,
@@ -67175,6 +67175,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795962617583,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « crudo » → 15 000 $"
+  },
   {
    "t": 1795962476575,
    "u": "Diego Herrera",
@@ -68669,11 +68674,6 @@
    "t": 1795004047175,
    "u": "Laurent Roquel",
    "a": "Achats de fer : 5 relevé(s) repris du salon"
-  },
-  {
-   "t": 1795001332700,
-   "u": "Diego Herrera",
-   "a": "Sanctions Discord reprises : Yanis Fekir"
   }
  ],
  "prodDer": {
@@ -68692,7 +68692,7 @@
    },
    {
     "n": "crudo",
-    "p": 13500
+    "p": 15000
    },
    {
     "n": "4 objets",
@@ -69245,7 +69245,7 @@
    {
     "produit": "crudo",
     "date": "2026-11-29",
-    "prix": 13500,
+    "prix": 15000,
     "raison": ""
    }
   ],
@@ -69462,7 +69462,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:29:49.078Z",
+  "maj": "2026-11-29T14:30:18.612Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
@@ -81685,9 +81685,9 @@
   "1793580275560"
  ],
  "_tablesSupp": [],
+ "_accFix1": true,
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
- "_botFix1": true,
- "_accFix1": true
+ "_botFix1": true
 }
