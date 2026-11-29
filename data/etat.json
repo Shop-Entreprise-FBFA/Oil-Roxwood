@@ -67125,9 +67125,9 @@
    "sem": 46
   }
  },
- "_cid": "jsutx28a6z",
- "_maj": 1795964373364,
- "_rev": "s8nryv7brur-mx1yttac",
+ "_cid": "rls4rhgj2q",
+ "_maj": 1795964427911,
+ "_rev": "f48fv5awchg-mx1yuo3h",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795963729717,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795964007781,
+  "journal": 1795964427911,
   "pending": 1795655061205,
-  "prodDer": 1795964007781,
+  "prodDer": 1795964427911,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67150,7 +67150,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795964327828,
+  "_tables": 1795964427911,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67175,6 +67175,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795964430318,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : « 4 objets » = pack de 1× flarex + 1× piper + 1× sparky + 1× crudo"
+  },
   {
    "t": 1795964010114,
    "u": "Diego Herrera",
@@ -68669,11 +68674,6 @@
    "t": 1795179417913,
    "u": "Diego Herrera",
    "a": "Stock : coffre « Entrepot RH » recompté (3 produits, 69 unités)"
-  },
-  {
-   "t": 1795179409737,
-   "u": "Diego Herrera",
-   "a": "Stock : produit créé « Radio »"
   }
  ],
  "prodDer": {
@@ -68696,7 +68696,25 @@
    },
    {
     "n": "4 objets",
-    "p": 45000
+    "p": 45000,
+    "comp": [
+     {
+      "n": "flarex",
+      "q": 1
+     },
+     {
+      "n": "piper",
+      "q": 1
+     },
+     {
+      "n": "sparky",
+      "q": 1
+     },
+     {
+      "n": "crudo",
+      "q": 1
+     }
+    ]
    },
    {
     "n": "Octobre Rose 2K26",
@@ -69527,7 +69545,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:59:51.301Z",
+  "maj": "2026-11-29T15:00:31.229Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
