@@ -67126,8 +67126,8 @@
   }
  },
  "_cid": "rls4rhgj2q",
- "_maj": 1795964452140,
- "_rev": "aloaioj1qu-mx1yv6n8",
+ "_maj": 1795964457146,
+ "_rev": "koevstn1bzk-mx1yvafx",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795963729717,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795964452140,
+  "journal": 1795964457146,
   "pending": 1795655061205,
-  "prodDer": 1795964452140,
+  "prodDer": 1795964457146,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67175,6 +67175,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795964459552,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « crudo » → 15 000 $"
+  },
+  {
+   "t": 1795964457158,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « sparky » → 15 000 $"
+  },
   {
    "t": 1795964454546,
    "u": "Diego Herrera",
@@ -68664,16 +68674,6 @@
    "t": 1795179698521,
    "u": "Diego Herrera",
    "a": "Stock : produit créé « Anneau du Raffineur »"
-  },
-  {
-   "t": 1795179684737,
-   "u": "Diego Herrera",
-   "a": "Stock : produit créé « CapOil »"
-  },
-  {
-   "t": 1795179537024,
-   "u": "Diego Herrera",
-   "a": "Stock : coffre modifié « Coffre Commercial Transfo »"
   }
  ],
  "prodDer": {
@@ -68688,11 +68688,11 @@
    },
    {
     "n": "sparky",
-    "p": 13500
+    "p": 15000
    },
    {
     "n": "crudo",
-    "p": 13500
+    "p": 15000
    },
    {
     "n": "4 objets",
@@ -69015,6 +69015,9 @@
     "q": {
      "Octobre Rose 2K26": 2,
      "crudo": 1
+    },
+    "pr": {
+     "crudo": 15000
     }
    },
    {
@@ -69147,6 +69150,9 @@
     "qui": "William Rodriguez-Collins",
     "q": {
      "crudo": 1
+    },
+    "pr": {
+     "crudo": 15000
     }
    },
    {
@@ -69298,18 +69304,6 @@
     "raison": "Prix de départ"
    },
    {
-    "produit": "sparky",
-    "date": "2026-11-29",
-    "prix": 13500,
-    "raison": ""
-   },
-   {
-    "produit": "crudo",
-    "date": "2026-11-29",
-    "prix": 13500,
-    "raison": ""
-   },
-   {
     "produit": "flarex",
     "date": "2026-11-29",
     "prix": 15000,
@@ -69317,6 +69311,18 @@
    },
    {
     "produit": "piper",
+    "date": "2026-11-29",
+    "prix": 15000,
+    "raison": "Modification du prix"
+   },
+   {
+    "produit": "sparky",
+    "date": "2026-11-29",
+    "prix": 15000,
+    "raison": "Modification du prix"
+   },
+   {
+    "produit": "crudo",
     "date": "2026-11-29",
     "prix": 15000,
     "raison": "Modification du prix"
@@ -69535,7 +69541,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T15:00:55.268Z",
+  "maj": "2026-11-29T15:01:00.189Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
