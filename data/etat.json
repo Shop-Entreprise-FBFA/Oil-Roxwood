@@ -16579,11 +16579,11 @@
    {
     "nom": "Tyler Collins",
     "grade": "Co Patron",
-    "menus": false,
+    "menus": true,
     "boissons": false,
     "bidons": false,
-    "date": "",
-    "don": "",
+    "date": "2026-11-29",
+    "don": "Stella Collins",
     "permis": ""
    },
    {
@@ -16688,7 +16688,7 @@
    },
    {
     "nom": "Booskap Ba",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -16728,7 +16728,7 @@
    },
    {
     "nom": "Freddy Carlson",
-    "grade": "Raffineur",
+    "grade": "Intérimaire",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -16758,7 +16758,7 @@
    },
    {
     "nom": "Maruis Caplant",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -67038,17 +67038,17 @@
   }
  },
  "_cid": "ed1vdzko4op",
- "_maj": 1795957889790,
- "_rev": "lfybi0cvmos-mx1uyhdk",
+ "_maj": 1795957906694,
+ "_rev": "2lkcyjmp9gw-mx1uyt0x",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
   "users": 1795867627837,
   "weeks": 1795655061205,
-  "sheets": 1795953736015,
+  "sheets": 1795957906694,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795953736015,
+  "journal": 1795957903207,
   "pending": 1795655061205,
   "prodDer": 1795951604902,
   "runners": 1795951703771,
@@ -67062,7 +67062,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795957889790,
+  "_tables": 1795957903207,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67087,6 +67087,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795957902032,
+   "u": "Stella Collins",
+   "a": "Éligibilité : 3 grade(s) réalignés sur l'effectif — Booskap Ba : Raffineur Confirmé → Raffineur Expert · Freddy Carlson : Raffineur → Intérimaire · Maruis Caplant : Raffineur → Raffineur Expert"
+  },
   {
    "t": 1795953738685,
    "u": "Diego Herrera",
@@ -68581,11 +68586,6 @@
    "t": 1794917176148,
    "u": "Diego Herrera",
    "a": "Sanctions Discord reprises : Yann Zigzag · Straviski Vorkuta"
-  },
-  {
-   "t": 1794910482847,
-   "u": "Diego Herrera",
-   "a": "Absences Discord reprises : Pedro Alonzo"
   }
  ],
  "prodDer": {
@@ -69287,7 +69287,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T13:11:30.681Z",
+  "maj": "2026-11-29T13:11:45.777Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
