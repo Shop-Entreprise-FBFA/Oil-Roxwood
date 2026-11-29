@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-148';
+const APP_VERSION='C-149';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-149',d:'29/11/2026',t:'Produits dérivés : plusieurs produits par vente',items:[
+   ['🧾','Déclarer plusieurs produits d’un coup','Le formulaire affiche tous les produits : tu mets une quantité sur ceux vendus (prix catalogue pré-rempli, modifiable ligne par ligne). Une seule vente, un seul total. Si un prix diffère du catalogue, la vente part en validation.']
+ ]},
  {v:'C-148',d:'29/11/2026',t:'Événements : fermer, et voir qui participe aux giveaways',items:[
    ['📁','Fermer un événement','Boutons « Fermer » sur les classements, les giveaways terminés et les matchs terminés : ils quittent la page sans rien effacer (les points restent). « Voir les fermés » puis « Rouvrir » les ramène.'],
    ['👥','Qui participe à un giveaway','Clic sur « N participant(s) » : la liste des noms (avec recherche, gagnants marqués 🏆, bouton Copier). Demande que giveaway.py soit à jour sur le serveur du bot.']
@@ -7368,15 +7371,15 @@ function pdDeclHTML(){
   const st=r=>r.st==='att'?'<span class="bt-pill g">⏳ à valider</span>':r.st==='ref'?'<span class="bt-pill ko">refusée</span>':'<span class="bt-pill ok">validée</span>';
   return `<div class="grid" style="grid-template-columns:400px 1fr;gap:16px;margin-bottom:16px;align-items:start">
    <div class="panel"><h3>＋ Déclarer une vente</h3>
-     <div class="lbl">Produit</div><select class="field" id="pdD_p" style="width:100%" onchange="window._pdDP=this.value;pdDeclPrixDefaut()">${D.cols.map(c=>`<option${c.n===window._pdDP?' selected':''}>${esc(c.n)}</option>`).join('')}</select>
-     <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Quantité</div><input class="field" type="number" min="1" id="pdD_q" value="1" oninput="pdDeclApercu()" style="width:100%"></div>
-       <div><div class="lbl">Prix unitaire ($)</div><input class="field" type="number" min="0" id="pdD_x" value="${c0?nn(c0.p):''}" oninput="pdDeclApercu()" style="width:100%"></div></div>
-     <div class="lbl" style="margin-top:10px">Date</div><input class="field" type="date" id="pdD_d" value="${today}" style="width:100%">
+     <div class="lbl">Date</div><input class="field" type="date" id="pdD_d" value="${today}" style="width:100%" oninput="pdDeclApercu()">
+     <div style="display:flex;gap:8px;margin:12px 0 2px;font-size:11px" class="pd-m"><span style="flex:1">Produit</span><span style="width:60px;text-align:center">Qté</span><span style="width:88px">Prix unit.</span><span style="width:80px;text-align:right">Total</span></div>
+     ${D.cols.map(c=>`<div class="bt-li pdG" data-n="${esc(c.n)}" style="gap:8px"><div class="sp"><b>${esc(c.n)}</b>${c.comp&&c.comp.length?' <span class="bt-pill g">pack</span>':''}<div class="pd-m">catalogue ${fmt(nn(c.p))} $</div></div>
+       <input class="field pdG_q" type="number" min="0" step="1" value="0" style="width:60px;text-align:center" oninput="pdDeclApercu()"><input class="field pdG_x" type="number" min="0" value="${nn(c.p)}" style="width:88px" oninput="pdDeclApercu()"><b class="pdG_t" style="min-width:80px;text-align:right">—</b></div>`).join('')||'<div class="empty">Aucun produit</div>'}
      <div id="pdD_ap" style="margin:12px 0"></div>
      <div class="lbl">Vendeur</div><div class="field" style="display:flex;align-items:center;gap:8px">${esc(moi||'—')} <span class="bt-pill">auto</span></div>
      <div class="lbl" style="margin-top:10px">Note (facultatif)</div><input class="field" type="text" id="pdD_n" placeholder="Client, remise, promo…" style="width:100%">
      <div style="margin-top:14px"><button class="btn btn-gold" onclick="pdDeclarer()">Enregistrer la vente</button></div>
-     <div class="hint" style="margin-top:8px">Le prix saisi est <b>gardé tel quel</b> sur cette vente. S’il est différent du catalogue, la vente part en validation chez le patron ou le co-patron.</div></div>
+     <div class="hint" style="margin-top:8px">Mets une quantité sur chaque produit vendu : tout est enregistré en <b>une seule vente</b>. Chaque prix est <b>gardé tel quel</b> ; s’il diffère du catalogue, la vente part en validation chez le patron ou le co-patron.</div></div>
    <div>
     ${peut?`<div class="panel" style="margin-bottom:16px;overflow-x:auto"><h3>⏳ Ventes à valider ${att.length?`<span class="bt-pill g">${att.length}</span>`:''}</h3>
       ${att.length?`<table><thead><tr><th>Date</th><th>Vendeur</th><th>Produit</th><th>Qté</th><th>Prix déclaré</th><th>Catalogue</th><th>Écart</th><th>Total</th><th></th></tr></thead><tbody>${att.map(ligneAtt).join('')}</tbody></table>
@@ -7386,18 +7389,31 @@ function pdDeclHTML(){
       ${miennes.length?`<table><thead><tr><th>Date</th><th>Produit</th><th>Qté</th><th>Prix</th><th>Total</th><th>Écart</th><th>Statut</th></tr></thead><tbody>${miennes.map(({r})=>pdLignesVente(r).map(l=>`<tr><td>${esc((r.date||'').slice(8)+'/'+(r.date||'').slice(5,7))}</td><td>${esc(l.c.n)}</td><td class="num">${fmt(l.q)}</td><td class="num">${fmt(l.p)} $</td><td class="num"><b>${fmt(l.q*l.p)} $</b></td><td>${pdEcartPill(l.p,l.cat)}</td><td>${st(r)}</td></tr>`).join('')).join('')}</tbody></table>`:'<div class="empty">Aucune vente déclarée par toi pour l’instant</div>'}</div>
    </div></div>`;
 }
-function pdDeclPrixDefaut(){ const c=pdData().cols.find(x=>x.n===window._pdDP); if(c&&$('#pdD_x')) $('#pdD_x').value=nn(c.p); pdDeclApercu(); }
+function pdDeclLignes(){
+  const D=pdData(), d=($('#pdD_d')||{}).value||'', out=[];
+  document.querySelectorAll('.pdG').forEach(el=>{
+    const n=el.getAttribute('data-n'), c=D.cols.find(x=>x.n===n); if(!c) return;
+    const q=Math.floor(+el.querySelector('.pdG_q').value||0), xs=el.querySelector('.pdG_x').value, x=+xs||0;
+    el.style.opacity=q>0?'':'.5';
+    const t=el.querySelector('.pdG_t'); t.textContent=q>0?fmt(q*x)+' $':'—';
+    if(q>0) out.push({c,n,q,x:xs===''?NaN:x,cat:nn(pdPrixA(c,d))});
+  });
+  return out;
+}
 function pdDeclApercu(){
-  const c=pdData().cols.find(x=>x.n===($('#pdD_p')||{}).value); const el=$('#pdD_ap'); if(!c||!el) return;
-  const q=nn($('#pdD_q').value), x=nn($('#pdD_x').value), cat=nn(c.p), diff=cat>0&&x!==cat;
-  el.innerHTML=`<div class="panel kpi" style="margin:0"><div class="lbl">Total de la vente</div><div class="val" style="font-size:32px;color:var(--green)">${fmt(q*x)} $</div><div class="delta">${fmt(q)} × ${fmt(x)} $ · catalogue ${fmt(cat)} $ ${cat>0?pdEcartPill(x,cat):''}</div></div>${diff?'<div class="bt-note" style="margin:10px 0 0">⏳ Prix différent du catalogue : la vente sera <b>envoyée en validation</b> au patron / co-patron.</div>':''}`;
+  const el=$('#pdD_ap'); if(!el) return; const L=pdDeclLignes();
+  const tot=L.reduce((a,l)=>a+l.q*(l.x||0),0), art=L.reduce((a,l)=>a+l.q,0), diff=L.filter(l=>l.cat>0&&Math.round(l.x)!==Math.round(l.cat));
+  el.innerHTML=`<div class="panel kpi" style="margin:0"><div class="lbl">Total de la vente</div><div class="val" style="font-size:32px;color:var(--green)">${fmt(tot)} $</div><div class="delta">${fmt(art)} article(s) · ${L.length} produit(s) ${L.length?(diff.length?`<span class="bt-pill g">${diff.length} prix ≠ catalogue</span>`:'<span class="bt-pill ok">catalogue</span>'):''}</div></div>${diff.length?'<div class="bt-note" style="margin:10px 0 0">⏳ Un prix diffère du catalogue : la vente sera <b>envoyée en validation</b> au patron / co-patron.</div>':''}`;
 }
 function pdDeclarer(){
-  const D=pdData(), nom=$('#pdD_p').value, c=D.cols.find(x=>x.n===nom), q=nn($('#pdD_q').value), x=$('#pdD_x').value, d=$('#pdD_d').value;
-  if(!c||!(q>0)||x===''||!(+x>=0)||!d) return toast('⚠️ Produit, quantité, prix et date requis');
-  const px=+x, cat=pdPrixA(c,d), ecart=Math.round(px)!==Math.round(cat);
-  D.rows.push({date:d,qui:pdMoi(),q:{[nom]:q},pr:{[nom]:px},cat:{[nom]:cat},decl:1,st:ecart?'att':'ok',note:String($('#pdD_n').value||'').trim()});
-  jlog('Produits dérivés : vente déclarée '+fmt(q)+' × '+nom+' à '+fmt(px)+' $'+(ecart?' (à valider)':''));
+  const D=pdData(), d=$('#pdD_d').value, L=pdDeclLignes();
+  if(!d) return toast('⚠️ Date requise');
+  if(!L.length) return toast('⚠️ Mets une quantité sur au moins un produit');
+  if(L.some(l=>!(l.x>=0))) return toast('⚠️ Prix manquant sur une ligne');
+  const q={},pr={},cat={}; L.forEach(l=>{ q[l.n]=l.q; pr[l.n]=l.x; cat[l.n]=l.cat; });
+  const ecart=L.some(l=>Math.round(l.x)!==Math.round(l.cat));
+  D.rows.push({date:d,qui:pdMoi(),q,pr,cat,decl:1,st:ecart?'att':'ok',note:String($('#pdD_n').value||'').trim()});
+  jlog('Produits dérivés : vente déclarée '+L.map(l=>fmt(l.q)+' × '+l.n+' à '+fmt(l.x)+' $').join(', ')+(ecart?' (à valider)':''));
   save(); sbPushNow(); prodder();
   toast(ecart?'⏳ Prix différent du catalogue : envoyée à la direction pour validation':'✅ Vente enregistrée');
 }
