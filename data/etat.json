@@ -67126,8 +67126,8 @@
   }
  },
  "_cid": "rls4rhgj2q",
- "_maj": 1795964441101,
- "_rev": "iy27r8jqiwg-mx1yv2wj",
+ "_maj": 1795964452140,
+ "_rev": "aloaioj1qu-mx1yv6n8",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795963729717,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795964427911,
+  "journal": 1795964452140,
   "pending": 1795655061205,
-  "prodDer": 1795964441101,
+  "prodDer": 1795964452140,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67175,6 +67175,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795964454546,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « piper » → 15 000 $"
+  },
+  {
+   "t": 1795964451128,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « flarex » → 15 000 $"
+  },
   {
    "t": 1795964430318,
    "u": "Diego Herrera",
@@ -68664,27 +68674,17 @@
    "t": 1795179537024,
    "u": "Diego Herrera",
    "a": "Stock : coffre modifié « Coffre Commercial Transfo »"
-  },
-  {
-   "t": 1795179526801,
-   "u": "Diego Herrera",
-   "a": "Stock : coffre créé « Coffre CommercialTransfo »"
-  },
-  {
-   "t": 1795179417913,
-   "u": "Diego Herrera",
-   "a": "Stock : coffre « Entrepot RH » recompté (3 produits, 69 unités)"
   }
  ],
  "prodDer": {
   "cols": [
    {
     "n": "flarex",
-    "p": 13500
+    "p": 15000
    },
    {
     "n": "piper",
-    "p": 13500
+    "p": 15000
    },
    {
     "n": "sparky",
@@ -69280,46 +69280,46 @@
     "raison": "Prix de départ"
    },
    {
+    "produit": "piper",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "sparky",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "crudo",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "sparky",
+    "date": "2026-11-29",
+    "prix": 13500,
+    "raison": ""
+   },
+   {
+    "produit": "crudo",
+    "date": "2026-11-29",
+    "prix": 13500,
+    "raison": ""
+   },
+   {
     "produit": "flarex",
     "date": "2026-11-29",
-    "prix": 13500,
-    "raison": ""
-   },
-   {
-    "produit": "piper",
-    "date": "0000-00-00",
     "prix": 15000,
-    "raison": "Prix de départ"
+    "raison": "Modification du prix"
    },
    {
     "produit": "piper",
     "date": "2026-11-29",
-    "prix": 13500,
-    "raison": ""
-   },
-   {
-    "produit": "sparky",
-    "date": "0000-00-00",
     "prix": 15000,
-    "raison": "Prix de départ"
-   },
-   {
-    "produit": "crudo",
-    "date": "0000-00-00",
-    "prix": 15000,
-    "raison": "Prix de départ"
-   },
-   {
-    "produit": "sparky",
-    "date": "2026-11-29",
-    "prix": 13500,
-    "raison": ""
-   },
-   {
-    "produit": "crudo",
-    "date": "2026-11-29",
-    "prix": 13500,
-    "raison": ""
+    "raison": "Modification du prix"
    }
   ],
   "sem": {
@@ -69535,7 +69535,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T15:00:50.419Z",
+  "maj": "2026-11-29T15:00:55.268Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
