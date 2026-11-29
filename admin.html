@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-146';
+const APP_VERSION='C-147';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-147',d:'29/11/2026',t:'Produits dérivés : achats modifiables',items:[
+   ['✏️','Modifier un achat directement','Dans l’historique des achats, la date, le produit, la quantité et le prix total se changent sur place : le coût par pièce, le stock et le bénéfice se recalculent aussitôt.']
+ ]},
  {v:'C-146',d:'29/11/2026',t:'Produits dérivés : les packs',items:[
    ['🧩','Packs (offres qui réunissent plusieurs produits)','Bouton 🧩 sur un produit : tu indiques ce qu’il contient (ex. « 4 objets » = crudo + flarex + sparky + piper). Chaque pack vendu sort du stock de chacun de ses produits, et son prix de vente est réparti entre eux au prorata de leurs prix catalogue, pour que leur bénéfice en tienne compte. Le pack n’est jamais compté deux fois dans les totaux.']
  ]},
@@ -7173,7 +7176,10 @@ function pdAchatsHTML(P){
      <button class="btn btn-gold" style="margin-top:10px" onclick="pdAchatAdd()">Enregistrer l’achat</button></div>
     <div class="panel"><h3>Stock par produit</h3>${P.prod.map(p=>`<div class="pd-rk" style="grid-template-columns:1fr auto"><div><b>${esc(p.c.n)}</b><div class="pd-m">${fmt(p.qa)} achetés · ${fmt(p.qv)} vendus${p.cout>0?` · ${fmt(Math.round(p.cout))} $ / pièce`:''}</div></div><b style="color:${p.stock<0?'var(--red)':'inherit'}">${fmt(p.stock)}</b></div>`).join('')}</div></div>
    <div class="panel" style="overflow-x:auto"><h3>Historique des achats</h3>
-    ${ordre.length?`<table><thead><tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Total payé</th><th>Par pièce</th><th></th></tr></thead><tbody>${ordre.map(({a,i})=>`<tr><td>${esc(a.date||'')}</td><td>${esc(a.produit)}</td><td class="num">${fmt(nn(a.qte))}</td><td class="num">${fmt(nn(a.total))} $</td><td class="num">${nn(a.qte)>0?fmt(Math.round(nn(a.total)/nn(a.qte)))+' $':'—'}</td><td><button class="btn btn-sm btn-red" title="Supprimer cet achat" onclick="pdAchatDel(${i})">✕</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun achat enregistré. Exemple : 100 pièces payées 430 000 $ → 4 300 $ la pièce.</div>'}
+    ${ordre.length?`<table><thead><tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Total payé</th><th>Par pièce</th><th></th></tr></thead><tbody>${ordre.map(({a,i})=>`<tr><td><input class="field" type="date" value="${esc(a.date||'')}" style="width:140px" onchange="pdAchatMod(${i},'date',this.value)"></td>
+      <td><select class="field" style="width:100%;min-width:130px" onchange="pdAchatMod(${i},'produit',this.value)">${D.cols.map(c=>`<option${c.n===a.produit?' selected':''}>${esc(c.n)}</option>`).join('')}${D.cols.some(c=>c.n===a.produit)?'':`<option selected>${esc(a.produit)}</option>`}</select></td>
+      <td><input class="field" type="number" min="1" value="${nn(a.qte)}" style="width:90px;text-align:right" onchange="pdAchatMod(${i},'qte',this.value)"></td>
+      <td style="white-space:nowrap"><input class="field" type="number" min="0" value="${nn(a.total)}" style="width:120px;text-align:right" onchange="pdAchatMod(${i},'total',this.value)"> $</td><td class="num">${nn(a.qte)>0?fmt(Math.round(nn(a.total)/nn(a.qte)))+' $':'—'}</td><td><button class="btn btn-sm btn-red" title="Supprimer cet achat" onclick="pdAchatDel(${i})">✕</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun achat enregistré. Exemple : 100 pièces payées 430 000 $ → 4 300 $ la pièce.</div>'}
    </div></div>`;
 }
 function pdSemHTML(P){
@@ -7270,6 +7276,14 @@ function pdAchatAdd(){
   D.achats.push({id:Date.now().toString(36),date:d,produit:pr,qte:q,total:t});
   jlog(`Produits dérivés : achat de ${fmt(q)} × ${pr} pour ${fmt(t)} $`);
   save(); sbPushNow(); prodder(); toast('✅ Achat enregistré');
+}
+function pdAchatMod(i,k,v){
+  const a=pdData().achats[i]; if(!a) return;
+  if(k==='qte'){ v=Math.floor(+v||0); if(!(v>0)) return toast('⚠️ Quantité invalide'); }
+  else if(k==='total'){ v=Math.max(0,+v||0); }
+  else if(k==='date'&&!v) return;
+  a[k]=v; jlog('Produits dérivés : achat de '+a.produit+' modifié ('+k+')');
+  save(); sbPushNow(); prodder();
 }
 function pdAchatDel(i){
   const D=pdData(), a=D.achats[i]; if(!a||!confirm('Supprimer cet achat ?')) return;
