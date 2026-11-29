@@ -67126,8 +67126,8 @@
   }
  },
  "_cid": "2xb0yzsof3g",
- "_maj": 1795962459478,
- "_rev": "yjhwj2ynasp-mx1xohf8",
+ "_maj": 1795962465570,
+ "_rev": "t36vksdibu-mx1xom24",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795959713564,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795962459478,
+  "journal": 1795962465570,
   "pending": 1795655061205,
-  "prodDer": 1795962459478,
+  "prodDer": 1795962465570,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67175,6 +67175,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795962468264,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « sparky » → 13 500 $"
+  },
   {
    "t": 1795962462172,
    "u": "Diego Herrera",
@@ -68669,11 +68674,6 @@
    "t": 1795000247051,
    "u": "Diego Herrera",
    "a": "Sanctions Discord reprises : Idhir Ramaoui · Jérome Johns"
-  },
-  {
-   "t": 1794997663728,
-   "u": "Diego Herrera",
-   "a": "Contrat(s) signé(s) via Discord : Jérome Johns"
   }
  ],
  "prodDer": {
@@ -68688,7 +68688,7 @@
    },
    {
     "n": "sparky",
-    "p": 15000
+    "p": 13500
    },
    {
     "n": "crudo",
@@ -69213,6 +69213,18 @@
     "date": "2026-11-29",
     "prix": 13500,
     "raison": ""
+   },
+   {
+    "produit": "sparky",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "sparky",
+    "date": "2026-11-29",
+    "prix": 13500,
+    "raison": ""
    }
   ],
   "sem": {
@@ -69428,7 +69440,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:27:43.028Z",
+  "maj": "2026-11-29T14:27:49.036Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
