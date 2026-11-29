@@ -67126,8 +67126,8 @@
   }
  },
  "_cid": "2xb0yzsof3g",
- "_maj": 1795962404742,
- "_rev": "gc4vz1qg49d-mx1xo0es",
+ "_maj": 1795962445499,
+ "_rev": "n1u2d0egkh-mx1xo6lw",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795959713564,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795962336280,
+  "journal": 1795962445499,
   "pending": 1795655061205,
-  "prodDer": 1795962336280,
+  "prodDer": 1795962445499,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67150,7 +67150,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795962389905,
+  "_tables": 1795962445499,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67175,6 +67175,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795962448193,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « flarex » → 13 500 $"
+  },
   {
    "t": 1795962338974,
    "u": "Diego Herrera",
@@ -68669,18 +68674,13 @@
    "t": 1794997663700,
    "u": "Diego Herrera",
    "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Jérome Johns"
-  },
-  {
-   "t": 1794931457038,
-   "u": "Marco Bellini",
-   "a": "Feuille RH triée par grade"
   }
  ],
  "prodDer": {
   "cols": [
    {
     "n": "flarex",
-    "p": 15000
+    "p": 13500
    },
    {
     "n": "piper",
@@ -69189,7 +69189,20 @@
     "total": 344000
    }
   ],
-  "prix": [],
+  "prix": [
+   {
+    "produit": "flarex",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "flarex",
+    "date": "2026-11-29",
+    "prix": 13500,
+    "raison": ""
+   }
+  ],
   "sem": {
    "2026-11-23": {
     "taux": 100
@@ -69403,7 +69416,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:27:20.980Z",
+  "maj": "2026-11-29T14:27:29.012Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
