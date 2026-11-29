@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-140';
+const APP_VERSION='C-142';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,16 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-142',d:'28/11/2026',t:'Produits dérivés : bénéfice, stock, impôt et prix',items:[
+   ['📊','Rentabilité par produit','Pour chaque objet : prix, coût de revient, marge par pièce, stock restant, bénéfice ou déficit, argent immobilisé. Les produits à perte passent en rouge.'],
+   ['📦','Achats par lot','Tu notes un lot (ex. 100 pièces payées 430 000 $) : le coût par pièce (4 300 $) et le stock se calculent tout seuls.'],
+   ['📅','Impôt différent chaque semaine','Un bilan par semaine (chiffre d’affaires, coût, bénéfice, impôt, net) avec un taux d’impôt propre à chaque semaine.'],
+   ['🏷️','Prix, baisses et simulateur','Historique des prix : une vente garde le prix de sa date. Le simulateur montre l’effet d’une baisse avant de l’appliquer.'],
+   ['🧾','Journal des ventes inchangé','Les ventes déjà saisies ne bougent pas : elles sont dans l’onglet Ventes.']
+ ]},
+ {v:'C-141',d:'27/11/2026',t:'Statistiques du bot : les vraies ventes',items:[
+   ['🛢️','Bidons vendus par semaine','Les statistiques du panneau « Gestion du bot » comptaient seulement les bidons demandés par ticket de commande (quelques centaines par semaine), pas les ventes. Un graphique de tes vraies ventes (celles de « Ventes de la semaine » et des clôtures) est ajouté, et le graphique des tickets est renommé pour ne plus prêter à confusion.']
+ ]},
  {v:'C-140',d:'27/11/2026',t:'Paramètres en tuiles',items:[
    ['🧩','Même présentation que les autres rubriques','Paramètres s’ouvre sur des tuiles (Économie, Apparence, Accès & permissions, Grades & barèmes, Données & Discord, Logs en direct, Journal, Gestion du bot, Mises à jour), comme RH, Commercial et Compta. Un clic ouvre la rubrique ; la barre d’onglets reste en haut avec un lien « ← Paramètres » pour revenir aux tuiles.'],
    ['🐛','Les onglets marchent depuis les pages Système','Depuis Logs en direct, Journal ou Gestion du bot, un clic sur Économie, Apparence… ne faisait rien : il ouvre maintenant la bonne rubrique.']
@@ -6873,7 +6883,8 @@ function peDel(id){
 /* ================== PRODUITS DÉRIVÉS (colonnes flexibles) ================== */
 function pdData(){
   S.prodDer=S.prodDer||{cols:[{n:'Couteau',p:0},{n:'Katana',p:0},{n:'Préservatif',p:0},{n:'Bagues',p:0},{n:'Bracelets',p:0}],rows:[]};
-  return S.prodDer;
+  const D=S.prodDer; D.achats=D.achats||[]; D.prix=D.prix||[]; D.sem=D.sem||{};
+  return D;
 }
 function pdStyle(){
   if(document.getElementById('pdStyle')) return;
@@ -6915,13 +6926,18 @@ function pdStyle(){
   .pd-chip button:hover{background:var(--line);color:var(--ink)}
   .pd-sel{background:transparent;border:1px dashed var(--line);color:var(--muted);border-radius:8px;padding:3px 6px;font-size:.78rem;cursor:pointer}
   .pd-av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:.6rem;font-weight:800;margin-right:6px;vertical-align:middle}
+  .pd-box .pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.7rem;font-weight:700;background:var(--panel-3,#241C17);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+  .pd-box .pill.ok{color:var(--green);border-color:var(--green)}
+  .pd-box .pill.ko{color:var(--red);border-color:var(--red)}
+  .pd-box .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pd-kpi .pill{margin-top:4px}
+  .pd-m{color:var(--muted);font-size:.76rem}
   .pd-hd{color:var(--muted);font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;border-top:0!important}
   @media(max-width:900px){.pd-row{grid-template-columns:1fr 1fr}}
   `;
   document.head.appendChild(s);
 }
-function prodder(){
-  pdStyle();
+function pdVentesHTML(){
   const D=pdData();
   const rowHT=r=>D.cols.reduce((a,c)=>a+nn(r.q&&r.q[c.n])*nn(c.p),0);
   const qte=(r,c)=>nn(r.q&&r.q[c.n]);
@@ -6946,11 +6962,7 @@ function prodder(){
       <b style="text-align:right">${fmt(Math.round(rowHT(r)))} $</b>
       <button class="btn btn-sm btn-red" title="Supprimer cette vente" onclick="pdRowDel(${ri})">✕</button>
     </div>`;
-  $('#main').innerHTML=`
-  <div class="topbar">
-    <div><h2>Produits dérivés</h2><div class="sub">${D.cols.length} produit(s) · ${D.rows.length} vente(s)</div></div>
-    <div style="display:flex;gap:10px"><button class="btn btn-gold" onclick="pdRowAdd()">＋ Vente</button></div>
-  </div>
+  return `
   <div class="pd-kpis">
     <div class="pd-kpi"><small>Chiffre d'affaires HT</small><div class="g">${fmt(Math.round(tot))} $</div></div>
     <div class="pd-kpi"><small>Ventes</small><div>${fmt(D.rows.length)}</div></div>
@@ -6968,10 +6980,10 @@ function prodder(){
     <button class="pd-add" onclick="pdColAdd()"><span><span style="font-size:1.6rem;display:block">＋</span>Nouveau produit</span></button>
   </div>
   <div class="pd-cols">
-    <div class="pd-box"><h4>🏆 Classement vendeurs</h4>
+    <div class="panel"><h3>🏆 Classement vendeurs</h3>
       ${classement.length?classement.map(([n,v],i)=>`<div class="pd-rk"><span class="m">${i+1}</span><div>${esc(n)}<div class="b"><i style="width:${Math.round(v/maxV*100)}%"></i></div></div><b>${fmt(Math.round(v))} $</b></div>`).join(''):'<div class="empty">Pas encore de vente</div>'}
     </div>
-    <div class="pd-box"><h4>Journal des ventes</h4>
+    <div class="panel"><h3>Journal des ventes</h3>
       <div class="pd-row pd-hd"><span>Date</span><span>Vendeur</span><span>Produits vendus</span><span style="text-align:right">Prix HT</span><span></span></div>
       ${vues.map(ligne).join('')||'<div class="empty">Aucune vente enregistrée — « ＋ Vente » pour commencer 🗡️</div>'}
       ${ordre.length>LIM?`<div style="text-align:center;margin-top:10px"><button class="btn btn-sm" onclick="window._pdTout=${tout?'false':'true'};prodder()">${tout?'Réduire':`Afficher les ${ordre.length} ventes`}</button></div>`:''}
@@ -6998,7 +7010,10 @@ function pdColDel(ci){
   jlog(`Produits dérivés : colonne « ${c.n} » supprimée`);
   save(); sbPushNow(); prodder();
 }
-function pdColPrix(ci,v){ const D=pdData(); if(D.cols[ci]){ D.cols[ci].p=Math.max(0,+v||0); save(); sbPushNow(); prodder(); } }
+function pdColPrix(ci,v){ const D=pdData(), c=D.cols[ci]; if(!c) return;
+  /* Un produit déjà vendu à un prix connu : on passe par l’historique, sinon toutes les anciennes ventes prendraient le nouveau prix. */
+  if(D.prix.some(h=>h.produit===c.n)||(nn(c.p)>0&&nn(v)!==nn(c.p))) return pdPrixSet(c.n,new Date().toISOString().slice(0,10),v,'Modification du prix');
+  c.p=Math.max(0,+v||0); save(); sbPushNow(); prodder(); }
 function pdRowAdd(){ const D=pdData(); D.rows.push({date:new Date().toISOString().slice(0,10),qui:(currentUser()||{}).user||'',q:{}}); save(); prodder(); }
 function pdRowDel(ri){ const D=pdData(); if(!confirm('Supprimer cette vente ?')) return; D.rows.splice(ri,1); save(); sbPushNow(); prodder(); }
 function pdCell(ri,k,v){
@@ -7007,6 +7022,253 @@ function pdCell(ri,k,v){
   else if(k==='_qui') r.qui=String(v||'').trim();
   else{ r.q=r.q||{}; r.q[k]=Math.max(0,+v||0); }
   save(); prodder();
+}
+
+/* ================== PRODUITS DÉRIVÉS : rentabilité, achats par lot, impôt par semaine, prix ==================
+   Données dans S.prodDer :
+     achats : [{id,date,produit,qte,total}]   un lot = une quantité payée un prix total (coût par pièce = total ÷ quantité)
+     prix   : [{produit,date,prix,raison}]    historique : une vente garde le prix en vigueur à SA date
+     sem    : {lundi:{taux,note}}             taux d’impôt (%) propre à chaque semaine, repris de la précédente si vide
+   Coût de revient = moyenne pondérée de tous les lots du produit. Stock = achats − ventes. */
+const PD_TABS=[['global','🌍 Vue globale'],['renta','📊 Produits'],['achats','📦 Achats & stock'],['sem','📅 Semaines & impôts'],['prix','🏷️ Prix & baisses'],['ventes','🧾 Ventes']];
+const pdS=n=>(n>0?'+ ':n<0?'− ':'')+fmt(Math.round(Math.abs(n)))+' $';
+const pdM=n=>(n<0?'− ':'')+fmt(Math.round(Math.abs(n)))+' $';
+const pdCl=n=>n>0?'var(--green)':n<0?'var(--red)':'inherit';
+function pdLundi(d){
+  const x=new Date(String(d||'')+'T12:00:00'); if(isNaN(x)) return '';
+  x.setDate(x.getDate()-((x.getDay()+6)%7));
+  return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+}
+function pdPrixA(c,date){
+  const D=pdData(), d=date||'0000-00-01'; let b=null;
+  D.prix.forEach(h=>{ if(h.produit===c.n&&h.date<=d&&(!b||h.date>=b.date)) b=h; });
+  return b?nn(b.prix):nn(c.p);
+}
+function pdTauxSem(k){
+  const D=pdData(); let t=0, kk='';
+  Object.keys(D.sem).forEach(x=>{ if(x<=k&&x>=kk&&D.sem[x]&&D.sem[x].taux!=null&&D.sem[x].taux!==''){ kk=x; t=nn(D.sem[x].taux); } });
+  return t;
+}
+function pdCalc(){
+  const D=pdData();
+  const prod=D.cols.map(c=>{
+    let qa=0,ta=0; D.achats.forEach(a=>{ if(a.produit===c.n){ qa+=nn(a.qte); ta+=nn(a.total); } });
+    const cout=qa>0?ta/qa:0; let qv=0,ca=0;
+    D.rows.forEach(r=>{ const q=nn(r.q&&r.q[c.n]); if(q){ qv+=q; ca+=q*pdPrixA(c,r.date); } });
+    const stock=qa-qv;
+    return {c,qa,ta,cout,qv,ca,stock,brut:ca-qv*cout,marge:cout>0?nn(c.p)-cout:null,immo:Math.max(0,stock)*cout};
+  });
+  const coutDe={}; prod.forEach(p=>coutDe[p.c.n]=p.cout);
+  const sm={};
+  const sem=k=>sm[k]=sm[k]||{k,n:0,ca:0,cout:0};
+  D.rows.forEach(r=>{ const k=pdLundi(r.date); if(!k) return; const w=sem(k); w.n++;
+    D.cols.forEach(c=>{ const q=nn(r.q&&r.q[c.n]); if(q){ w.ca+=q*pdPrixA(c,r.date); w.cout+=q*coutDe[c.n]; } }); });
+  Object.keys(D.sem).forEach(sem); sem(lundiCourant());
+  const sems=Object.values(sm).sort((a,b)=>b.k.localeCompare(a.k));
+  sems.forEach(w=>{ w.brut=w.ca-w.cout; w.taux=pdTauxSem(w.k); w.impot=Math.max(0,w.brut*w.taux/100); w.net=w.brut-w.impot; });
+  const tot={brut:sems.reduce((a,w)=>a+w.brut,0),impot:sems.reduce((a,w)=>a+w.impot,0),immo:prod.reduce((a,p)=>a+p.immo,0)};
+  tot.net=tot.brut-tot.impot;
+  return {prod,sems,tot};
+}
+function pdAlertes(P){
+  const out=[];
+  P.prod.forEach(p=>{
+    if(p.cout>0&&nn(p.c.p)<p.cout) out.push(['ko','Produit à perte',`${p.c.n} : prix ${fmt(nn(p.c.p))} $ < coût ${fmt(Math.round(p.cout))} $`,`${pdS(nn(p.c.p)-p.cout)} / pièce`]);
+    if(p.qa>0&&p.stock<0) out.push(['ko','Stock négatif',`${p.c.n} : ${fmt(p.qv)} vendus pour ${fmt(p.qa)} achetés`,'achat manquant ?']);
+    else if(p.qa>0&&p.stock>0&&p.qv*4<p.stock) out.push(['','Stock dormant',`${p.c.n} : ${fmt(p.stock)} restants, ${fmt(p.qv)} vendus`,'à baisser ?']);
+    else if(p.qa>0&&p.stock>=0&&p.stock<=p.qa*0.15) out.push(['ok','Rupture proche',`${p.c.n} : plus que ${fmt(p.stock)} en stock`,'à racheter']);
+  });
+  return out;
+}
+function pdTabs(){
+  return `<div class="bt-tabs">${PD_TABS.map(([k,l])=>`<button class="bt-tab${(window._pdTab||'global')===k?' on':''}" onclick="window._pdTab='${k}';prodder()">${l}</button>`).join('')}</div>`;
+}
+function pdRentaHTML(P){
+  const sansAchat=!P.prod.some(p=>p.qa>0);
+  const cur=P.sems.find(w=>w.k===lundiCourant());
+  const lig=P.prod.map(p=>{
+    const m=p.marge, pill=m==null?'<span class="bt-pill">coût inconnu</span>':m<0?'<span class="bt-pill ko">Perte</span>':(p.qa>0&&p.stock>0&&p.qv*4<p.stock)?'<span class="bt-pill">Stock dormant</span>':'<span class="bt-pill ok">Rentable</span>';
+    const pc=p.qa>0?Math.max(0,Math.min(100,Math.round(p.stock/p.qa*100))):0;
+    return `<tr><td><b>${esc(p.c.n)}</b></td><td class="num">${fmt(nn(p.c.p))} $</td><td class="num">${p.cout>0?fmt(Math.round(p.cout))+' $':'—'}</td>
+      <td class="num" style="color:${m==null?'inherit':pdCl(m)}">${m==null?'—':pdS(m)}</td>
+      <td>${p.qa>0?`<div style="height:7px;background:var(--line);border-radius:4px;width:110px"><i style="display:block;height:100%;width:${pc}%;background:var(--accent);border-radius:4px"></i></div><div class="pd-m">${fmt(p.stock)} en stock / ${fmt(p.qa)} achetés</div>`:'<span class="pd-m">aucun achat</span>'}</td>
+      <td class="num">${fmt(p.qv)}</td><td class="num" style="color:${pdCl(p.brut)}"><b>${p.qa>0?pdS(p.brut):'—'}</b></td><td class="num pd-m">${p.qa>0?fmt(Math.round(p.immo))+' $':'—'}</td><td>${pill}</td></tr>`;
+  }).join('');
+  return `<div class="panel" style="overflow-x:auto"><h3>Rentabilité par produit</h3>
+    <table><thead><tr><th>Produit</th><th>Prix de vente</th><th>Coût de revient</th><th>Marge / unité</th><th>Stock</th><th>Vendus</th><th>Bénéfice</th><th>Immobilisé</th><th></th></tr></thead><tbody>${lig}</tbody></table>
+    <div class="hint" style="margin-top:10px">${sansAchat?'<b>Aucun achat saisi.</b> Va dans « Achats & stock » : note chaque lot (quantité + prix total payé), le coût par pièce et le stock se calculent tout seuls.':'Coût de revient = moyenne de tous les lots achetés. Si le prix de vente passe sous le coût, la ligne passe en rouge : déficit sur chaque pièce vendue.'}</div></div>`;
+}
+function pdAchatsHTML(P){
+  const D=pdData(), today=new Date().toISOString().slice(0,10);
+  const ordre=D.achats.map((a,i)=>({a,i})).sort((x,y)=>String(y.a.date||'').localeCompare(String(x.a.date||''))||y.i-x.i);
+  return `<div class="pd-cols" style="grid-template-columns:380px 1fr;gap:14px">
+   <div><div class="panel" style="margin-bottom:14px"><h3>＋ Nouvel achat (lot)</h3>
+     <div class="lbl">Date</div><input class="field" type="date" id="pdA_d" value="${today}" style="width:100%">
+     <div class="lbl" style="margin-top:8px">Produit</div><select class="field" id="pdA_p" style="width:100%">${D.cols.map(c=>`<option>${esc(c.n)}</option>`).join('')}</select>
+     <div class="lbl" style="margin-top:8px">Quantité du lot</div><input class="field" type="number" min="1" id="pdA_q" placeholder="ex. 100" oninput="pdAchatApercu()" style="width:100%">
+     <div class="lbl" style="margin-top:8px">Prix total payé ($)</div><input class="field" type="number" min="0" id="pdA_t" placeholder="ex. 430000" oninput="pdAchatApercu()" style="width:100%">
+     <div id="pdA_ap" class="hint" style="margin-top:8px">Le coût par pièce s’affiche ici.</div>
+     <button class="btn btn-gold" style="margin-top:10px" onclick="pdAchatAdd()">Enregistrer l’achat</button></div>
+    <div class="panel"><h3>Stock par produit</h3>${P.prod.map(p=>`<div class="pd-rk" style="grid-template-columns:1fr auto"><div><b>${esc(p.c.n)}</b><div class="pd-m">${fmt(p.qa)} achetés · ${fmt(p.qv)} vendus${p.cout>0?` · ${fmt(Math.round(p.cout))} $ / pièce`:''}</div></div><b style="color:${p.stock<0?'var(--red)':'inherit'}">${fmt(p.stock)}</b></div>`).join('')}</div></div>
+   <div class="panel" style="overflow-x:auto"><h3>Historique des achats</h3>
+    ${ordre.length?`<table><thead><tr><th>Date</th><th>Produit</th><th>Quantité</th><th>Total payé</th><th>Par pièce</th><th></th></tr></thead><tbody>${ordre.map(({a,i})=>`<tr><td>${esc(a.date||'')}</td><td>${esc(a.produit)}</td><td class="num">${fmt(nn(a.qte))}</td><td class="num">${fmt(nn(a.total))} $</td><td class="num">${nn(a.qte)>0?fmt(Math.round(nn(a.total)/nn(a.qte)))+' $':'—'}</td><td><button class="btn btn-sm btn-red" title="Supprimer cet achat" onclick="pdAchatDel(${i})">✕</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Aucun achat enregistré. Exemple : 100 pièces payées 430 000 $ → 4 300 $ la pièce.</div>'}
+   </div></div>`;
+}
+function pdSemHTML(P){
+  const D=pdData(), cur=P.sems.find(w=>w.k===lundiCourant()), al=pdAlertes(P);
+  const fr=k=>k.slice(8)+'/'+k.slice(5,7)+'/'+k.slice(0,4);
+  return `<div class="pd-cols" style="grid-template-columns:1fr">
+   <div class="panel" style="overflow-x:auto"><h3>Bilan semaine par semaine</h3>
+    <table><thead><tr><th>Semaine du</th><th>Ventes</th><th>Chiffre d’affaires</th><th>Coût des objets</th><th>Bénéfice brut</th><th>Taux d’impôt</th><th>Impôt</th><th>Net</th><th>Note</th></tr></thead><tbody>
+    ${P.sems.map(w=>`<tr><td><b>${fr(w.k)}</b></td><td class="num">${w.n}</td><td class="num">${pdM(w.ca)}</td><td class="num pd-m">${w.cout>0?'− '+pdM(w.cout):'—'}</td><td class="num" style="color:${pdCl(w.brut)}">${pdS(w.brut)}</td>
+     <td style="white-space:nowrap"><input class="field" type="number" min="0" max="100" step="0.5" value="${w.taux}" style="width:72px;text-align:right" onchange="pdTauxSet('${w.k}',this.value)"> %</td>
+     <td class="num" style="color:var(--red)">${w.impot>0?'− '+pdM(w.impot):'—'}</td><td class="num" style="color:${pdCl(w.net)}"><b>${pdS(w.net)}</b></td>
+     <td><input class="field" type="text" value="${esc((D.sem[w.k]&&D.sem[w.k].note)||'')}" placeholder="…" style="width:130px" onchange="pdNoteSet('${w.k}',this.value)"></td></tr>`).join('')}</tbody></table>
+    <div class="hint" style="margin-top:10px">Le taux d’impôt se règle <b>chaque semaine</b>. Une semaine sans taux saisi reprend celui de la précédente. Impôt = taux × bénéfice brut de la semaine (rien si la semaine est à perte).</div></div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="panel"><h3>Semaine en cours</h3>
+     <div class="lbl">Impôt à provisionner</div><div style="font-size:1.6rem;font-weight:800;color:var(--red)">${cur?pdM(cur.impot):'0 $'}</div>
+     <div class="pd-m">${cur?`taux ${cur.taux} % sur ${pdS(cur.brut)} de bénéfice brut`:''}</div></div>
+    <div class="panel"><h3>⚠️ Alertes</h3>${al.length?al.map(([c,t,d,b])=>`<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)"><div><b>${t}</b><div class="pd-m">${d}</div></div><span class="bt-pill ${c}">${b}</span></div>`).join(''):'<div class="empty">Rien à signaler</div>'}</div></div></div>`;
+}
+function pdPrixHTML(P){
+  const D=pdData();
+  if(!D.cols.length) return '<div class="empty">Aucun produit</div>';
+  if(!D.cols.some(c=>c.n===window._pdProd)) window._pdProd=D.cols[0].n;
+  const p=P.prod.find(x=>x.c.n===window._pdProd), c=p.c, today=new Date().toISOString().slice(0,10);
+  const hist=D.prix.filter(h=>h.produit===c.n).sort((a,b)=>a.date.localeCompare(b.date));
+  const pts=hist.length?hist.slice(-8):[{date:today,prix:nn(c.p)}];
+  const mx=Math.max(1,...pts.map(h=>nn(h.prix)),p.cout), H=130;
+  const fr=d=>d<'1000'?'départ':d.slice(8)+'/'+d.slice(5,7);
+  const bars=pts.map(h=>{ const hp=Math.round(nn(h.prix)/mx*H), hc=Math.min(hp,Math.round(p.cout/mx*H)), m=nn(h.prix)-p.cout;
+    return `<div style="flex:1;text-align:center;min-width:0;max-width:110px"><div class="pd-m" style="font-size:.7rem">${fmt(nn(h.prix))} $</div><div style="height:${hp-hc}px;background:linear-gradient(180deg,#F7C463,#E8A020);border-radius:5px 5px 0 0;min-height:2px"></div><div style="height:${hc}px;background:#6b3a2a"></div><div class="pd-m" style="font-size:.66rem;margin-top:4px">${fr(h.date)}</div>${p.cout>0?`<div style="font-size:.7rem;color:${pdCl(m)}">marge ${fmt(Math.round(m))} $</div>`:''}</div>`; }).join('');
+  const prem=hist.length?nn(hist[0].prix):nn(c.p), der=nn(c.p), delta=der-prem;
+  return `<div class="pd-cols" style="grid-template-columns:1fr 1fr">
+   <div class="panel"><h3>Évolution du prix</h3>
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><select class="field" style="width:200px" onchange="window._pdProd=this.value;prodder()">${D.cols.map(x=>`<option${x.n===c.n?' selected':''}>${esc(x.n)}</option>`).join('')}</select>${hist.length>1?`<span class="bt-pill ${delta<0?'ko':'ok'}">${delta<0?'▼':'▲'} ${pdS(delta)} depuis le début</span>`:''}</div>
+    <div style="display:flex;align-items:flex-end;gap:8px;margin-top:6px">${bars}</div>
+    <div class="hint" style="margin-top:8px"><span style="color:#E8A020">■</span> marge &nbsp; <span style="color:#a0583a">■</span> coût de revient${p.cout>0?` (${fmt(Math.round(p.cout))} $)`:' (inconnu : saisis un achat)'}. Chaque vente garde le prix qui était en vigueur à sa date.</div>
+    <div class="lbl" style="margin-top:12px">Changer le prix</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><input class="field" type="date" id="pdP_d" value="${today}"><input class="field" type="number" min="0" id="pdP_v" placeholder="nouveau prix" style="width:130px"><input class="field" type="text" id="pdP_r" placeholder="raison (marché, promo…)" style="flex:1;min-width:140px"><button class="btn btn-gold" onclick="pdPrixAdd()">Enregistrer</button></div>
+    ${hist.length?`<table style="margin-top:12px"><thead><tr><th>Date</th><th>Prix</th><th>Raison</th><th></th></tr></thead><tbody>${hist.slice().reverse().map(h=>`<tr><td>${h.date<'1000'?'départ':esc(h.date)}</td><td class="num">${fmt(nn(h.prix))} $</td><td class="pd-m">${esc(h.raison||'')}</td><td><button class="btn btn-sm btn-red" onclick="pdPrixDel(${D.prix.indexOf(h)})">✕</button></td></tr>`).join('')}</tbody></table>`:''}</div>
+   <div class="panel"><h3>🧪 Simulateur : « et si le prix baisse ? »</h3>
+    <div class="lbl">Nouveau prix de vente</div><input class="field" type="number" min="0" id="pdSimP" value="${Math.round(nn(c.p)*0.8)||''}" oninput="pdSim()" style="width:160px">
+    <div class="lbl" style="margin-top:10px">Pièces concernées</div><input class="field" type="number" min="0" id="pdSimQ" value="${Math.max(0,p.stock)}" oninput="pdSim()" style="width:160px"> <span class="pd-m">par défaut : tout le stock restant</span>
+    <div id="pdSimOut" style="margin-top:14px"></div>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-gold" onclick="pdSimApply()">Appliquer ce prix</button></div>
+    <div class="hint" style="margin-top:10px">Rien n’est modifié tant que tu n’appliques pas : simple aperçu pour décider.</div></div></div>`;
+}
+function pdSim(){
+  const D=pdData(), c=D.cols.find(x=>x.n===window._pdProd); if(!c) return;
+  const p=pdCalc().prod.find(x=>x.c.n===c.n), cur=pdCalc().sems.find(w=>w.k===lundiCourant()), tx=cur?cur.taux:0;
+  const np=nn($('#pdSimP').value), q=nn($('#pdSimQ').value), cout=p.cout, ap=nn(c.p);
+  const K=(l,v,s,col)=>pdK(l,v,s,col,28);
+  const m=np-cout, brut=m*q, avant=(ap-cout)*q, net=brut-Math.max(0,brut*tx/100), netAv=avant-Math.max(0,avant*tx/100);
+  $('#pdSimOut').innerHTML=`<div class="grid g2">`+
+    K('Marge / pièce',cout>0?pdS(m):'—',cout>0?`avant : ${pdS(ap-cout)}`:'coût inconnu',cout>0?pdCl(m):'')+
+    K('Si tout se vend',cout>0?pdS(brut):pdM(np*q),cout>0?`avant : ${pdS(avant)}`:'chiffre d’affaires',cout>0?pdCl(brut):'')+
+    K('Seuil de rentabilité',cout>0?pdM(cout):'—','en dessous : déficit')+
+    K(`Après impôt (${tx} %)`,cout>0?pdS(net):'—',cout>0?`avant : ${pdS(netAv)}`:'',cout>0?pdCl(net):'')+`</div>`;
+}
+function pdSimApply(){
+  const c=window._pdProd, v=nn($('#pdSimP').value); if(!c||!(v>=0)||$('#pdSimP').value==='') return toast('⚠️ Saisis un prix');
+  pdPrixSet(c,new Date().toISOString().slice(0,10),v,'Baisse simulée');
+}
+function pdPrixSet(nom,date,v,raison){
+  const D=pdData(), c=D.cols.find(x=>x.n===nom); if(!c) return;
+  v=Math.max(0,+v||0);
+  if(!D.prix.some(h=>h.produit===nom)) D.prix.push({produit:nom,date:'0000-00-00',prix:nn(c.p),raison:'Prix de départ'});
+  D.prix=D.prix.filter(h=>!(h.produit===nom&&h.date===date&&h.date>='1000'));
+  D.prix.push({produit:nom,date,prix:v,raison:String(raison||'').trim()});
+  const der=D.prix.filter(h=>h.produit===nom).sort((a,b)=>a.date.localeCompare(b.date)).pop();
+  c.p=nn(der.prix);
+  jlog(`Produits dérivés : prix de « ${nom} » → ${fmt(v)} $`);
+  save(); sbPushNow(); prodder();
+}
+function pdPrixAdd(){
+  const v=$('#pdP_v').value, d=$('#pdP_d').value;
+  if(v===''||!d) return toast('⚠️ Date et prix requis');
+  pdPrixSet(window._pdProd,d,v,$('#pdP_r').value);
+}
+function pdPrixDel(i){
+  const D=pdData(), h=D.prix[i]; if(!h||h.date<'1000') return;
+  if(!confirm('Supprimer ce changement de prix ?')) return;
+  D.prix.splice(i,1);
+  const c=D.cols.find(x=>x.n===h.produit), der=D.prix.filter(x=>x.produit===h.produit).sort((a,b)=>a.date.localeCompare(b.date)).pop();
+  if(c&&der) c.p=nn(der.prix);
+  save(); sbPushNow(); prodder();
+}
+function pdAchatApercu(){
+  const q=nn($('#pdA_q').value), t=nn($('#pdA_t').value);
+  $('#pdA_ap').innerHTML=q>0&&t>0?`= <b>${fmt(Math.round(t/q*100)/100)} $</b> la pièce`:'Le coût par pièce s’affiche ici.';
+}
+function pdAchatAdd(){
+  const D=pdData(), q=nn($('#pdA_q').value), t=nn($('#pdA_t').value), d=$('#pdA_d').value, pr=$('#pdA_p').value;
+  if(!(q>0)||!(t>=0)||$('#pdA_t').value===''||!d||!pr) return toast('⚠️ Date, produit, quantité et prix total requis');
+  D.achats.push({id:Date.now().toString(36),date:d,produit:pr,qte:q,total:t});
+  jlog(`Produits dérivés : achat de ${fmt(q)} × ${pr} pour ${fmt(t)} $`);
+  save(); sbPushNow(); prodder(); toast('✅ Achat enregistré');
+}
+function pdAchatDel(i){
+  const D=pdData(), a=D.achats[i]; if(!a||!confirm('Supprimer cet achat ?')) return;
+  D.achats.splice(i,1); jlog(`Produits dérivés : achat de ${a.produit} supprimé`); save(); sbPushNow(); prodder();
+}
+function pdTauxSet(k,v){ const D=pdData(); D.sem[k]=D.sem[k]||{}; D.sem[k].taux=v===''?null:Math.max(0,Math.min(100,+v||0)); save(); sbPushNow(); prodder(); }
+function pdNoteSet(k,v){ const D=pdData(); D.sem[k]=D.sem[k]||{}; D.sem[k].note=String(v||'').trim(); save(); }
+const pdK=(l,v,s,col,sz)=>`<div class="panel kpi"><div class="lbl">${l}</div><div class="val"${col||sz?` style="${col?`color:${col};`:''}${sz?`font-size:${sz}px`:''}"`:''}>${v}</div><div class="delta">${s||'&nbsp;'}</div></div>`;
+function pdBarres(items){
+  /* items : [{v,l,t}] — barres positives en ambre/vert, négatives en rouge, sur une ligne de base commune */
+  const mx=Math.max(1,...items.map(x=>Math.abs(x.v))), H=120;
+  return `<div style="display:flex;align-items:flex-end;gap:10px;height:${H+34}px">${items.map(x=>{
+    const h=Math.max(3,Math.round(Math.abs(x.v)/mx*H)), col=x.v<0?'linear-gradient(180deg,#e0716c,#a3322e)':'linear-gradient(180deg,#6fd09b,#2f8a5a)';
+    return `<div style="flex:1;min-width:0;max-width:90px;text-align:center"><div class="pd-m" style="font-size:.68rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.t}</div><div style="height:${h}px;background:${col};border-radius:5px 5px 0 0"></div><div class="pd-m" style="font-size:.66rem;margin-top:5px">${x.l}</div></div>`; }).join('')}</div>`;
+}
+function pdGlobalHTML(P){
+  const D=pdData(), k=lundiCourant(), cur=P.sems.find(w=>w.k===k);
+  const ca=P.sems.reduce((a,w)=>a+w.ca,0), vendus=P.prod.reduce((a,p)=>a+p.qv,0), stock=P.prod.reduce((a,p)=>a+Math.max(0,p.stock),0);
+  const marge=ca>0?P.tot.brut/ca*100:0, perte=P.prod.filter(p=>p.cout>0&&nn(p.c.p)<p.cout).length;
+  const fr=d=>d.slice(8)+'/'+d.slice(5,7);
+  const sem=P.sems.slice(0,10).reverse().map(w=>({v:w.net,l:fr(w.k),t:Math.abs(w.net)>=1000?fmt(Math.round(w.net/1000))+' k':fmt(Math.round(w.net))}));
+  const clas=P.prod.filter(p=>p.qv>0||p.qa>0).sort((a,b)=>b.brut-a.brut), mxB=Math.max(1,...clas.map(p=>Math.abs(p.brut)));
+  const al=pdAlertes(P);
+  const ev=[];
+  D.achats.forEach(a=>ev.push([a.date||'',`📦 Achat · ${fmt(nn(a.qte))} × ${esc(a.produit)}`,pdM(nn(a.total))]));
+  D.prix.forEach(h=>{ if(h.date>='1000') ev.push([h.date,`🏷️ Prix ${esc(h.produit)} → ${fmt(nn(h.prix))} $`,esc(h.raison||'')]); });
+  ev.sort((a,b)=>b[0].localeCompare(a[0]));
+  const vide=!D.achats.length&&!D.rows.length;
+  return `${vide?'<div class="bt-note">Rien de saisi pour l’instant : commence par un achat (onglet <b>Achats & stock</b>) puis tes ventes. Tout ce tableau se remplit tout seul.</div>':''}
+  <div class="grid g4" style="margin-bottom:16px">
+    ${pdK('Chiffre d’affaires',pdM(ca),`${fmt(vendus)} pièce(s) vendue(s)`)}
+    ${pdK('Bénéfice brut',pdS(P.tot.brut),ca>0?`marge ${Math.round(marge*10)/10} % du CA`:'ventes − coût de revient',pdCl(P.tot.brut)==='inherit'?'':pdCl(P.tot.brut))}
+    ${pdK('Impôt',(P.tot.impot>0?'− ':'')+pdM(P.tot.impot),cur?`cette semaine : ${cur.taux} % → ${pdM(cur.impot)}`:'taux réglé par semaine','var(--red)')}
+    ${pdK('Bénéfice net',pdS(P.tot.net),'après impôt',pdCl(P.tot.net)==='inherit'?'':pdCl(P.tot.net))}
+  </div>
+  <div class="grid g4" style="margin-bottom:16px">
+    ${pdK('Stock restant',fmt(stock),`${pdM(P.tot.immo)} immobilisés`)}
+    ${pdK('Produits',fmt(D.cols.length),`${perte?perte+' à perte':'aucun à perte'}`,perte?'var(--red)':'')}
+    ${pdK('Achats',fmt(D.achats.length),`${pdM(D.achats.reduce((a,x)=>a+nn(x.total),0))} dépensés`)}
+    ${pdK('Ventes saisies',fmt(D.rows.length),'journal des ventes')}
+  </div>
+  <div class="grid g2" style="margin-bottom:16px">
+    <div class="panel"><h3>📅 Bénéfice net · par semaine</h3>${sem.length?pdBarres(sem):'<div class="empty">Pas encore de semaine</div>'}
+      <div class="hint" style="margin-top:8px">Après impôt, avec le taux propre à chaque semaine. En rouge : semaine à perte.</div></div>
+    <div class="panel"><h3>🏆 Bénéfice par produit</h3>${clas.length?clas.map(p=>`<div class="bt-bar"><span>${esc(p.c.n)}</span><div class="bt-barv"><i style="width:${Math.round(Math.abs(p.brut)/mxB*100)}%${p.brut<0?';background:#d9534f':''}"></i></div><b style="min-width:92px;text-align:right;color:${pdCl(p.brut)==='inherit'?'inherit':pdCl(p.brut)}">${p.qa>0?pdS(p.brut):'—'}</b></div>`).join(''):'<div class="empty">Aucune donnée</div>'}</div>
+  </div>
+  <div class="grid g3">
+    <div class="panel"><h3>📦 Stock</h3>${P.prod.map(p=>{ const pc=p.qa>0?Math.max(0,Math.min(100,Math.round(p.stock/p.qa*100))):0; return `<div class="bt-bar"><span>${esc(p.c.n)}</span><div class="bt-barv"><i style="width:${pc}%"></i></div><b style="min-width:54px;text-align:right;${p.stock<0?'color:var(--red)':''}">${fmt(p.stock)}</b></div>`; }).join('')||'<div class="empty">Aucun produit</div>'}</div>
+    <div class="panel"><h3>⚠️ Alertes</h3>${al.length?al.map(([c,t,d,b])=>`<div class="bt-li"><div class="sp"><b>${t}</b><div class="pd-m">${d}</div></div><span class="bt-pill ${c}">${b}</span></div>`).join(''):'<div class="empty">Rien à signaler</div>'}</div>
+    <div class="panel"><h3>🕘 Derniers mouvements</h3>${ev.slice(0,6).map(e=>`<div class="bt-li"><div class="sp"><b style="font-weight:600">${e[1]}</b><div class="pd-m">${esc(fr(e[0]))}</div></div><span class="pd-m">${e[2]}</span></div>`).join('')||'<div class="empty">Aucun achat ni changement de prix</div>'}</div>
+  </div>`;
+}
+
+function prodder(){
+  pdStyle();
+  const D=pdData(), t=window._pdTab||'global', P=pdCalc();
+  const corps=t==='achats'?pdAchatsHTML(P):t==='sem'?pdSemHTML(P):t==='prix'?pdPrixHTML(P):t==='ventes'?pdVentesHTML():t==='renta'?pdRentaHTML(P):pdGlobalHTML(P);
+  $('#main').innerHTML=`<div class="topbar">
+    <div><h2>Produits dérivés</h2><div class="sub">${D.cols.length} produit(s) · ${D.rows.length} vente(s) · bénéfice, stock, impôt et prix</div></div>
+    <div style="display:flex;gap:10px"><button class="btn btn-gold" onclick="window._pdTab='ventes';pdRowAdd()">＋ Vente</button></div></div>
+  ${pdTabs()}${corps}`;
+  if(t==='prix') pdSim();
 }
 
 /* ================== QUOTAS COMMERCIAUX ================== */

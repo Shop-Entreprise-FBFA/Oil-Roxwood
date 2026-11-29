@@ -468,10 +468,28 @@ function botJmsg() {
 }
 
 /* ---------- 9. Statistiques par semaine ---------- */
+/* Bidons VENDUS (factures) par semaine : ce sont les chiffres du dashboard, pas ceux du bot.
+   Une semaine clôturée le lundi 23/11 est la semaine du 16/11 : on la range sous son lundi de début.
+   La semaine en cours, pas encore clôturée, vient de « Ventes de la semaine ». */
+function bVentes() {
+  const m = {};
+  (S.weeks || []).forEach(w => {
+    const mm = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(String(w.date || '')); if (!mm) return;
+    const dt = new Date(+mm[3], +mm[2] - 1, +mm[1], 12); dt.setDate(dt.getDate() - 7);
+    const k = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    m[k] = +(w.stats && w.stats.ventes) || 0;
+  });
+  try { m[lundiCourant()] = bidonsVendusSem(); } catch (e) { }
+  return m;
+}
 function bSemaines() {
   const d = (BOT_STATS && BOT_STATS.semaines) || [], map = {}; d.forEach(x => map[x.d] = x);
-  const cur = lundiCourant(), out = [];
-  for (let i = 11; i >= 0; i--) { const dt = new Date(cur + 'T12:00:00'); dt.setDate(dt.getDate() - 7 * i); const k = dt.toISOString().slice(0, 10); out.push(map[k] || { d: k, cmd: 0, bidons: 0, cand: 0, acc: 0, ref: 0 }); }
+  const cur = lundiCourant(), out = [], V = bVentes();
+  for (let i = 11; i >= 0; i--) {
+    const dt = new Date(cur + 'T12:00:00'); dt.setDate(dt.getDate() - 7 * i);
+    const k = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    out.push({ ...(map[k] || { d: k, cmd: 0, bidons: 0, cand: 0, acc: 0, ref: 0 }), d: k, v: V[k] || 0 });
+  }
   return out;
 }
 function bBarres(vals, labels, col, hi, h) {
@@ -490,21 +508,27 @@ function botStats() {
   const K = (l, v, c) => `<div><div class="lbl">${l}</div><div class="val" style="${c || ''}">${v}</div></div>`;
   const unique = ['sem', 'prec'].includes(p);
   return `<div class="bt-row" style="margin-bottom:14px;flex-wrap:wrap"><div class="bt-tabs" style="margin:0">${[['sem', 'Semaine en cours'], ['prec', 'Semaine dernière'], ['4', '4 semaines'], ['12', '12 semaines'], ['tout', 'Depuis le début']].map(t => `<button class="bt-tab${p === t[0] ? ' on' : ''}" onclick="BOT_STAT_P='${t[0]}';botRender()">${t[1]}</button>`).join('')}</div><span class="sp"></span><span class="mut sm">Semaines du lundi au dimanche · mis à jour ${bIlYa(BOT_STATS.t)}</span></div>
-  <div class="grid g2"><div class="panel"><h3>📦 Commandes clients · par semaine</h3><div class="bt-kpis">${K('Commandes', som('cmd'))}${K('Bidons', som('bidons').toLocaleString('fr-FR'))}${K('Moy. 12 sem.', moy('cmd'))}</div>
+  <div class="grid g2"><div>
+  <div class="panel" style="margin-bottom:16px"><h3>🛢️ Ventes · bidons vendus par semaine</h3><div class="bt-kpis">${K('Bidons vendus', som('v').toLocaleString('fr-FR'))}${K('Moy. 12 sem.', Math.round(moy('v')).toLocaleString('fr-FR'))}${K('Record', Math.max(...sem.map(x => x.v)).toLocaleString('fr-FR'))}</div>
+    ${unique ? `<div class="bt-row" style="margin:10px 0">${dlt(cur.v, prev.v || 0)}<span class="mut sm">vs semaine précédente (${(prev.v || 0).toLocaleString('fr-FR')})</span></div>` : ''}
+    <div class="lbl" style="margin-top:12px">Bidons vendus (factures)</div>${bBarres(sem.map(x => x.v), lab, 'linear-gradient(180deg,#6fd09b,#2f8a5a)', hi)}
+    <div class="hint" style="margin-top:8px">Données du dashboard (« Ventes de la semaine », puis les clôtures). La semaine en cours se met à jour au fil des factures.</div></div>
+  <div class="panel"><h3>📦 Tickets de commande · par semaine</h3><div class="hint" style="margin:-4px 0 10px">Seulement ce qui est demandé par ticket de commande — ce n’est pas l’ensemble des ventes.</div><div class="bt-kpis">${K('Commandes', som('cmd'))}${K('Bidons demandés', som('bidons').toLocaleString('fr-FR'))}${K('Moy. 12 sem.', moy('cmd'))}</div>
     ${unique ? `<div class="bt-row" style="margin:10px 0">${dlt(cur.cmd, prev.cmd)}<span class="mut sm">Record : ${rec} commandes</span></div>` : ''}
     <div class="lbl" style="margin-top:12px">Commandes par semaine</div>${bBarres(sem.map(x => x.cmd), lab, 'linear-gradient(180deg,#F7C463,#E8A020)', hi)}
-    <div class="lbl" style="margin-top:12px">Bidons demandés</div>${bBarres(sem.map(x => x.bidons), lab, 'linear-gradient(180deg,#c98a1c,#8a5a10)', hi, 60)}</div>
+    <div class="lbl" style="margin-top:12px">Bidons demandés par ticket</div>${bBarres(sem.map(x => x.bidons), lab, 'linear-gradient(180deg,#c98a1c,#8a5a10)', hi, 60)}</div></div>
   <div class="panel"><h3>👥 Recrutement · par semaine</h3><div class="bt-kpis">${K('Reçues', som('cand'))}${K('Acceptées', som('acc'), 'color:var(--green)')}${K('Refusées', som('ref'), 'color:var(--red)')}${K('Moy. 12 sem.', moy('cand'))}</div>
     ${unique ? `<div class="bt-row" style="margin:10px 0">${dlt(cur.cand, prev.cand)}<span class="mut sm">Record : ${recC} candidatures</span></div>` : ''}
     <div class="lbl" style="margin-top:12px">Candidatures reçues</div>${bBarres(sem.map(x => x.cand), lab, 'linear-gradient(180deg,#5aa0ff,#2f6fd0)', hi)}
     <div class="lbl" style="margin-top:12px">Acceptées</div>${bBarres(sem.map(x => x.acc), lab, 'linear-gradient(180deg,#6fd09b,#2f8a5a)', hi, 60)}</div></div>
-  <div class="grid g3" style="margin-top:16px"><div class="panel"><h3>📋 Semaine par semaine</h3><table><thead><tr><th>Semaine</th><th>Cmd</th><th>Bidons</th><th>Cand.</th><th>Acc.</th></tr></thead>${sem.slice().reverse().slice(0, 8).map(x => `<tr><td>${x.d.slice(8, 10)}/${x.d.slice(5, 7)}</td><td>${x.cmd}</td><td>${(+x.bidons).toLocaleString('fr-FR')}</td><td>${x.cand}</td><td>${x.acc}</td></tr>`).join('')}</table><button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="botStatsCsv()">⬇ Exporter en CSV</button></div>
+  <div class="grid g3" style="margin-top:16px"><div class="panel"><h3>📋 Semaine par semaine</h3><table><thead><tr><th>Semaine</th><th>Vendus</th><th>Tickets</th><th>Cand.</th><th>Acc.</th></tr></thead>${sem.slice().reverse().slice(0, 8).map(x => `<tr><td>${x.d.slice(8, 10)}/${x.d.slice(5, 7)}</td><td>${(+x.v).toLocaleString('fr-FR')}</td><td>${x.cmd}</td><td>${x.cand}</td><td>${x.acc}</td></tr>`).join('')}</table><button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="botStatsCsv()">⬇ Exporter en CSV</button></div>
     <div class="panel"><h3>⏱️ Délais (30 jours)</h3><table><tr><td>Candidature → décision</td><td class="gold">${BOT_STATS.delai_moy_j != null ? BOT_STATS.delai_moy_j + ' j' : '—'}</td></tr><tr><td>Plus lente à traiter</td><td class="gold">${BOT_STATS.delai_max_j != null ? BOT_STATS.delai_max_j + ' j' : '—'}</td></tr></table>
       <h3 style="margin-top:16px">Total depuis le début</h3><div class="mut sm">${BOT_STATS.commandes ? `${BOT_STATS.commandes.total} commandes · ${(BOT_STATS.commandes.bidons || 0).toLocaleString('fr-FR')} bidons` : ''}<br>${Object.entries(BOT_STATS.statuts || {}).map(([k, v]) => `${v} ${({ accepted: 'acceptées', refused: 'refusées', pending: 'en attente', entretien: 'en entretien', closed: 'fermées' })[k] || k}`).join(' · ')}</div></div>
     <div class="panel"><h3>🏅 Qui recrute le plus (12 sem.)</h3>${(BOT_STATS.recruteurs || []).length ? (() => { const mx = Math.max(1, ...BOT_STATS.recruteurs.map(r => r.n)); return BOT_STATS.recruteurs.map(r => `<div class="bt-bar"><span>${esc(r.nom)}</span><div class="bt-barv"><i style="width:${Math.round(r.n / mx * 100)}%"></i></div><b>${r.n}</b></div>`).join(''); })() : '<div class="empty">Pas de données.</div>'}</div></div>`;
 }
 function botStatsCsv() {
-  const l = ['semaine;commandes;bidons;candidatures;acceptees;refusees'].concat(((BOT_STATS && BOT_STATS.semaines) || []).map(x => [x.d, x.cmd, x.bidons, x.cand, x.acc, x.ref].join(';')));
+  const V = bVentes();
+  const l = ['semaine;bidons_vendus;tickets_commande;bidons_tickets;candidatures;acceptees;refusees'].concat(((BOT_STATS && BOT_STATS.semaines) || []).map(x => [x.d, V[x.d] || 0, x.cmd, x.bidons, x.cand, x.acc, x.ref].join(';')));
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + l.join('\r\n')], { type: 'text/csv;charset=utf-8' })); a.download = 'stats-bot-semaines.csv'; a.click();
 }
 
