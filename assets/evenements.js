@@ -197,13 +197,43 @@ function evtComboChoix(el, id, nom) {
 }
 function evtTab(t) { EVT_TAB = t; evenements(); }
 
+/* ---- fermer / rouvrir : on range un événement terminé (classement, giveaway, match). Rien n'est effacé et rien n'est envoyé au bot :
+   c'est un rangement côté site (S.evtFermes), annulable avec « Voir les fermés » puis « Rouvrir ». ---- */
+let EVT_VOIR_F = false;
+function evtFermes() { S.evtFermes = S.evtFermes || {}; return S.evtFermes; }
+function evtEstFerme(k) { return !!evtFermes()[k]; }
+function evtFermer(k) { evtFermes()[k] = Date.now(); save(); sbPushNow(); evenements(); toast('📁 Fermé — retrouve-le avec « Voir les fermés »'); }
+function evtRouvrir(k) { delete evtFermes()[k]; save(); sbPushNow(); evenements(); }
+function evtToggleF() { EVT_VOIR_F = !EVT_VOIR_F; evenements(); }
+function evtK(pref, titre) { return `'${pref}'+decodeURIComponent('${encodeURIComponent(String(titre)).replace(/'/g, '%27')}')`; }
+
+/* ---- giveaways : qui participe ---- */
+function evtParticipants(id) {
+  const g = evtData().giveaways.find(x => x.id === id); if (!g) return;
+  const liste = g.liste, gagn = new Set((g.vainqueurs || []).map(w => String(w.id)));
+  if (!Array.isArray(liste)) {
+    openModal(`<h3 style="margin:0 0 8px">👥 Participants — ${esc(g.lot)}</h3><div class="fx-mut" style="margin:0 0 12px"><b>${g.participants}</b> participant(s) au total.</div>
+      <div class="ev-warn" style="padding:10px 12px;border-radius:10px">La liste des noms n’est pas encore envoyée par le bot : mets à jour <b>giveaway.py</b> sur le serveur, puis redémarre le bot. Elle apparaît ici dans la minute qui suit.</div>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn btn-ghost" onclick="closeModal()">Fermer</button></div>`);
+    return;
+  }
+  const noms = liste.map(p => ({ id: String(p.id), nom: evtNomDe(p.id, p.nom) })).sort((a, b) => a.nom.localeCompare(b.nom, 'fr'));
+  window._evtPartTxt = noms.map(p => p.nom).join('\n');
+  openModal(`<h3 style="margin:0 0 6px">👥 Participants — ${esc(g.lot)}</h3>
+    <div class="fx-mut" style="margin:0 0 10px"><b>${g.participants}</b> participant(s)${noms.length < g.participants ? ` · les ${noms.length} premiers sont affichés` : ''} · giveaway #${g.id}</div>
+    <input class="field" style="width:100%;margin-bottom:8px" placeholder="🔍 Chercher un nom…" oninput="const q=this.value.toLowerCase();document.querySelectorAll('#evtPart [data-n]').forEach(e=>e.hidden=q&&!e.dataset.n.includes(q))">
+    <div id="evtPart" style="max-height:48vh;overflow:auto">${noms.length ? noms.map(p => `<div data-n="${esc(p.nom.toLowerCase())}" style="display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px solid rgba(177,196,214,.12)"><span>${gagn.has(p.id) ? '🏆 ' : ''}<b>${esc(p.nom)}</b></span><span class="fx-mut" style="margin:0">${gagn.has(p.id) ? 'gagnant' : ''}</span></div>`).join('') : '<div class="empty">Personne pour l’instant</div>'}</div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn btn-ghost" onclick="navigator.clipboard.writeText(window._evtPartTxt||'').then(()=>toast('📋 Liste copiée'))">📋 Copier les noms</button><button class="btn btn-gold" onclick="closeModal()">Fermer</button></div>`);
+}
+
 function evenements() {
   evtInit();
   if (!S.sheets && typeof ensureSheets === 'function') ensureSheets().then(() => { if (VIEW === 'evenements') evenements(); }).catch(() => {});
   const D = evtData(), now = Date.now() / 1000;
+  const nFermes = k => Object.keys(evtFermes()).filter(x => x.startsWith(k)).length;
   const gwCours = D.giveaways.filter(g => g.etat === 'en_cours'), aDeclarer = D.matchs.filter(m => m.etat !== 'termine' && m.debut <= now),
-    aVenir = D.matchs.filter(m => m.etat !== 'termine' && m.debut > now), finis = D.matchs.filter(m => m.etat === 'termine');
-  const kpi = [['#e8a020', gwCours.length, 'Giveaways en cours'], ['#5865f2', aVenir.length, 'Matchs à venir'], ['#ff9a3d', aDeclarer.length, 'Résultats à déclarer'], ['#4fa97b', D.classements.length, 'Classements']];
+    aVenir = D.matchs.filter(m => m.etat !== 'termine' && m.debut > now), finis = D.matchs.filter(m => m.etat === 'termine' && (EVT_VOIR_F || !evtEstFerme('m:' + m.id)));
+  const kpi = [['#e8a020', gwCours.length, 'Giveaways en cours'], ['#5865f2', aVenir.length, 'Matchs à venir'], ['#ff9a3d', aDeclarer.length, 'Résultats à déclarer'], ['#4fa97b', D.classements.filter(c => !evtEstFerme('c:' + c.titre)).length, 'Classements']];
   const ro = (typeof isMembre === 'function') && isMembre();
   let corps = '';
 
@@ -224,7 +254,7 @@ function evenements() {
     };
     const finiLigne = m => {
       const r = m.resultat || {}, gag = r.c === 'n' ? 'Match nul' : (r.c === 'a' ? m.a : m.b) + ' gagne';
-      return `<tr><td><b>${esc(m.icone)} ${esc(m.a)}${r.s ? ' ' + r.s[0] + ' – ' + r.s[1] + ' ' : ' – '}${esc(m.b)}</b><div class="fx-mut" style="margin:2px 0 0">${esc(m.grille)} · ${evtQuand(m.debut)}</div></td><td><span class="ev-pill ok">🏆 ${esc(gag)}</span></td><td class="fx-mut">${m.votes} pronostic(s)</td><td style="text-align:right"><button class="btn btn-sm btn-ghost" onclick="EVT_RES[${m.id}]={};evtCorriger(${m.id})">Corriger</button></td></tr>`;
+      return `<tr><td><b>${esc(m.icone)} ${esc(m.a)}${r.s ? ' ' + r.s[0] + ' – ' + r.s[1] + ' ' : ' – '}${esc(m.b)}</b><div class="fx-mut" style="margin:2px 0 0">${esc(m.grille)} · ${evtQuand(m.debut)}</div></td><td><span class="ev-pill ok">🏆 ${esc(gag)}</span></td><td class="fx-mut">${m.votes} pronostic(s)</td><td style="text-align:right;white-space:nowrap"><button class="btn btn-sm btn-ghost" onclick="EVT_RES[${m.id}]={};evtCorriger(${m.id})">Corriger</button> ${evtEstFerme('m:' + m.id) ? `<button class="btn btn-sm btn-ghost" onclick="evtRouvrir('m:${m.id}')">Rouvrir</button>` : `<button class="btn btn-sm btn-ghost" title="Ranger ce match" onclick="evtFermer('m:${m.id}')">📁 Fermer</button>`}</td></tr>`;
     };
     corps = `
     <div class="panel ev-card"><div class="fx-lbl">🎯 Nouvelle grille</div>
@@ -243,17 +273,20 @@ function evenements() {
       ${aDeclarer.length ? `<div style="overflow-x:auto"><table class="ev-t"><thead><tr><th>Match</th><th>Vainqueur</th><th>Score</th><th></th></tr></thead><tbody>${aDeclarer.sort((a, b) => a.debut - b.debut).map(resLigne).join('')}</tbody></table></div>` : '<div class="empty">Aucun match en attente de résultat</div>'}
     </div>
     ${aVenir.length ? `<div class="panel ev-card"><div class="fx-lbl">📅 À venir · pronostics ouverts</div><div style="overflow-x:auto"><table class="ev-t"><tbody>${aVenir.sort((a, b) => a.debut - b.debut).map(m => `<tr><td><b>${esc(m.icone)} ${esc(m.a)} – ${esc(m.b)}</b><div class="fx-mut" style="margin:2px 0 0">${esc(m.grille)}</div></td><td>${evtQuand(m.debut)} <span class="fx-mut">(${evtDansLe(m.debut)})</span></td><td>${m.votes} pronostic(s)</td><td style="text-align:right"><button class="btn btn-sm btn-ghost" title="Supprimer ce match" onclick="evtAnnulerMatch(${m.id})">✕</button></td></tr>`).join('')}</tbody></table></div></div>` : ''}
+    ${nFermes('m:') ? `<div style="margin:0 0 10px"><button class="btn btn-sm btn-ghost" onclick="evtToggleF()">${EVT_VOIR_F ? '🙈 Masquer les fermés' : '📁 Voir les fermés (' + nFermes('m:') + ')'}</button></div>` : ''}
     ${finis.length ? `<div class="panel ev-card"><div class="fx-lbl">🏁 Terminés (derniers)</div><div style="overflow-x:auto"><table class="ev-t"><tbody>${finis.slice(0, 12).map(finiLigne).join('')}</tbody></table></div></div>` : ''}`;
   } else if (EVT_TAB === 'gw') {
     const g = EVT_GW;
     const gl = x => {
+      const ferme = evtEstFerme('g:' + x.id);
       const v = x.vainqueurs.map(w => esc(evtNomDe(w.id, w.nom))).join(', ') || 'personne';
       const act = x.etat === 'en_cours'
         ? `<button class="btn btn-sm btn-gold" onclick="evtGW('gw_terminer',${x.id},'Terminer ce giveaway maintenant et tirer les gagnants ?')">Terminer maintenant</button> <button class="btn btn-sm btn-ghost" onclick="evtGW('gw_annuler',${x.id},'Annuler ce giveaway sans tirage ?')">Annuler</button>`
         : x.etat === 'termine' ? `<button class="btn btn-sm btn-ghost" onclick="evtGW('gw_relancer',${x.id},'Retirer de nouveaux gagnants ?')">🔁 Relancer</button>` : '';
-      return `<tr class="${x.etat === 'annule' ? 'ev-off' : ''}"><td><b>🎁 ${esc(x.lot)}</b><div class="fx-mut" style="margin:2px 0 0">#${x.id} · ${x.gagnants} gagnant(s)${x.role ? ' · rôle requis' : ''}</div></td>
+      const clos = x.etat === 'en_cours' ? '' : (ferme ? ` <button class="btn btn-sm btn-ghost" onclick="evtRouvrir('g:${x.id}')">Rouvrir</button>` : ` <button class="btn btn-sm btn-ghost" title="Ranger ce giveaway" onclick="evtFermer('g:${x.id}')">📁 Fermer</button>`);
+      return `<tr class="${x.etat === 'annule' || ferme ? 'ev-off' : ''}"><td><b>🎁 ${esc(x.lot)}</b><div class="fx-mut" style="margin:2px 0 0">#${x.id} · ${x.gagnants} gagnant(s)${x.role ? ' · rôle requis' : ''}</div></td>
         <td>${x.etat === 'en_cours' ? `<span class="ev-pill o">en cours</span> ${evtQuand(x.fin)} <span class="fx-mut">(${evtDansLe(x.fin)})</span>` : x.etat === 'termine' ? `<span class="ev-pill ok">terminé</span> 🏆 ${v}` : '<span class="ev-pill">annulé</span>'}</td>
-        <td>${x.participants} participant(s)</td><td style="text-align:right;white-space:nowrap">${act}</td></tr>`;
+        <td><button class="btn btn-sm btn-ghost" title="Voir qui participe" onclick="evtParticipants(${x.id})">👥 ${x.participants} participant(s)</button></td><td style="text-align:right;white-space:nowrap">${act}${clos}</td></tr>`;
     };
     corps = `
     <div class="panel ev-card"><div class="fx-lbl">🎁 Nouveau giveaway</div>
@@ -268,12 +301,14 @@ function evenements() {
         <select class="field" style="max-width:240px" onchange="evtSetGW('role',this.value)">${evtOpts(D.roles, g.role, '🔓 Ouvert à tous')}</select>
         <button class="btn btn-gold" style="margin-left:auto" ${ro ? 'disabled' : ''} onclick="evtLancerGW()">🎁 Lancer le giveaway</button>
       </div></div>
-    <div class="panel ev-card"><div class="fx-lbl">📋 Giveaways</div>${D.giveaways.length ? `<div style="overflow-x:auto"><table class="ev-t"><tbody>${D.giveaways.map(gl).join('')}</tbody></table></div>` : '<div class="empty">Aucun giveaway pour le moment</div>'}</div>`;
+    <div class="panel ev-card"><div class="fx-lbl">📋 Giveaways</div>${nFermes('g:') ? `<div style="margin:0 0 10px"><button class="btn btn-sm btn-ghost" onclick="evtToggleF()">${EVT_VOIR_F ? '🙈 Masquer les fermés' : '📁 Voir les fermés (' + nFermes('g:') + ')'}</button></div>` : ''}${D.giveaways.filter(x => EVT_VOIR_F || x.etat === 'en_cours' || !evtEstFerme('g:' + x.id)).length ? `<div style="overflow-x:auto"><table class="ev-t"><tbody>${D.giveaways.filter(x => EVT_VOIR_F || x.etat === 'en_cours' || !evtEstFerme('g:' + x.id)).map(gl).join('')}</tbody></table></div>` : '<div class="empty">Aucun giveaway pour le moment</div>'}</div>`;
   } else {
-    corps = D.classements.length ? `<div class="ev-cls">${D.classements.map(c => `<div class="panel ev-card"><div class="fx-lbl">🏆 ${esc(c.titre)} ${c.champ ? '<span class="ev-pill o">championnat</span>' : ''}</div>
+    const cls = D.classements.filter(c => EVT_VOIR_F || !evtEstFerme('c:' + c.titre));
+    const barre = nFermes('c:') ? `<div style="margin:0 0 10px"><button class="btn btn-sm btn-ghost" onclick="evtToggleF()">${EVT_VOIR_F ? '🙈 Masquer les fermés' : '📁 Voir les fermés (' + nFermes('c:') + ')'}</button></div>` : '';
+    corps = barre + (cls.length ? `<div class="ev-cls">${cls.map(c => `<div class="panel ev-card ${evtEstFerme('c:' + c.titre) ? 'ev-off' : ''}"><div class="fx-lbl">🏆 ${esc(c.titre)} ${c.champ ? '<span class="ev-pill o">championnat</span>' : ''} ${evtEstFerme('c:' + c.titre) ? '<span class="ev-pill">fermé</span>' : ''}</div>
       ${c.lignes.length ? `<table class="ev-t"><thead><tr><th>#</th><th>Joueur</th><th>Points</th><th>Bons pronos</th></tr></thead><tbody>${c.lignes.map((l, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td><b>${esc(evtNomDe(l.id, l.nom))}</b></td><td><b style="color:#e8a020">${l.pts}</b></td><td>${l.bons}</td></tr>`).join('')}</tbody></table>` : '<div class="empty">Aucun point pour le moment</div>'}
-      ${c.champ ? `<div style="margin-top:10px"><button class="btn btn-sm btn-ghost" onclick="evtResetChamp(decodeURIComponent('${encodeURIComponent(c.titre)}'))">Remettre à zéro</button></div>` : ''}</div>`).join('')}</div>`
-      : '<div class="panel ev-card"><div class="empty">Aucun classement : il apparaît dès le premier résultat déclaré</div></div>';
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">${c.champ ? `<button class="btn btn-sm btn-ghost" onclick="evtResetChamp(decodeURIComponent('${encodeURIComponent(c.titre).replace(/'/g, '%27')}'))">Remettre à zéro</button>` : ''}${evtEstFerme('c:' + c.titre) ? `<button class="btn btn-sm btn-gold" onclick="evtRouvrir(${evtK('c:', c.titre)})">Rouvrir</button>` : `<button class="btn btn-sm btn-ghost" title="Ranger ce classement (les points restent)" onclick="evtFermer(${evtK('c:', c.titre)})">📁 Fermer</button>`}</div></div>`).join('')}</div>`
+      : '<div class="panel ev-card"><div class="empty">' + (D.classements.length ? 'Tous les classements sont fermés' : 'Aucun classement : il apparaît dès le premier résultat déclaré') + '</div></div>');
   }
 
   const attente = !D.maj ? `<div class="panel ev-card ev-warn">⏳ Le bot n'a pas encore envoyé l'état des événements au site. Vérifie qu'il tourne avec les derniers fichiers (giveaway, pronostics, site_bridge) — la liste des salons et des rôles apparaîtra ensuite.</div>` : '';

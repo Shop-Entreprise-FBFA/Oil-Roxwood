@@ -39,7 +39,7 @@ window.ROXWOOD_CFG = {
 <body>
 <script src="assets/roxwood-portail.js?v=1"></script>
 <script src="assets/contrat-modele.js?v=1"></script>
-<script src="assets/evenements.js?v=4"></script>
+<script src="assets/evenements.js?v=5"></script>
 <script src="assets/stocks.js?v=1"></script>
 <script src="assets/bot.js?v=1"></script>
 <div id="noelNeige" aria-hidden="true"></div>
@@ -310,7 +310,7 @@ function load(){
    les contrats et les médias depuis la sortie de Supabase. Sans lui, mergeRemote
    ne reprenait JAMAIS ces tables du dépôt — le dernier qui enregistrait écrasait
    les lignes ajoutées par un autre admin, et toute écriture du bot était perdue. */
-const SEC_KEYS=['runners','weeks','sheets','fact','users','profils','pending','fer','_tables','settings','absences','sanctions','historique','_sancFix1','_evtFix1','_stkFix1','stocks','botcfg','_botFix1','primesExtra','quotasCom','quotasComHist','journal','bilanExtra','closeUndo','bilanForce','prodDer','imported','affiches','produits','_recruesIgnore','ventesAlias','_ventesIgnore','_qcFix1','_wkFix1','_permsFix1','_rolesFix77','_affFix1','_prodFix1','_avertVus','_signeVus'];
+const SEC_KEYS=['runners','weeks','sheets','fact','users','profils','pending','fer','_tables','settings','absences','sanctions','historique','_sancFix1','_evtFix1','_stkFix1','stocks','botcfg','_botFix1','primesExtra','quotasCom','quotasComHist','journal','bilanExtra','closeUndo','bilanForce','prodDer','evtFermes','imported','affiches','produits','_recruesIgnore','ventesAlias','_ventesIgnore','_qcFix1','_wkFix1','_permsFix1','_rolesFix77','_affFix1','_prodFix1','_avertVus','_signeVus'];
 /* ---- heure de référence : celle du serveur Supabase, pas celle du PC ----
    Un utilisateur avec une horloge décalée datait ses modifs « dans le futur » et écrasait tout. */
 let CLOCK_SKEW=0;
@@ -1382,7 +1382,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-147';
+const APP_VERSION='C-148';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5840,6 +5840,10 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-148',d:'29/11/2026',t:'Événements : fermer, et voir qui participe aux giveaways',items:[
+   ['📁','Fermer un événement','Boutons « Fermer » sur les classements, les giveaways terminés et les matchs terminés : ils quittent la page sans rien effacer (les points restent). « Voir les fermés » puis « Rouvrir » les ramène.'],
+   ['👥','Qui participe à un giveaway','Clic sur « N participant(s) » : la liste des noms (avec recherche, gagnants marqués 🏆, bouton Copier). Demande que giveaway.py soit à jour sur le serveur du bot.']
+ ]},
  {v:'C-147',d:'29/11/2026',t:'Produits dérivés : achats modifiables',items:[
    ['✏️','Modifier un achat directement','Dans l’historique des achats, la date, le produit, la quantité et le prix total se changent sur place : le coût par pièce, le stock et le bénéfice se recalculent aussitôt.']
  ]},
