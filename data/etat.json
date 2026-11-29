@@ -67126,8 +67126,8 @@
   }
  },
  "_cid": "2xb0yzsof3g",
- "_maj": 1795962655387,
- "_rev": "ds46qs3xayl-mx1xsqrm",
+ "_maj": 1795962662220,
+ "_rev": "8fyv9ta2s8e-mx1xstuc",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1795905186615,
@@ -67136,9 +67136,9 @@
   "sheets": 1795959713564,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795962655387,
+  "journal": 1795962662220,
   "pending": 1795655061205,
-  "prodDer": 1795962655387,
+  "prodDer": 1795962662220,
   "runners": 1795951703771,
   "absences": 1795655061205,
   "imported": 1795655061205,
@@ -67150,7 +67150,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795655061205,
   "profils": 1795655061205,
-  "_tables": 1795962614889,
+  "_tables": 1795962659889,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67175,6 +67175,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1795962664914,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « crudo » → 13 500 $"
+  },
   {
    "t": 1795962658081,
    "u": "Diego Herrera",
@@ -68669,11 +68674,6 @@
    "t": 1795008445405,
    "u": "Diego Herrera",
    "a": "Contrat(s) signé(s) via Discord : Darian Nguyen"
-  },
-  {
-   "t": 1795008445378,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Darian Nguyen"
   }
  ],
  "prodDer": {
@@ -68692,7 +68692,7 @@
    },
    {
     "n": "crudo",
-    "p": 15000
+    "p": 13500
    },
    {
     "n": "4 objets",
@@ -69237,13 +69237,13 @@
     "raison": "Prix de départ"
    },
    {
-    "produit": "crudo",
+    "produit": "sparky",
     "date": "2026-11-29",
-    "prix": 15000,
+    "prix": 13500,
     "raison": ""
    },
    {
-    "produit": "sparky",
+    "produit": "crudo",
     "date": "2026-11-29",
     "prix": 13500,
     "raison": ""
@@ -69462,7 +69462,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-29T14:31:01.762Z",
+  "maj": "2026-11-29T14:31:05.748Z",
   "semaine": 48,
   "totalBarils": 171628,
   "ca": 858140,
