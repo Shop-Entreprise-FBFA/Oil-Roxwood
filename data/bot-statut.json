@@ -1,9 +1,9 @@
 {
- "t": "2026-11-29T13:45:59+00:00",
+ "t": "2026-11-29T13:52:59+00:00",
  "en_ligne": true,
- "version_cfg": null,
- "latence_ms": 105,
- "uptime_s": 94669,
+ "version_cfg": 1,
+ "latence_ms": 125,
+ "uptime_s": 95089,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1681,
  "cogs": [
@@ -56,11 +56,15 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 7,
+ "cmds24h": 13,
  "top_cmds": [
   [
    "info",
-   5
+   8
+  ],
+  [
+   "aide",
+   2
   ],
   [
    "avertissement",
@@ -68,6 +72,10 @@
   ],
   [
    "sync-pseudos",
+   1
+  ],
+  [
+   "gazette",
    1
   ]
  ],
@@ -2289,7 +2297,7 @@
   },
   {
    "id": "1576225714544312520",
-   "nom": "yann-rosario-attente-info",
+   "nom": "yann-rosario-entretien",
    "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   },
