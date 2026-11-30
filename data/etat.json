@@ -14427,6 +14427,12 @@
     "quantite": 600,
     "qui": "Stella Collins",
     "fact": 253236
+   },
+   {
+    "date": "2026-11-30",
+    "client": "Citoyen ⚡",
+    "quantite": 50,
+    "qui": "Laurent Roquel"
    }
   ],
   "collection": [
@@ -67924,18 +67930,18 @@
    "sem": 47
   }
  },
- "_cid": "3f45lmxsrd3",
- "_maj": 1796054926814,
- "_rev": "gzeyn67pc37-mx3gqeit",
+ "_cid": "w0ix2qog3ha",
+ "_maj": 1796054933297,
+ "_rev": "wtk6gcn2pn-mx3gqh6j",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796053521144,
   "users": 1795959517628,
   "weeks": 1795994429378,
-  "sheets": 1796053493249,
+  "sheets": 1796054933297,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796048286203,
+  "journal": 1796054933297,
   "pending": 1795655061205,
   "prodDer": 1795965255981,
   "runners": 1795994531169,
@@ -67949,7 +67955,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796054926814,
+  "_tables": 1796054933297,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67975,6 +67981,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796054934018,
+   "u": "Laurent Roquel",
+   "a": "Vente rapide sans facture : 50 bidon(s) — Citoyen (vendeur : Laurent Roquel)"
+  },
   {
    "t": 1796048281340,
    "u": "Stella Collins",
@@ -69469,11 +69480,6 @@
    "t": 1795288302212,
    "u": "Diego Herrera",
    "a": "Facture n°253221 modifiée — total 540 000 $ → 360 000 $"
-  },
-  {
-   "t": 1795287810744,
-   "u": "Stella Collins",
-   "a": "Vente rapide sans facture : 50 bidon(s) — Citoyen (vendeur : Diego Herrera)"
   }
  ],
  "prodDer": {
@@ -70281,7 +70287,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T16:08:51.462Z",
+  "maj": "2026-11-30T16:08:54.907Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
@@ -83806,5 +83812,10 @@
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
- "_botFix1": true
+ "_botFix1": true,
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
+ }
 }
