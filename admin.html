@@ -41,6 +41,7 @@ window.ROXWOOD_CFG = {
 <script src="assets/contrat-modele.js?v=1"></script>
 <script src="assets/evenements.js?v=5"></script>
 <script src="assets/stocks.js?v=1"></script>
+<script src="assets/contrats.js?v=2"></script>
 <script src="assets/bot.js?v=1"></script>
 <div id="noelNeige" aria-hidden="true"></div>
 <div id="noelGuirlande" aria-hidden="true"></div>
@@ -133,6 +134,7 @@ window.ROXWOOD_CFG = {
     <button class="nav-item" data-view="quotascom">⚖️ <span class="txt">Quotas &amp; fer</span></button>
     <button class="nav-item" data-view="prodder">🗡️ <span class="txt">Produits dérivés</span></button>
     <button class="nav-item" data-view="stocks">📦 <span class="txt">Gestion des stocks</span></button>
+    <button class="nav-item" data-view="contrats">🏢 <span class="txt">Contrats entreprises</span></button>
     </div>
     <div class="nav-grp">
     <div class="nav-sec" data-sec="compta">Compta</div>
@@ -310,7 +312,7 @@ function load(){
    les contrats et les médias depuis la sortie de Supabase. Sans lui, mergeRemote
    ne reprenait JAMAIS ces tables du dépôt — le dernier qui enregistrait écrasait
    les lignes ajoutées par un autre admin, et toute écriture du bot était perdue. */
-const SEC_KEYS=['runners','weeks','sheets','fact','users','profils','pending','fer','_tables','settings','absences','sanctions','historique','_sancFix1','_evtFix1','_stkFix1','stocks','botcfg','_botFix1','primesExtra','quotasCom','quotasComHist','journal','bilanExtra','closeUndo','bilanForce','prodDer','evtFermes','imported','affiches','produits','_recruesIgnore','ventesAlias','_ventesIgnore','_qcFix1','_wkFix1','_permsFix1','_rolesFix77','_affFix1','_prodFix1','_avertVus','_signeVus'];
+const SEC_KEYS=['runners','weeks','sheets','fact','users','profils','pending','fer','_tables','settings','absences','sanctions','historique','_sancFix1','_evtFix1','_stkFix1','_ctrFix1','contratsEnt','stocks','botcfg','_botFix1','primesExtra','quotasCom','quotasComHist','journal','bilanExtra','closeUndo','bilanForce','prodDer','evtFermes','imported','affiches','produits','_recruesIgnore','ventesAlias','_ventesIgnore','_qcFix1','_wkFix1','_permsFix1','_rolesFix77','_affFix1','_prodFix1','_avertVus','_signeVus'];
 /* ---- heure de référence : celle du serveur Supabase, pas celle du PC ----
    Un utilisateur avec une horloge décalée datait ses modifs « dans le futur » et écrasait tout. */
 let CLOCK_SKEW=0;
@@ -957,7 +959,7 @@ const PERMS={
      Il suit le menu, pôle par pôle, pour qu'on règle les droits en lisant la
      même chose des deux côtés. */
   direction:['accueil','rh','commercial','comptable','frh','effectif','avertissements','evenements','integration',
-             'factures','relances','fventes','quotascom','prodder','stocks',
+             'factures','relances','fventes','quotascom','prodder','stocks','contrats',
              'ftablette','fcompta','frecues','bilan','cloture','semaine',
              'overview','felig','historique',
              'quotashist',
@@ -981,15 +983,15 @@ const PERMS={
   // Assistant de direction : le bras droit. Tout ce que voit la Direction, sauf
   //      les deux gestes qui n'appartiennent qu'au patron : clôturer la semaine
   //      (irréversible, elle fige les salaires) et changer les Paramètres.
-  assistdir:['accueil','rh','commercial','comptable','overview','effectif','avertissements','evenements','semaine','historique','ftablette','felig','fventes','frh','integration','fcompta','factures','relances','bilan','prodder','stocks','quotascom','frecues','moi','profil','quotashist','agenda','affiches','maj','dlogs','journal'],
+  assistdir:['accueil','rh','commercial','comptable','overview','effectif','avertissements','evenements','semaine','historique','ftablette','felig','fventes','frh','integration','fcompta','factures','relances','bilan','prodder','stocks','contrats','quotascom','frecues','moi','profil','quotashist','agenda','affiches','maj','dlogs','journal'],
 
   // Commercial : le commerce, rien d'autre.
-  commercial:['accueil','commercial','overview','fventes','factures','relances','quotascom','prodder','stocks','moi','profil','quotashist','agenda','affiches','maj'],
+  commercial:['accueil','commercial','overview','fventes','factures','relances','quotascom','prodder','stocks','contrats','moi','profil','quotashist','agenda','affiches','maj'],
 
   // Responsable commercial : pour l'instant exactement un commercial. Le rôle
   //      existe pour qu'on puisse lui ouvrir des cases sans les ouvrir à toute
   //      l'équipe — Paramètres → Permissions par rôle, colonne par colonne.
-  respcom:  ['accueil','commercial','overview','fventes','factures','relances','quotascom','avertissements','prodder','stocks','moi','profil','quotashist','agenda','affiches','maj'],
+  respcom:  ['accueil','commercial','overview','fventes','factures','relances','quotascom','avertissements','prodder','stocks','contrats','moi','profil','quotashist','agenda','affiches','maj'],
 
   // Responsable Runner : il encadre la production au quotidien. Effectif,
   //      éligibilité, tablette et logs — mais ni la paie détaillée, ni les
@@ -1017,6 +1019,13 @@ function migrerPermsStk(){
   S._stkFix1=true;
   const c=S.settings&&S.settings.permsCustom;
   if(c) Object.keys(c).forEach(r=>{ if(Array.isArray(c[r])&&c[r].includes('prodder')&&['direction','assistdir','respcom','commercial'].includes(r)&&!c[r].includes('stocks')) c[r].push('stocks'); });
+  return true;
+}
+function migrerPermsCtr(){      // « Contrats entreprises » : ouvert aux rôles qui avaient déjà les produits dérivés
+  if(S._ctrFix1) return false;
+  S._ctrFix1=true;
+  const c=S.settings&&S.settings.permsCustom;
+  if(c) Object.keys(c).forEach(r=>{ if(Array.isArray(c[r])&&c[r].includes('prodder')&&['direction','assistdir','respcom','commercial'].includes(r)&&!c[r].includes('contrats')) c[r].push('contrats'); });
   return true;
 }
 function migrerPermsBot(){      // « Gestion du bot » : Direction seulement
@@ -1132,7 +1141,7 @@ function migrerAccueil(){
   const c=S.settings&&S.settings.permsCustom;
   if(!c||typeof c!=='object') return false;
   const RH_VUES=['frh','effectif','integration'];
-  const COM_VUES=['factures','relances','fventes','quotascom','prodder'];
+  const COM_VUES=['factures','relances','fventes','quotascom','prodder','contrats'];
   const CPT_VUES=['ftablette','fcompta','frecues','bilan','cloture','semaine'];
   let n=0;
   Object.keys(c).forEach(role=>{
@@ -1382,7 +1391,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-150';
+const APP_VERSION='C-151';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -1779,6 +1788,7 @@ document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.onclick=()=>show(
     frecues:'<path d="M3 13h5l2 3h4l2-3h5"/><path d="M3 13V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 13v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5"/>',
     moi:'<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/>',
     avertissements:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+    contrats:'<path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/>',
     stocks:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
     evenements:'<path d="M12 3l2.2 5.6 6 .5-4.6 3.9 1.4 5.9L12 15.8 7 18.9l1.4-5.9L3.8 9.1l6-.5z"/>',
     quotashist:'<path d="M4 4v16h16"/><path d="M8 16v-5M12 16V8M16 16v-3"/>',
@@ -1868,7 +1878,7 @@ function show(v){
   appliquerGrades();   // une synchro a pu changer les barèmes depuis le dernier rendu
   if(purgeSupprimees()&&!isMembre()){ save(); sbQueue(); }   // rubriques supprimées : leurs données ne reviennent pas
   if(migrerPerms()&&!isMembre()){ save(); sbQueue(); }
-  if((migrerPermsSanc()|migrerPermsEvt()|migrerPermsStk()|migrerPermsBot())&&!isMembre()){ save(); sbQueue(); }       // listes de permissions citant d'anciennes rubriques
+  if((migrerPermsSanc()|migrerPermsEvt()|migrerPermsStk()|migrerPermsCtr()|migrerPermsBot())&&!isMembre()){ save(); sbQueue(); }       // listes de permissions citant d'anciennes rubriques
   if(migrerAffiches()&&!isMembre()){ save(); sbQueue(); }    // rubrique Affiches ajoutée après coup
   if(migrerAccueil()&&!isMembre()){ save(); sbQueue(); }     // page Accueil + hubs de pôle, idem
   if(!isMembre()){                                           // sanctions données avec /avertissement sur Discord
@@ -1891,7 +1901,7 @@ function show(v){
   document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v||((sysV||v==='bot')&&!!b.closest('#navTop')&&b.dataset.view==='params')));
   if(v!=='params') delete $('#main').dataset.ptab;
   destroyCharts();
-  ({accueil,rh,commercial,comptable,overview,effectif,semaine,historique,cloture,ftablette,felig,fventes,frh,integration,fcompta,factures,relances,bilan,prodder,quotascom,frecues,moi,profil,quotashist,agenda,affiches,maj,dlogs,journal,params,avertissements,evenements,stocks,bot})[v]();
+  ({accueil,rh,commercial,comptable,overview,effectif,semaine,historique,cloture,ftablette,felig,fventes,frh,integration,fcompta,factures,relances,bilan,prodder,quotascom,frecues,moi,profil,quotashist,agenda,affiches,maj,dlogs,journal,params,avertissements,evenements,stocks,contrats,bot})[v]();
   if(sysV) $('#main').insertAdjacentHTML('afterbegin',paramsTabsHTML(v));
   try{ applyRO(); }catch(e){}
   restaureEcran(repere);
@@ -1988,6 +1998,7 @@ function commercial(){
     {emoji:'⚖️',titre:'Quotas & fer',sub:'Suivre les quotas et le fer racheté',view:'quotascom',couleur:col},
     {emoji:'🗡️',titre:'Produits dérivés',sub:'Gérer les produits dérivés',view:'prodder',couleur:col},
     {emoji:'📦',titre:'Gestion des stocks',sub:'Contenu de chaque coffre',view:'stocks',couleur:col},
+    {emoji:'🏢',titre:'Contrats entreprises',sub:'Appels, limites par grade et facturation hebdomadaire',view:'contrats',couleur:col},
   ];
   $('#main').innerHTML = heroHTML('commercial','Commercial','Développer nos partenariats')
     + cartesHTML(CARTES);
@@ -5840,6 +5851,12 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-151',d:'30/11/2026',t:'Contrats entreprises',items:[
+   ['🏢','Contrats entreprises','Nouvelle page (menu Commerce) : les employés d’une entreprise sous contrat appellent, on leur ramène leurs bidons et on facture en fin de semaine. Pas de remise ni de frais de livraison : le bidon est au même prix pour tous.'],
+   ['⚙️','Basique et Sur mesure','Le Basique se règle à tout moment (limites, horaires, paiement, critères perso) et s’applique à tous les contrats Basique. Le Sur mesure ajoute des grades avec une limite par jour et par semaine, des exceptions par employé et des critères propres au contrat.'],
+   ['📞','Appels et validation','L’appel est contrôlé en direct : si une limite saute, on livre la quantité autorisée ou on demande la validation du patron / co-patron (ou refus selon le réglage).'],
+   ['🧾','Facturation hebdomadaire','Par semaine et par entreprise : détail par employé, total, date limite de paiement, copie du détail, statuts Envoyée / Payée.']
+ ]},
  {v:'C-150',d:'30/11/2026',t:'Responsable Runner : quota à 3 000',items:[
    ['🎯','Quota du Responsable Runner','Le quota hebdomadaire du grade Responsable Runner passe de 5 000 à 3 000 barils (valeur d’usine ; un réglage fait dans Paramètres reste prioritaire).']
  ]},
@@ -7888,6 +7905,7 @@ function tourSteps(){
   add('factures','Factures',"Ici tu vas créer les factures : dans « Émetteur », indique ton prénom, choisis ton client, renseigne la quantité commandée ainsi que la TVA en application. Si la livraison est effectuée par Post Op, n'oublie pas de cocher la case, puis génère la facture et envoie-la. Une fois payée, déclare-la comme payée dans l'historique. Si c'est un nouveau client ou que des données ont changé, retrouve tout dans « Base client ».");
   add('relances','Relances',"Les clients à relancer et leur historique.");
   add('prodder','Produits dérivés',"Suivi des produits dérivés vendus.");
+  add('contrats','Contrats entreprises',"Les appels des entreprises sous contrat, leurs limites et la facture de fin de semaine.");
   add('moi','Ma semaine',"Ton suivi personnel de la semaine en cours.");
   add('profil','Mon profil',"Ta photo, ton titre et deux lignes de présentation.");
   add('agenda','Mon agenda',"Ton planning personnel (avec option de partage direction).");
