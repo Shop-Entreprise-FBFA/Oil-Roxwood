@@ -15596,7 +15596,7 @@
    },
    {
     "nom": "Jeff Beaumont",
-    "grade": "Raffineur Expert",
+    "grade": "Responsable Runner",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15626,7 +15626,7 @@
    },
    {
     "nom": "Darian Nguyen",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15636,7 +15636,7 @@
    },
    {
     "nom": "Fred Berthier",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15646,7 +15646,7 @@
    },
    {
     "nom": "Lorenzo Rojas",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15696,7 +15696,7 @@
    },
    {
     "nom": "Max Bennett",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15706,7 +15706,7 @@
    },
    {
     "nom": "Seamus Irish",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15716,7 +15716,7 @@
    },
    {
     "nom": "Victor White",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15726,7 +15726,7 @@
    },
    {
     "nom": "Billy Badav",
-    "grade": "Intérimaire",
+    "grade": "Raffineur",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -15816,7 +15816,7 @@
    },
    {
     "nom": "Marco Bellini",
-    "grade": "DRH",
+    "grade": "RH",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -22496,6 +22496,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22519,14 +22527,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -67966,18 +67966,18 @@
    "sem": 47
   }
  },
- "_cid": "qgn32d455so",
- "_maj": 1796063916820,
- "_rev": "rj42yef0gl-mx3m2ywu",
+ "_cid": "ufhry8cudq",
+ "_maj": 1796063917641,
+ "_rev": "bhrqr996uj7-mx3m360j",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796053521144,
   "users": 1796061730291,
   "weeks": 1795994429378,
-  "sheets": 1796061986507,
+  "sheets": 1796063917641,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796063459087,
+  "journal": 1796063917641,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1795994531169,
@@ -67991,7 +67991,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796063916820,
+  "_tables": 1796063917641,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68017,6 +68017,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796063917545,
+   "u": "Emma Collins-rodriguez",
+   "a": "Éligibilité : 9 grade(s) réalignés sur l'effectif — Jeff Beaumont : Raffineur Expert → Responsable Runner · Darian Nguyen : Raffineur Confirmé → Raffineur Expert · Fred Berthier : Raffineur Confirmé → Raffineur Expert · Lorenzo Rojas : Raffineur Confirmé → Raffineur Expert…"
+  },
   {
    "t": 1796063462473,
    "u": "Diego Herrera",
@@ -69511,11 +69516,6 @@
    "t": 1795347486618,
    "u": "Diego Herrera",
    "a": "Sanctions Discord reprises : Lorenzo Rojas"
-  },
-  {
-   "t": 1795303340439,
-   "u": "Laurent Roquel",
-   "a": "Achats de fer : 5 relevé(s) repris du salon"
   }
  ],
  "prodDer": {
@@ -70328,7 +70328,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T18:38:35.838Z",
+  "maj": "2026-11-30T18:38:45.043Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
