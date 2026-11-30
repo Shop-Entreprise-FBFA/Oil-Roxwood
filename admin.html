@@ -41,7 +41,7 @@ window.ROXWOOD_CFG = {
 <script src="assets/contrat-modele.js?v=1"></script>
 <script src="assets/evenements.js?v=5"></script>
 <script src="assets/stocks.js?v=1"></script>
-<script src="assets/contrats.js?v=2"></script>
+<script src="assets/contrats.js?v=3"></script>
 <script src="assets/bot.js?v=1"></script>
 <div id="noelNeige" aria-hidden="true"></div>
 <div id="noelGuirlande" aria-hidden="true"></div>
@@ -1391,7 +1391,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-151';
+const APP_VERSION='C-152';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5851,6 +5851,10 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-152',d:'30/11/2026',t:'Contrats : coller une liste, ajout rapide',items:[
+   ['📋','Coller une liste d’employés','Dans « Employés autorisés » : tu colles ta liste (un nom par ligne ou séparés par des virgules), les numéros, puces et doublons sont ignorés. En Sur mesure, « Nom ; Grade » crée aussi le grade s’il manque.'],
+   ['➕','Employé ou grade manquant à l’appel','Dans « Enregistrer un appel », l’option « Ajouter un employé… » permet de saisir le nom et le grade (ou d’en créer un) sans quitter l’écran.']
+ ]},
  {v:'C-151',d:'30/11/2026',t:'Contrats entreprises',items:[
    ['🏢','Contrats entreprises','Nouvelle page (menu Commerce) : les employés d’une entreprise sous contrat appellent, on leur ramène leurs bidons et on facture en fin de semaine. Pas de remise ni de frais de livraison : le bidon est au même prix pour tous.'],
    ['⚙️','Basique et Sur mesure','Le Basique se règle à tout moment (limites, horaires, paiement, critères perso) et s’applique à tous les contrats Basique. Le Sur mesure ajoute des grades avec une limite par jour et par semaine, des exceptions par employé et des critères propres au contrat.'],

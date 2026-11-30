@@ -237,9 +237,48 @@ function ctEmployesHTML(c) {
       ${mesure ? `<td><select class="field" onchange="ctEmpSet('${c.id}','${e.id}','grade',this.value)"><option value="">— aucun —</option>${(c.grades || []).map(g => `<option${e.grade === g.n ? ' selected' : ''}>${esc(g.n)}</option>`).join('')}</select></td>
         <td class="num"><input class="field ct-in" type="number" min="0" placeholder="${lim.jour === '' ? '∞' : lim.jour}" value="${e.jour === undefined ? '' : e.jour}" onchange="ctEmpSet('${c.id}','${e.id}','jour',this.value)"></td><td class="num"><input class="field ct-in" type="number" min="0" placeholder="${lim.sem === '' ? '∞' : lim.sem}" value="${e.sem === undefined ? '' : e.sem}" onchange="ctEmpSet('${c.id}','${e.id}','sem',this.value)"></td>` : `<td class="num">${lim.jour === '' ? '∞' : fmt(lim.jour)}</td>`}
       <td class="num">${fmt(pris)}</td><td><button class="btn btn-sm btn-red" onclick="ctEmpDel('${c.id}','${e.id}')">✕</button></td></tr>`; }).join('')}</tbody></table>` : '<div class="empty" style="padding:10px">Aucun employé : ajoute ceux qui ont le droit d’appeler.</div>'}
-    <div style="display:flex;gap:8px;margin-top:10px"><input class="field" id="ctNewEmp" placeholder="Nom et prénom" style="max-width:260px" onkeydown="if(event.key==='Enter')ctEmpAdd('${c.id}')"><button class="btn btn-sm" onclick="ctEmpAdd('${c.id}')">＋ Ajouter</button></div></div>`;
+    <div style="display:flex;gap:8px;margin-top:10px"><input class="field" id="ctNewEmp" placeholder="Nom et prénom" style="max-width:260px" onkeydown="if(event.key==='Enter')ctEmpAdd('${c.id}')"><button class="btn btn-sm" onclick="ctEmpAdd('${c.id}')">＋ Ajouter</button><button class="btn btn-sm btn-gold" onclick="ctListeOuvrir('${c.id}')">📋 Coller une liste</button></div></div>`;
 }
 function ctEmpAdd(id) { const c = ctOwner(id), v = ($('#ctNewEmp') || {}).value; if (!c || !String(v || '').trim()) return toast('⚠️ Indique un nom'); c.emp = c.emp || []; c.emp.push({ id: ctUid(), nom: String(v).trim(), grade: '', jour: '', sem: '' }); ctSave(); contrats_(); }
+/* Coller une liste : un employé par ligne (ou séparés par des virgules). Sur mesure : « Nom ; Grade » (ou tabulation). */
+function ctListeLire(id, txt) {
+  const c = ctOwner(id), mesure = !!c && c.formule === 'mesure', vus = new Set(((c && c.emp) || []).map(e => e.nom.toLowerCase())), out = [], doublons = [];
+  const SEP = /[;\t|]/;
+  String(txt || '').split(/\r?\n/).forEach(l => {
+    const items = (l.includes(',') && !SEP.test(l)) ? l.split(',') : [l];
+    items.forEach(it => {
+      const seg = it.split(SEP), nom = (seg[0] || '').replace(/^[\s\-–•*·\d.)]+/, '').trim(), grade = mesure ? (seg[1] || '').trim() : '';
+      if (!nom) return;
+      if (vus.has(nom.toLowerCase())) { doublons.push(nom); return; }
+      vus.add(nom.toLowerCase()); out.push({ nom, grade });
+    });
+  });
+  return { out, doublons };
+}
+function ctListeOuvrir(id) {
+  const c = ctOwner(id); if (!c) return; const mesure = c.formule === 'mesure';
+  openModal(`<h3 style="margin:0 0 6px">📋 Coller une liste d’employés</h3>
+    <div class="ct-m" style="margin-bottom:8px">Un employé par ligne (ou séparés par des virgules). ${mesure ? 'Pour donner un grade : <b>Nom ; Grade</b> (le grade est créé s’il n’existe pas).' : ''} Les numéros et puces en début de ligne sont ignorés, les doublons aussi.</div>
+    <textarea class="field" id="ctL_t" rows="10" style="width:100%" placeholder="${mesure ? 'Marcus Webb ; Gérant&#10;Dana Ruiz ; Chef d’équipe&#10;Tom Hale' : 'Marcus Webb&#10;Dana Ruiz&#10;Tom Hale'}" oninput="ctListeApercu('${id}')"></textarea>
+    <div id="ctL_ap" class="ct-m" style="margin:8px 0">0 employé détecté</div>
+    <div style="display:flex;gap:8px"><button class="btn btn-gold" onclick="ctListeAjouter('${id}')">Ajouter à la liste</button><button class="btn btn-ghost" onclick="closeModal()">Annuler</button></div>`);
+  setTimeout(() => { const t = $('#ctL_t'); if (t) t.focus(); }, 50);
+}
+function ctListeApercu(id) {
+  const r = ctListeLire(id, ($('#ctL_t') || {}).value), el = $('#ctL_ap'); if (!el) return;
+  el.innerHTML = '<b>' + r.out.length + '</b> employé(s) détecté(s)' + (r.doublons.length ? ' · ' + r.doublons.length + ' déjà présent(s) ou en double (ignoré(s))' : '') + (r.out.length ? '<div style="margin-top:6px">' + r.out.slice(0, 40).map(e => '<span class="ct-chip">' + esc(e.nom) + (e.grade ? ' · ' + esc(e.grade) : '') + '</span>').join('') + (r.out.length > 40 ? ' …' : '') + '</div>' : '');
+}
+function ctListeAjouter(id) {
+  const c = ctOwner(id); if (!c) return; const r = ctListeLire(id, ($('#ctL_t') || {}).value);
+  if (!r.out.length) return toast('⚠️ Aucun nouvel employé dans la liste');
+  c.emp = c.emp || []; if (c.formule === 'mesure') ctFill(c);
+  r.out.forEach(e => {
+    let g = '';
+    if (e.grade && c.formule === 'mesure') { const ex = (c.grades || []).find(x => x.n.toLowerCase() === e.grade.toLowerCase()); if (ex) g = ex.n; else { c.grades.push({ n: e.grade, jour: '', sem: '' }); g = e.grade; } }
+    c.emp.push({ id: ctUid(), nom: e.nom, grade: g, jour: '', sem: '' });
+  });
+  jlog('Contrats : ' + r.out.length + ' employé(s) ajouté(s) à « ' + c.nom + ' »'); closeModal(); ctSave(); contrats_(); toast('✅ ' + r.out.length + ' employé(s) ajouté(s)');
+}
 function ctEmpDel(id, eid) { const c = ctOwner(id); if (!c) return; c.emp = (c.emp || []).filter(e => e.id !== eid); ctSave(); contrats_(); }
 function ctEmpSet(id, eid, k, v) {
   const c = ctOwner(id), e = c && (c.emp || []).find(x => x.id === eid); if (!e) return;
@@ -294,8 +333,8 @@ function ctAppelsHTML() {
   const st = l => l.st === 'att' ? '<span class="bt-pill g">⏳ à valider</span>' : l.st === 'ref' ? '<span class="bt-pill ko">refusé</span>' : '<span class="bt-pill ok">validé</span>';
   return `<div class="grid" style="grid-template-columns:420px 1fr;gap:16px;align-items:start">
   <div class="panel"><h3>📞 Enregistrer un appel</h3>
-  ${c ? `<div class="lbl">Entreprise</div><select class="field" id="ctA_c" style="width:100%" onchange="window._ctAC=this.value;contrats_()">${act.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.nom)}</option>`).join('')}</select>
-    <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Employé</div><select class="field" id="ctA_e" style="width:100%" onchange="ctApercu()">${(c.emp || []).map(e => `<option value="${e.id}">${esc(e.nom)}${e.grade ? ' · ' + esc(e.grade) : ''}</option>`).join('') || '<option value="">— ajoute des employés —</option>'}</select></div>
+  ${c ? `<div class="lbl">Entreprise</div><select class="field" id="ctA_c" style="width:100%" onchange="window._ctAC=this.value;window._ctAE=null;contrats_()">${act.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.nom)}</option>`).join('')}</select>
+    <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Employé</div><select class="field" id="ctA_e" style="width:100%" onchange="ctApercu()">${(c.emp || []).map(e => `<option value="${e.id}"${e.id === window._ctAE ? ' selected' : ''}>${esc(e.nom)}${e.grade ? ' · ' + esc(e.grade) : ''}</option>`).join('')}<option value="__new"${!(c.emp || []).length ? ' selected' : ''}>＋ Ajouter un employé…</option></select></div>
       <div><div class="lbl">Bidons</div><input class="field" type="number" min="1" id="ctA_q" value="1" style="width:100%" oninput="ctApercu()"></div></div>
     <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Date</div><input class="field" type="date" id="ctA_d" value="${ctAuj()}" style="width:100%" oninput="ctApercu()"></div><div><div class="lbl">Heure</div><input class="field" type="time" id="ctA_h" value="${ctHeure()}" style="width:100%" oninput="ctApercu()"></div></div>
     <div class="lbl" style="margin-top:10px">Lieu de livraison</div><input class="field" id="ctA_l" style="width:100%" placeholder="Adresse, repère…">
@@ -317,6 +356,7 @@ function ctSaisie() {
 function ctApercu() {
   const el = $('#ctA_ap'), S_ = ctSaisie(); if (!el || !S_) return;
   const { c, e, qte, date, heure } = S_, P = ctP(c), pu = ctPU(c);
+  if (($('#ctA_e') || {}).value === '__new') { el.innerHTML = ctEmpRapideHTML(c); return; }
   if (!e) { el.innerHTML = '<div class="bt-note">Ajoute d’abord des employés à ce contrat (onglet Contrats).</div>'; return; }
   if (!(qte > 0) || !date) { el.innerHTML = '<div class="bt-note">Indique une quantité et une date.</div>'; return; }
   const chk = ctVerifie(c, e, qte, date, heure), dec = ctDecision(chk, qte);
@@ -333,6 +373,30 @@ function ctApercu() {
       ${dec.etat === 'ok' ? `<button class="btn btn-gold" onclick="ctEnregistrer('ok')">Enregistrer l’appel</button>` : ''}
       ${part ? `<button class="btn btn-gold" onclick="ctEnregistrer('part')">Livrer ${dec.rest} bidon(s)</button>` : ''}
       ${val ? `<button class="btn ${part ? '' : 'btn-gold'}" onclick="ctEnregistrer('att')">Demander validation (${qte})</button>` : ''}</div>`;
+}
+/* Employé ou grade manquant : on l’ajoute depuis l’appel, sans quitter l’écran. */
+function ctEmpRapideHTML(c) {
+  const mesure = c.formule === 'mesure', G = c.grades || [];
+  return `<div class="panel" style="margin:0"><h3 style="font-size:1rem">＋ Nouvel employé de ${esc(c.nom)}</h3>
+    <div class="lbl">Nom et prénom</div><input class="field" id="ctAN_nom" style="width:100%" placeholder="Nom et prénom" onkeydown="if(event.key==='Enter')ctEmpRapide()">
+    ${mesure ? `<div class="lbl" style="margin-top:10px">Grade</div><select class="field" id="ctAN_g" style="width:100%" onchange="document.getElementById('ctAN_gn').style.display=this.value==='__new'?'':'none'"><option value="">— aucun —</option>${G.map(g => `<option>${esc(g.n)}</option>`).join('')}<option value="__new">＋ Nouveau grade…</option></select>
+      <input class="field" id="ctAN_gn" style="width:100%;margin-top:6px;display:none" placeholder="Nom du nouveau grade (limites réglables dans Contrats)">` : ''}
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-gold" onclick="ctEmpRapide()">Ajouter et choisir</button></div></div>`;
+}
+function ctEmpRapide() {
+  const c = ctOwner(window._ctAC); if (!c) return;
+  const nom = String(($('#ctAN_nom') || {}).value || '').trim(); if (!nom) return toast('⚠️ Indique un nom');
+  if ((c.emp || []).some(e => e.nom.toLowerCase() === nom.toLowerCase())) return toast('⚠️ Cet employé existe déjà dans ce contrat');
+  let g = '';
+  if (c.formule === 'mesure') {
+    ctFill(c); const v = ($('#ctAN_g') || {}).value;
+    if (v === '__new') { const n = String(($('#ctAN_gn') || {}).value || '').trim(); if (n) { const ex = c.grades.find(x => x.n.toLowerCase() === n.toLowerCase()); if (ex) g = ex.n; else { c.grades.push({ n, jour: '', sem: '' }); g = n; } } }
+    else g = v || '';
+  }
+  const e = { id: ctUid(), nom, grade: g, jour: '', sem: '' }; c.emp = c.emp || []; c.emp.push(e); window._ctAE = e.id;
+  const keep = ['ctA_q', 'ctA_d', 'ctA_h', 'ctA_l', 'ctA_n'].map(k => [k, ($('#' + k) || {}).value]);
+  jlog('Contrats : « ' + nom + ' » ajouté à « ' + c.nom + ' »' + (g ? ' (grade ' + g + ')' : '')); ctSave(); contrats_();
+  keep.forEach(([k, v]) => { const el = $('#' + k); if (el && v !== undefined) el.value = v; }); ctApercu(); toast('✅ ' + nom + ' ajouté');
 }
 function ctEnregistrer(mode) {
   const S_ = ctSaisie(); if (!S_ || !S_.e) return toast('⚠️ Choisis un employé');
