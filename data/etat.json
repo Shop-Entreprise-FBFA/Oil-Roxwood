@@ -61528,6 +61528,23 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1796057991872,
+    "srcId": "1796057980745",
+    "nom": "Yann Rosario",
+    "discord": "1441751376366534657",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-11-30",
+    "motif": "abandon de vehicule",
+    "par": "Stella Collins (Discord)",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null,
+    "auto": true
+   },
+   {
     "id": 1795993856650,
     "nom": "Zoran Kross",
     "discord": "1059871362967142511",
@@ -64104,6 +64121,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1796057991853,
+    "u": "Stella Collins (Discord)",
+    "a": "Rappel oral · Conduite inappropriée — « abandon de vehicule » (donnée sur Discord)",
+    "nom": "Yann Rosario",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1796057991872
+   },
    {
     "t": 1796040387737,
     "u": "Diego Herrera",
@@ -67930,9 +67957,9 @@
    "sem": 47
   }
  },
- "_cid": "3f45lmxsrd3",
- "_maj": 1796057986739,
- "_rev": "q74u80lillf-mx3ijzvg",
+ "_cid": "qgn32d455so",
+ "_maj": 1796057996702,
+ "_rev": "cblti4p8olk-mx3ijzz6",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796053521144,
@@ -67941,7 +67968,7 @@
   "sheets": 1796054933297,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796054933297,
+  "journal": 1796057996702,
   "pending": 1795655061205,
   "prodDer": 1795965255981,
   "runners": 1795994531169,
@@ -67955,7 +67982,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796057986739,
+  "_tables": 1796057996702,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67968,7 +67995,7 @@
   "_ventesIgnore": 1795655061205,
   "_avertVus": 1795655061205,
   "_signeVus": 1796048286203,
-  "sanctions": 1796040384026,
+  "sanctions": 1796057996702,
   "_sancFix1": 1795655061205,
   "historique": 1795994520032,
   "_evtFix1": 1795655061205,
@@ -67981,6 +68008,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796057991853,
+   "u": "Stella Collins",
+   "a": "Sanctions Discord reprises : Yann Rosario"
+  },
   {
    "t": 1796054934018,
    "u": "Laurent Roquel",
@@ -69475,11 +69507,6 @@
    "t": 1795299347067,
    "u": "?",
    "a": "Rôle aligné sur Discord : Emma Collins-rodriguez · Commercial → Responsable commercial"
-  },
-  {
-   "t": 1795288302212,
-   "u": "Diego Herrera",
-   "a": "Facture n°253221 modifiée — total 540 000 $ → 360 000 $"
   }
  ],
  "prodDer": {
@@ -70287,7 +70314,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T16:59:51.772Z",
+  "maj": "2026-11-30T16:59:51.906Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
@@ -83828,5 +83855,10 @@
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
- "_botFix1": true
+ "_botFix1": true,
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
+ }
 }
