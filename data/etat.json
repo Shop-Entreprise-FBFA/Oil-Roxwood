@@ -14420,6 +14420,13 @@
     "quantite": 600,
     "qui": "Diego Herrera",
     "fact": 253235
+   },
+   {
+    "date": "2026-11-30",
+    "client": "Die Erben",
+    "quantite": 600,
+    "qui": "Stella Collins",
+    "fact": 253236
    }
   ],
   "collection": [
@@ -16184,7 +16191,7 @@
     "adresse": "Roxwood",
     "tel": "555 097 374",
     "rib": "",
-    "lastCmd": "2026-10-28",
+    "lastCmd": "2026-11-30",
     "type": "famille",
     "salon": "1553822095018827909"
    },
@@ -16967,8 +16974,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253236,
+  "compteur": 253237,
   "factures": [
+   {
+    "num": 253236,
+    "date": "2026-11-30",
+    "client": "Die Erben",
+    "emetteur": "Stella Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 600,
+      "tva": 0,
+      "pu": 180,
+      "ht": 108000,
+      "ttc": 108000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 108000,
+    "ttc": 108000,
+    "poids": 1200,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796053493819,
+     "par": "Stella Collins",
+     "statut": "en_cours",
+     "ordre": 1796053489318,
+     "rapport": ""
+    }
+   },
    {
     "num": 253235,
     "date": "2026-11-30",
@@ -67886,15 +67923,15 @@
    "sem": 47
   }
  },
- "_cid": "3f45lmxsrd3",
- "_maj": 1796053486854,
- "_rev": "wnsxviuw3h-mx3fvjgy",
+ "_cid": "qgn32d455so",
+ "_maj": 1796053493819,
+ "_rev": "nf7j5h5dn1b-mx3fvhji",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1796049021286,
+  "fact": 1796053493819,
   "users": 1795959517628,
   "weeks": 1795994429378,
-  "sheets": 1796048998857,
+  "sheets": 1796053493249,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1796048286203,
@@ -67911,7 +67948,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796053486854,
+  "_tables": 1796053493799,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -70243,13 +70280,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T15:44:51.538Z",
+  "maj": "2026-11-30T15:44:49.038Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
   "effectif": 83,
-  "clientsServis": 218,
+  "clientsServis": 219,
   "theme": "",
   "top3": [],
   "runners": [],
@@ -78100,6 +78137,48 @@
     "id": 1795993856828,
     "statut": "fait",
     "rapport": "Avert. 2 annoncé dans le ticket de rasalghul_667."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253236,
+     "salon": "1553822095018827909",
+     "reedition": false,
+     "facture": {
+      "num": 253236,
+      "date": "2026-11-30",
+      "client": "Die Erben",
+      "emetteur": "Stella Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 600,
+        "tva": 0,
+        "pu": 180,
+        "ht": 108000,
+        "ttc": 108000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 108000,
+      "ttc": 108000,
+      "poids": 1200,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Die Erben",
+      "adresse": "Roxwood",
+      "tel": "555 097 374",
+      "rib": "",
+      "lastCmd": "2026-11-30",
+      "type": "famille",
+      "salon": "1553822095018827909"
+     },
+     "par": "Stella Collins"
+    },
+    "id": 1796053489318
    }
   ],
   "oilroxwood_coffres": [
@@ -83724,5 +83803,10 @@
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
- "_botFix1": true
+ "_botFix1": true,
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
+ }
 }
