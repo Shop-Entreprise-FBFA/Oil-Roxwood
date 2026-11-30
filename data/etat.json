@@ -17042,7 +17042,14 @@
     "ht": 90000,
     "ttc": 90000,
     "poids": 1000,
-    "statut": "attente"
+    "statut": "attente",
+    "envoi": {
+     "t": 1796077504254,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1796077505341,
+     "rapport": ""
+    }
    },
    {
     "num": 253237,
@@ -68054,11 +68061,11 @@
   }
  },
  "_cid": "eesqcykngnd",
- "_maj": 1796077503625,
- "_rev": "6o94aa94izw-mx3u67z8",
+ "_maj": 1796077504254,
+ "_rev": "2cv97ytkwfr-mx3u6cjt",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1796077503596,
+  "fact": 1796077504254,
   "users": 1796061730291,
   "weeks": 1795994429378,
   "sheets": 1796077503596,
@@ -68078,7 +68085,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796077503596,
+  "_tables": 1796077504227,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -70417,7 +70424,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T22:25:04.484Z",
+  "maj": "2026-11-30T22:25:10.409Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
@@ -78365,6 +78372,48 @@
     "id": 1796071546249,
     "statut": "fait",
     "rapport": "Facture n°253237 postee dans le salon 1575125675960959116."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253238,
+     "salon": "1472963473595043900",
+     "reedition": false,
+     "facture": {
+      "num": 253238,
+      "date": "2026-11-30",
+      "client": "Harmony's",
+      "emetteur": "Emma Collins-rodriguez",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 500,
+        "tva": 0,
+        "pu": 180,
+        "ht": 90000,
+        "ttc": 90000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 90000,
+      "ttc": 90000,
+      "poids": 1000,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Harmony's",
+      "rib": "21121",
+      "tel": "2031",
+      "adresse": "Roxwood",
+      "lastCmd": "2026-11-30",
+      "type": "entreprise",
+      "salon": "1472963473595043900"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1796077505341
    }
   ],
   "oilroxwood_coffres": [
