@@ -67967,8 +67967,8 @@
   }
  },
  "_cid": "0h972rvhtu3e",
- "_maj": 1796063188877,
- "_rev": "g9ngypbsdto-mx3lnjko",
+ "_maj": 1796063194498,
+ "_rev": "f5akyfthpbw-mx3lnone",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796053521144,
@@ -67977,7 +67977,7 @@
   "sheets": 1796061986507,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796061986507,
+  "journal": 1796063194498,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1795994531169,
@@ -67991,7 +67991,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796063188877,
+  "_tables": 1796063194498,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68014,11 +68014,16 @@
   "_botFix1": 1795995009359,
   "evtFermes": 1796033328584,
   "_ctrFix1": 1796063170970,
-  "contratsEnt": 1796063180768
+  "contratsEnt": 1796063194498
  },
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796063197884,
+   "u": "Diego Herrera",
+   "a": "Contrats : « test » créé (sur mesure)"
+  },
   {
    "t": 1796061981637,
    "u": "Stella Collins",
@@ -69513,11 +69518,6 @@
    "t": 1795301608751,
    "u": "Stella Collins",
    "a": "Achats de fer : 20 relevé(s) repris du salon"
-  },
-  {
-   "t": 1795301175513,
-   "u": "Diego Herrera",
-   "a": "Achats de fer : 16 relevé(s) repris du salon"
   }
  ],
  "prodDer": {
@@ -70330,7 +70330,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T18:26:36.120Z",
+  "maj": "2026-11-30T18:26:42.698Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
@@ -83903,7 +83903,43 @@
    "echeance": 7,
    "criteres": []
   },
-  "contrats": [],
+  "contrats": [
+   {
+    "id": "cmx3lnkxodde",
+    "nom": "test",
+    "contact": "",
+    "debut": "2026-11-30",
+    "fin": "",
+    "actif": true,
+    "formule": "mesure",
+    "emp": [],
+    "prix": {
+     "type": "remise",
+     "val": 0
+    },
+    "limites": {
+     "jourEmp": "",
+     "semEmp": 20,
+     "semEnt": 500,
+     "auDela": "refus"
+    },
+    "quand": {
+     "on": false,
+     "jours": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "a": "22:00"
+    },
+    "echeance": 7,
+    "criteres": [],
+    "grades": []
+   }
+  ],
   "liv": [],
   "fact": {}
  }
