@@ -14413,7 +14413,15 @@
     "entreprise": "klan-ozumiya"
    }
   ],
-  "ventesSem": [],
+  "ventesSem": [
+   {
+    "date": "2026-11-30",
+    "client": "Oil Roxwood",
+    "quantite": 600,
+    "qui": "Diego Herrera",
+    "fact": 253235
+   }
+  ],
   "collection": [
    {
     "nom": "Nom",
@@ -16655,7 +16663,7 @@
     "rib": "20076",
     "tel": "986",
     "adresse": "Roxwood",
-    "lastCmd": "2026-11-21",
+    "lastCmd": "2026-11-30",
     "type": "entreprise",
     "salon": ""
    },
@@ -16959,8 +16967,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253235,
+  "compteur": 253236,
   "factures": [
+   {
+    "num": 253235,
+    "date": "2026-11-30",
+    "client": "Oil Roxwood",
+    "emetteur": "Diego Herrera",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 600,
+      "tva": 0,
+      "pu": 1,
+      "ht": 600,
+      "ttc": 600,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 600,
+    "ttc": 600,
+    "poids": 1200,
+    "statut": "attente"
+   },
    {
     "num": 253234,
     "date": "2026-11-29",
@@ -67856,14 +67887,14 @@
   }
  },
  "_cid": "3f45lmxsrd3",
- "_maj": 1796048984829,
- "_rev": "qaewtoexh9a-mx3d745l",
+ "_maj": 1796048998890,
+ "_rev": "pm3l9ulzjo-mx3d7cd8",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1796033776904,
+  "fact": 1796048998857,
   "users": 1795959517628,
   "weeks": 1795994429378,
-  "sheets": 1796048286203,
+  "sheets": 1796048998857,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1796048286203,
@@ -67880,7 +67911,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796048984829,
+  "_tables": 1796048998857,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -70212,13 +70243,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T14:29:52.713Z",
+  "maj": "2026-11-30T14:30:03.356Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
   "effectif": 83,
-  "clientsServis": 217,
+  "clientsServis": 218,
   "theme": "",
   "top3": [],
   "runners": [],
