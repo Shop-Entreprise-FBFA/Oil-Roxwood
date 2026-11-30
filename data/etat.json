@@ -22496,14 +22496,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22527,6 +22519,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -67966,9 +67966,9 @@
    "sem": 47
   }
  },
- "_cid": "ufhry8cudq",
- "_maj": 1796063440964,
- "_rev": "0viawt8qsyt9-mx3lswu0",
+ "_cid": "0h972rvhtu3e",
+ "_maj": 1796063450127,
+ "_rev": "j3uqxi5ch49-mx3lt2ud",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796053521144,
@@ -67977,7 +67977,7 @@
   "sheets": 1796061986507,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796063413411,
+  "journal": 1796063450127,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1795994531169,
@@ -67991,7 +67991,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796063440964,
+  "_tables": 1796063413411,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68012,11 +68012,18 @@
   "stocks": 1795655061205,
   "botcfg": 1795995009359,
   "_botFix1": 1795995009359,
-  "evtFermes": 1796033328584
+  "evtFermes": 1796033328584,
+  "_ctrFix1": 1796063440964,
+  "contratsEnt": 1796063450127
  },
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796063453513,
+   "u": "Diego Herrera",
+   "a": "Contrats : appel test · ee · 10 bidon(s)"
+  },
   {
    "t": 1796063416797,
    "u": "Diego Herrera",
@@ -69511,11 +69518,6 @@
    "t": 1795303160313,
    "u": "Laurent Roquel",
    "a": "Achats de fer : 16 relevé(s) repris du salon"
-  },
-  {
-   "t": 1795301968850,
-   "u": "Stella Collins",
-   "a": "Achats de fer : 11 relevé(s) repris du salon"
   }
  ],
  "prodDer": {
@@ -70328,7 +70330,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T18:30:46.584Z",
+  "maj": "2026-11-30T18:30:54.373Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
@@ -83870,9 +83872,145 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "c:Grille #2": 1795966160372,
-  "c:test": 1795966164401,
-  "c:TEST": 1795966166520
+ "_ctrFix1": true,
+ "contratsEnt": {
+  "base": {
+   "prix": 180
+  },
+  "modele": {
+   "prix": {
+    "type": "remise",
+    "val": 0
+   },
+   "limites": {
+    "jourEmp": "",
+    "semEmp": 20,
+    "semEnt": 500,
+    "auDela": "refus"
+   },
+   "quand": {
+    "on": false,
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "de": "08:00",
+    "a": "22:00"
+   },
+   "echeance": 7,
+   "criteres": []
+  },
+  "contrats": [
+   {
+    "id": "cmx3lnkxodde",
+    "nom": "test",
+    "contact": "",
+    "debut": "2026-11-30",
+    "fin": "",
+    "actif": true,
+    "formule": "mesure",
+    "emp": [
+     {
+      "id": "cmx3lq4twvqc",
+      "nom": "rr",
+      "grade": "dir",
+      "jour": "",
+      "sem": ""
+     },
+     {
+      "id": "cmx3lq7b65lm",
+      "nom": "ee",
+      "grade": "Nouveau grade",
+      "jour": "",
+      "sem": ""
+     }
+    ],
+    "prix": {
+     "type": "remise",
+     "val": 0
+    },
+    "limites": {
+     "jourEmp": 3,
+     "semEmp": 20,
+     "semEnt": 90000,
+     "auDela": "refus"
+    },
+    "quand": {
+     "on": false,
+     "jours": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "a": "22:00"
+    },
+    "echeance": 7,
+    "criteres": [],
+    "grades": [
+     {
+      "n": "dir",
+      "jour": "",
+      "sem": ""
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 25
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 20
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 15
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 10
+     }
+    ]
+   }
+  ],
+  "liv": [
+   {
+    "id": "cmx3ls9ulxyl",
+    "cid": "cmx3lnkxodde",
+    "emp": "rr",
+    "qte": 2,
+    "pu": 180,
+    "date": "2026-11-30",
+    "heure": "19:30",
+    "lieu": "",
+    "note": "",
+    "st": "ok",
+    "par": "Diego Herrera",
+    "motif": ""
+   },
+   {
+    "id": "cmx3lt26hm4f",
+    "cid": "cmx3lnkxodde",
+    "emp": "ee",
+    "qte": 10,
+    "pu": 180,
+    "date": "2026-11-30",
+    "heure": "19:30",
+    "lieu": "",
+    "note": "",
+    "st": "ok",
+    "par": "Diego Herrera",
+    "motif": ""
+   }
+  ],
+  "fact": {}
  }
 }
