@@ -14439,6 +14439,12 @@
     "client": "Citoyen ⚡",
     "quantite": 1,
     "qui": "Stella Collins"
+   },
+   {
+    "date": "2026-11-30",
+    "client": "Employé — Marco Bellini ⚡",
+    "quantite": 50,
+    "qui": "Emma Collins-rodriguez"
    }
   ],
   "collection": [
@@ -22496,6 +22502,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22519,14 +22533,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -67966,18 +67972,18 @@
    "sem": 47
   }
  },
- "_cid": "5e4eb5lsx5t",
- "_maj": 1796065567919,
- "_rev": "0cw0ibgnxm9k-mx3n2jr4",
+ "_cid": "9wh85qfgwue",
+ "_maj": 1796065576210,
+ "_rev": "z0kr9o0yxfs-mx3n2l2n",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796053521144,
   "users": 1796061730291,
   "weeks": 1795994429378,
-  "sheets": 1796064076347,
+  "sheets": 1796065576210,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796063917641,
+  "journal": 1796065576210,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1795994531169,
@@ -67991,7 +67997,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796065567919,
+  "_tables": 1796065576210,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68019,6 +68025,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796065576762,
+   "u": "Emma Collins-rodriguez",
+   "a": "Vente rapide sans facture : 50 bidon(s) — Employé Marco Bellini (vendeur : Emma Collins-rodriguez)"
+  },
   {
    "t": 1796063917545,
    "u": "Emma Collins-rodriguez",
@@ -69513,11 +69524,6 @@
    "t": 1795347502699,
    "u": "Diego Herrera",
    "a": "Vente rapide sans facture : 50 bidon(s) — Employé Darian Nguyen (vendeur : Diego Herrera)"
-  },
-  {
-   "t": 1795347486618,
-   "u": "Diego Herrera",
-   "a": "Sanctions Discord reprises : Lorenzo Rojas"
   }
  ],
  "prodDer": {
@@ -70330,7 +70336,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T19:06:15.808Z",
+  "maj": "2026-11-30T19:06:17.519Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
@@ -83872,159 +83878,10 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "_ctrFix1": true,
- "contratsEnt": {
-  "base": {
-   "prix": 180
-  },
-  "modele": {
-   "prix": {
-    "type": "remise",
-    "val": 0
-   },
-   "limites": {
-    "jourEmp": "",
-    "semEmp": 20,
-    "semEnt": 500,
-    "auDela": "refus"
-   },
-   "quand": {
-    "on": false,
-    "jours": [
-     1,
-     2,
-     3,
-     4,
-     5
-    ],
-    "de": "08:00",
-    "a": "22:00"
-   },
-   "echeance": 7,
-   "criteres": []
-  },
-  "contrats": [
-   {
-    "id": "cmx3lnkxodde",
-    "nom": "test",
-    "contact": "",
-    "debut": "2026-11-30",
-    "fin": "",
-    "actif": true,
-    "formule": "mesure",
-    "emp": [
-     {
-      "id": "cmx3lq4twvqc",
-      "nom": "rr",
-      "grade": "dir",
-      "jour": "",
-      "sem": ""
-     },
-     {
-      "id": "cmx3lq7b65lm",
-      "nom": "ee",
-      "grade": "Nouveau grade",
-      "jour": "",
-      "sem": ""
-     }
-    ],
-    "prix": {
-     "type": "remise",
-     "val": 0
-    },
-    "limites": {
-     "jourEmp": 3,
-     "semEmp": 20,
-     "semEnt": 90000,
-     "auDela": "refus"
-    },
-    "quand": {
-     "on": false,
-     "jours": [
-      1,
-      2,
-      3,
-      4,
-      5
-     ],
-     "de": "08:00",
-     "a": "22:00"
-    },
-    "echeance": 7,
-    "criteres": [],
-    "grades": [
-     {
-      "n": "dir",
-      "jour": "",
-      "sem": ""
-     },
-     {
-      "n": "Nouveau grade",
-      "jour": "",
-      "sem": 25
-     },
-     {
-      "n": "Nouveau grade",
-      "jour": "",
-      "sem": 20
-     },
-     {
-      "n": "Nouveau grade",
-      "jour": "",
-      "sem": 15
-     },
-     {
-      "n": "Nouveau grade",
-      "jour": "",
-      "sem": 10
-     }
-    ]
-   }
-  ],
-  "liv": [
-   {
-    "id": "cmx3ls9ulxyl",
-    "cid": "cmx3lnkxodde",
-    "emp": "rr",
-    "qte": 2,
-    "pu": 180,
-    "date": "2026-11-30",
-    "heure": "19:30",
-    "lieu": "",
-    "note": "",
-    "st": "ok",
-    "par": "Diego Herrera",
-    "motif": ""
-   },
-   {
-    "id": "cmx3lt26hm4f",
-    "cid": "cmx3lnkxodde",
-    "emp": "ee",
-    "qte": 10,
-    "pu": 180,
-    "date": "2026-11-30",
-    "heure": "19:30",
-    "lieu": "",
-    "note": "",
-    "st": "ok",
-    "par": "Diego Herrera",
-    "motif": ""
-   },
-   {
-    "id": "cmx3lt93dc8k",
-    "cid": "cmx3lnkxodde",
-    "emp": "ee",
-    "qte": 15,
-    "pu": 180,
-    "date": "2026-11-30",
-    "heure": "19:30",
-    "lieu": "",
-    "note": "",
-    "st": "ok",
-    "par": "Diego Herrera",
-    "motif": ""
-   }
-  ],
-  "fact": {}
- }
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
+ },
+ "_ctrFix1": true
 }
