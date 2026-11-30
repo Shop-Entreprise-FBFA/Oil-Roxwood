@@ -9136,7 +9136,7 @@
     "idU": "380916",
     "arrivee": "2026-09-21",
     "discord": "580059741426941982",
-    "avert": "1",
+    "avert": "",
     "contrat": true,
     "recrut": "Thomas Boyer",
     "dernierService": "2026-11-16",
@@ -61451,7 +61451,11 @@
     "par": "Diego Herrera",
     "conv": "",
     "convDate": "",
-    "retiree": null,
+    "retiree": {
+     "date": "2026-11-30",
+     "par": "Diego Herrera",
+     "motif": "annulée (erreur de saisie)"
+    },
     "exam": null
    },
    {
@@ -63997,6 +64001,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1796040387737,
+    "u": "Diego Herrera",
+    "a": "Retirée · Avert. 1 · Quota non fait (annulée (erreur de saisie))",
+    "nom": "Yann Zigzag",
+    "cat": "quota",
+    "st": "A1",
+    "act": "retrait",
+    "sid": 1795993856523
+   },
    {
     "t": 1795993856202,
     "u": "Diego Herrera",
@@ -67814,17 +67828,17 @@
   }
  },
  "_cid": "3f45lmxsrd3",
- "_maj": 1796040346823,
- "_rev": "vaop0ggr8fh-mx382dkk",
+ "_maj": 1796040384026,
+ "_rev": "4sfnvfrsdtp-mx382pbc",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796033776904,
   "users": 1795959517628,
   "weeks": 1795994429378,
-  "sheets": 1795995049254,
+  "sheets": 1796040384026,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1795995049254,
+  "journal": 1796040384026,
   "pending": 1795655061205,
   "prodDer": 1795965255981,
   "runners": 1795994531169,
@@ -67838,7 +67852,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796040346823,
+  "_tables": 1796040384026,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -67851,7 +67865,7 @@
   "_ventesIgnore": 1795655061205,
   "_avertVus": 1795655061205,
   "_signeVus": 1795994436531,
-  "sanctions": 1795993853494,
+  "sanctions": 1796040384026,
   "_sancFix1": 1795655061205,
   "historique": 1795994520032,
   "_evtFix1": 1795655061205,
@@ -67864,6 +67878,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796040387738,
+   "u": "Diego Herrera",
+   "a": "Sanction retirée : Yann Zigzag — Avert. 1"
+  },
   {
    "t": 1795995057715,
    "u": "Tyler Collins",
@@ -69358,11 +69377,6 @@
    "t": 1795272484476,
    "u": "Diego Herrera",
    "a": "Recrutements Discord : 2 fiche(s) créée(s), 0 case(s) complétée(s) — DAVEN PARKER, Gwada Carlson"
-  },
-  {
-   "t": 1795272304566,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — jalil eden"
   }
  ],
  "prodDer": {
@@ -70170,7 +70184,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-11-30T12:06:13.556Z",
+  "maj": "2026-11-30T12:06:28.776Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
