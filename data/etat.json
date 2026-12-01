@@ -8423,6 +8423,48 @@
  "sheets": {
   "rh": [
    {
+    "nom": "ayrton hilton",
+    "grade": "Intérimaire",
+    "tel": "555 840 248",
+    "rib": "542917",
+    "idU": "366739",
+    "arrivee": "2026-12-01",
+    "discord": "1153081912630460476",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Marco Bellini",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
+    "nom": "jean legrand",
+    "grade": "Intérimaire",
+    "tel": "356622",
+    "rib": "300784",
+    "idU": "171660",
+    "arrivee": "2026-11-30",
+    "discord": "1087123951186100244",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Stella Collins",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
+    "nom": "jhon rousco",
+    "grade": "Intérimaire",
+    "tel": "555821604",
+    "rib": "549476",
+    "idU": "322788",
+    "arrivee": "2026-11-30",
+    "discord": "1408769187152793643",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Stella Collins",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "Isaac Reed",
     "grade": "Intérimaire",
     "tel": "555 833 476",
@@ -22626,14 +22668,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22657,6 +22691,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -68096,18 +68138,18 @@
    "sem": 47
   }
  },
- "_cid": "2spvsz4lraa",
- "_maj": 1796131075941,
- "_rev": "jrt251l1bjr-mx4q2je4",
+ "_cid": "0dctv4oqp82q",
+ "_maj": 1796131100258,
+ "_rev": "nisvc3w6qh-mx4q2xgu",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796129862119,
   "users": 1796129816040,
   "weeks": 1795994429378,
-  "sheets": 1796129754224,
+  "sheets": 1796131100258,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796129816040,
+  "journal": 1796131100258,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1795994531169,
@@ -68121,7 +68163,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796131075941,
+  "_tables": 1796131100243,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68129,11 +68171,11 @@
   "_affFix1": 1795655061205,
   "produits": 1795655061205,
   "_prodFix1": 1795655061205,
-  "_recruesIgnore": 1796048286183,
+  "_recruesIgnore": 1796131100243,
   "ventesAlias": 1795655061205,
   "_ventesIgnore": 1795655061205,
   "_avertVus": 1795655061205,
-  "_signeVus": 1796048286203,
+  "_signeVus": 1796131100258,
   "sanctions": 1796057996702,
   "_sancFix1": 1795655061205,
   "historique": 1795994520032,
@@ -68149,6 +68191,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796131097644,
+   "u": "Marco Bellini",
+   "a": "Contrat(s) signé(s) via Discord : jhon rousco, jean legrand, ayrton hilton"
+  },
+  {
+   "t": 1796131097629,
+   "u": "Marco Bellini",
+   "a": "Recrutements Discord : 3 fiche(s) créée(s), 0 case(s) complétée(s) — jhon rousco, jean legrand, ayrton hilton"
+  },
   {
    "t": 1796129816826,
    "u": "Emma Collins-rodriguez",
@@ -69638,16 +69690,6 @@
    "t": 1795433474476,
    "u": "Diego Herrera",
    "a": "Sanction : Lyna Jones — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795433453555,
-   "u": "Diego Herrera",
-   "a": "8 absence(s) terminée(s) archivée(s) automatiquement"
-  },
-  {
-   "t": 1795432927665,
-   "u": "Stella Collins",
-   "a": "↩ Retour en arrière sur la feuille Tablette"
   }
  ],
  "prodDer": {
@@ -70460,12 +70502,12 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-01T13:18:00.364Z",
+  "maj": "2026-12-01T13:18:18.606Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
-  "effectif": 83,
+  "effectif": 86,
   "clientsServis": 222,
   "theme": "",
   "top3": [],
@@ -83710,9 +83752,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1791145784744",
-  "1791145817848",
-  "1789569907304",
   "1791225142385",
   "1791565710277",
   "1791575741053",
@@ -83909,7 +83948,10 @@
   "1795993478046",
   "1795993492506",
   "1796047200785",
-  "1796047220158"
+  "1796047220158",
+  "1796077533652",
+  "1796077545238",
+  "1796129848201"
  ],
  "_signeVus": [
   "1789477305650",
@@ -84157,7 +84199,10 @@
   "1795983533802",
   "1795993516260",
   "1796047252397",
-  "1796047300583"
+  "1796047300583",
+  "1796079544268",
+  "1796079574857",
+  "1796129861575"
  ],
  "_agSupp": [
   "1789145270913",
@@ -84172,11 +84217,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "c:Grille #2": 1795966160372,
-  "c:test": 1795966164401,
-  "c:TEST": 1795966166520
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -84345,5 +84385,10 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
  }
 }
