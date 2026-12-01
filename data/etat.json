@@ -8584,7 +8584,11 @@
     "contrat": true,
     "recrut": "Stella Collins",
     "dernierService": "2026-11-29",
-    "flagOut": false
+    "flagOut": false,
+    "contratGen": {
+     "t": 1796131958999,
+     "par": "Marco Bellini"
+    }
    },
    {
     "nom": "fred berthier",
@@ -68139,17 +68143,17 @@
   }
  },
  "_cid": "0dctv4oqp82q",
- "_maj": 1796131945806,
- "_rev": "ltm3tl0io9a-mx4ql4ew",
+ "_maj": 1796131958999,
+ "_rev": "2lt8449chj-mx4qlc1c",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796129862119,
   "users": 1796129816040,
   "weeks": 1795994429378,
-  "sheets": 1796131111225,
+  "sheets": 1796131958999,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796131111225,
+  "journal": 1796131958999,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1795994531169,
@@ -68163,7 +68167,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796131945806,
+  "_tables": 1796131958999,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -68191,6 +68195,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796131956530,
+   "u": "Marco Bellini",
+   "a": "Contrat de travail généré : Darian Nguyen (Runner)"
+  },
   {
    "t": 1796131108611,
    "u": "Marco Bellini",
@@ -69685,11 +69694,6 @@
    "t": 1795433474591,
    "u": "Diego Herrera",
    "a": "Sanction : Alexander Bart — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795433474533,
-   "u": "Diego Herrera",
-   "a": "Sanction : Gauchovich Chadayev — Avert. 2 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -70502,7 +70506,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-01T13:32:27.416Z",
+  "maj": "2026-12-01T13:32:37.296Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
