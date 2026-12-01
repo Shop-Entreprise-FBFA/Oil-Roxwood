@@ -14530,6 +14530,20 @@
     "client": "Employé — Darian Nguyen ⚡",
     "quantite": 50,
     "qui": "Emma Collins-rodriguez"
+   },
+   {
+    "date": "2026-12-01",
+    "client": "bloodside famille",
+    "quantite": 100,
+    "qui": "Emma Collins-rodriguez",
+    "fact": 253240
+   },
+   {
+    "date": "2026-12-01",
+    "client": "bloodside famille",
+    "quantite": 100,
+    "qui": "Laurent Roquel",
+    "fact": 253240
    }
   ],
   "collection": [
@@ -16087,7 +16101,7 @@
     "rib": "",
     "tel": "555 053 763",
     "adresse": "Los Santos",
-    "lastCmd": "2026-11-11",
+    "lastCmd": "2026-12-01",
     "type": "famille",
     "salon": "1527420039156731934"
    },
@@ -17075,8 +17089,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253240,
+  "compteur": 253241,
   "factures": [
+   {
+    "num": 253240,
+    "date": "2026-12-01",
+    "client": "bloodside famille",
+    "emetteur": "Emma Collins-rodriguez, Laurent Roquel",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 200,
+      "tva": 0.05,
+      "pu": 180,
+      "ht": 36000,
+      "ttc": 37800,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 36000,
+    "ttc": 37800,
+    "poids": 400,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796151066757,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1796151066866,
+     "rapport": ""
+    }
+   },
    {
     "num": 253239,
     "date": "2026-12-01",
@@ -68149,14 +68193,14 @@
   }
  },
  "_cid": "2spvsz4lraa",
- "_maj": 1796151056910,
- "_rev": "8nly3hcnt8m-mx51ys35",
+ "_maj": 1796151066757,
+ "_rev": "67l391llvt3-mx51ywvv",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1796150990188,
+  "fact": 1796151066757,
   "users": 1796129816040,
   "weeks": 1795994429378,
-  "sheets": 1796148147260,
+  "sheets": 1796151066162,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1796144354405,
@@ -68173,7 +68217,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796151056910,
+  "_tables": 1796151066731,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -70512,13 +70556,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-01T18:51:00.401Z",
+  "maj": "2026-12-01T18:51:06.619Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
   "effectif": 86,
-  "clientsServis": 222,
+  "clientsServis": 223,
   "theme": "",
   "top3": [],
   "runners": [],
@@ -78556,6 +78600,48 @@
     "id": 1796129756129,
     "statut": "fait",
     "rapport": "Facture n°253239 postee dans le salon 1249166018237042750."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253240,
+     "salon": "1527420039156731934",
+     "reedition": false,
+     "facture": {
+      "num": 253240,
+      "date": "2026-12-01",
+      "client": "bloodside famille",
+      "emetteur": "Emma Collins-rodriguez, Laurent Roquel",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 200,
+        "tva": 0.05,
+        "pu": 180,
+        "ht": 36000,
+        "ttc": 37800,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 36000,
+      "ttc": 37800,
+      "poids": 400,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "bloodside famille",
+      "rib": "",
+      "tel": "555 053 763",
+      "adresse": "Los Santos",
+      "lastCmd": "2026-12-01",
+      "type": "famille",
+      "salon": "1527420039156731934"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1796151066866
    }
   ],
   "oilroxwood_coffres": [
