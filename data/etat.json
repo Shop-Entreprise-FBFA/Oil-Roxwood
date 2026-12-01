@@ -14471,6 +14471,13 @@
     "quantite": 500,
     "qui": "Emma Collins-rodriguez",
     "fact": 253238
+   },
+   {
+    "date": "2026-12-01",
+    "client": "Cayo Beach",
+    "quantite": 250,
+    "qui": "Emma Collins-rodriguez",
+    "fact": 253239
    }
   ],
   "collection": [
@@ -16091,10 +16098,7 @@
       "imgs": 0
      }
     ],
-    "relance": {
-     "par": "Diego Herrera",
-     "date": "2026-11-30"
-    }
+    "lastCmd": "2026-12-01"
    },
    {
     "nom": "Cayo Cigare",
@@ -17019,8 +17023,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253239,
+  "compteur": 253240,
   "factures": [
+   {
+    "num": 253239,
+    "date": "2026-12-01",
+    "client": "Cayo Beach",
+    "emetteur": "Emma Collins-rodriguez",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 250,
+      "tva": 0,
+      "pu": 180,
+      "ht": 45000,
+      "ttc": 45000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 45000,
+    "ttc": 45000,
+    "poids": 500,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796129754815,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1796129756129,
+     "rapport": ""
+    }
+   },
    {
     "num": 253238,
     "date": "2026-11-30",
@@ -68062,14 +68096,14 @@
   }
  },
  "_cid": "7y3qzzskdon",
- "_maj": 1796129730094,
- "_rev": "1xpzjevr4sfh-mx4p9p2v",
+ "_maj": 1796129754815,
+ "_rev": "hwy85oy8uiu-mx4pa57o",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1796077547833,
+  "fact": 1796129754815,
   "users": 1796129730094,
   "weeks": 1795994429378,
-  "sheets": 1796082830332,
+  "sheets": 1796129754224,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1796129730094,
@@ -68086,7 +68120,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796129729977,
+  "_tables": 1796129754789,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -70425,13 +70459,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-01T12:55:34.712Z",
+  "maj": "2026-12-01T12:55:55.620Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
   "effectif": 83,
-  "clientsServis": 221,
+  "clientsServis": 222,
   "theme": "",
   "top3": [],
   "runners": [],
@@ -78417,6 +78451,56 @@
     "id": 1796077505341,
     "statut": "fait",
     "rapport": "Facture n°253238 postee dans le salon 1472963473595043900."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253239,
+     "salon": "1249166018237042750",
+     "reedition": false,
+     "facture": {
+      "num": 253239,
+      "date": "2026-12-01",
+      "client": "Cayo Beach",
+      "emetteur": "Emma Collins-rodriguez",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 250,
+        "tva": 0,
+        "pu": 180,
+        "ht": 45000,
+        "ttc": 45000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 45000,
+      "ttc": 45000,
+      "poids": 500,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Cayo Beach",
+      "rib": "",
+      "tel": "",
+      "adresse": "Cayo",
+      "type": "entreprise",
+      "salon": "1249166018237042750",
+      "notes": [
+       {
+        "t": 1796033633505,
+        "par": "Diego Herrera",
+        "txt": "en cours rdv 18h",
+        "imgs": 0
+       }
+      ],
+      "lastCmd": "2026-12-01"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1796129756129
    }
   ],
   "oilroxwood_coffres": [
