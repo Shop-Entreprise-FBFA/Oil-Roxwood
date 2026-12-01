@@ -14550,6 +14550,13 @@
     "client": "Employé — ayrton hilton ⚡",
     "quantite": 10,
     "qui": "Stella Collins"
+   },
+   {
+    "date": "2026-12-01",
+    "client": "Cayo Fish and Grill",
+    "quantite": 100,
+    "qui": "Emma Collins-rodriguez",
+    "fact": 253241
    }
   ],
   "collection": [
@@ -16204,7 +16211,7 @@
     "rib": "",
     "tel": "2114",
     "adresse": "Cayo",
-    "lastCmd": "2026-10-23",
+    "lastCmd": "2026-12-01",
     "type": "entreprise",
     "salon": "1546176185254547617"
    },
@@ -17095,8 +17102,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253241,
+  "compteur": 253242,
   "factures": [
+   {
+    "num": 253241,
+    "date": "2026-12-01",
+    "client": "Cayo Fish and Grill",
+    "emetteur": "Emma Collins-rodriguez",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 100,
+      "tva": 0,
+      "pu": 180,
+      "ht": 18000,
+      "ttc": 18000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 18000,
+    "ttc": 18000,
+    "poids": 200,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796158196349,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1796158196026,
+     "rapport": ""
+    }
+   },
    {
     "num": 253240,
     "date": "2026-12-01",
@@ -22729,6 +22766,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -22752,14 +22797,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -68199,15 +68236,15 @@
    "sem": 47
   }
  },
- "_cid": "nqtgbceplgi",
- "_maj": 1796158175825,
- "_rev": "0bw1ko2v4f84-mx567ll8",
+ "_cid": "2spvsz4lraa",
+ "_maj": 1796158196349,
+ "_rev": "orr964polz-mx567ptz",
  "_majSec": {
   "fer": 1795869751617,
-  "fact": 1796151092208,
+  "fact": 1796158196349,
   "users": 1796129816040,
   "weeks": 1795994429378,
-  "sheets": 1796151375966,
+  "sheets": 1796158195769,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1796151375966,
@@ -68224,7 +68261,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796158127804,
+  "_tables": 1796158196322,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -70563,13 +70600,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-01T20:49:50.348Z",
+  "maj": "2026-12-01T20:49:55.847Z",
   "semaine": 49,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
   "effectif": 86,
-  "clientsServis": 223,
+  "clientsServis": 224,
   "theme": "",
   "top3": [],
   "runners": [],
@@ -78651,6 +78688,48 @@
     "id": 1796151066866,
     "statut": "fait",
     "rapport": "Facture n°253240 postee dans le salon 1527420039156731934."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253241,
+     "salon": "1546176185254547617",
+     "reedition": false,
+     "facture": {
+      "num": 253241,
+      "date": "2026-12-01",
+      "client": "Cayo Fish and Grill",
+      "emetteur": "Emma Collins-rodriguez",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 100,
+        "tva": 0,
+        "pu": 180,
+        "ht": 18000,
+        "ttc": 18000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 18000,
+      "ttc": 18000,
+      "poids": 200,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Cayo Fish and Grill",
+      "rib": "",
+      "tel": "2114",
+      "adresse": "Cayo",
+      "lastCmd": "2026-12-01",
+      "type": "entreprise",
+      "salon": "1546176185254547617"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1796158196026
    }
   ],
   "oilroxwood_coffres": [
@@ -84328,6 +84407,11 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "evtFermes": {
+  "c:Grille #2": 1795966160372,
+  "c:test": 1795966164401,
+  "c:TEST": 1795966166520
+ },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
