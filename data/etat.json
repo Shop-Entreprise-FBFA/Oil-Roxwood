@@ -16710,11 +16710,11 @@
    {
     "nom": "Junior Carter",
     "grade": "Intérimaire",
-    "menus": false,
-    "boissons": false,
-    "bidons": false,
-    "date": "",
-    "don": "",
+    "menus": true,
+    "boissons": true,
+    "bidons": true,
+    "date": "2026-12-02",
+    "don": "Laurent Roquel",
     "permis": ""
    },
    {
@@ -69052,15 +69052,15 @@
    "sem": 47
   }
  },
- "_cid": "ltqv7q1ehwh",
- "_maj": 1796212547783,
- "_rev": "ifun8o098th-mx62kq84",
+ "_cid": "hbqfngjtd1m",
+ "_maj": 1796212569489,
+ "_rev": "nm14yl44g9-mx62l79v",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796169323071,
   "users": 1796162417861,
   "weeks": 1795994429378,
-  "sheets": 1796210497944,
+  "sheets": 1796212569466,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
   "journal": 1796209125408,
@@ -69077,7 +69077,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796212547783,
+  "_tables": 1796212568539,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -71416,7 +71416,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-02T11:55:50.596Z",
+  "maj": "2026-12-02T11:56:12.691Z",
   "semaine": 49,
   "totalBarils": 119269,
   "ca": 596345,
@@ -85265,6 +85265,7 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "evtFermes": {},
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -85433,6 +85434,5 @@
    }
   ],
   "fact": {}
- },
- "evtFermes": {}
+ }
 }
