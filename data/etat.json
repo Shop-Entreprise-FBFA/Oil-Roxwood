@@ -69039,7 +69039,7 @@
   }
  },
  "_cid": "bot",
- "_maj": 1796208519585,
+ "_maj": 1796208522784,
  "_rev": "vjoq57t6tof-mx605yiq",
  "_majSec": {
   "fer": 1795869751617,
@@ -69063,7 +69063,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796208519585,
+  "_tables": 1796208522784,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -82296,10 +82296,16 @@
      "debut": 1796086800,
      "nul": false,
      "score": true,
-     "etat": "ferme",
+     "etat": "termine",
      "votes": 13,
      "grille": "Tournois 30/11-06/12",
-     "resultat": null
+     "resultat": {
+      "c": "a",
+      "s": [
+       132,
+       125
+      ]
+     }
     },
     {
      "id": 26,
@@ -82865,20 +82871,26 @@
      "champ": true,
      "lignes": [
       {
+       "id": "221821522225004544",
+       "nom": "🥉🔴 Maruis Caplant",
+       "pts": 3,
+       "bons": 3
+      },
+      {
        "id": "1572989386180788326",
        "nom": "⚫ COM | Diego Sypher",
        "pts": 2,
        "bons": 2
       },
       {
-       "id": "1276579403253682216",
-       "nom": "🟢 Doze Yassine",
+       "id": "1213482703349882880",
+       "nom": "🟢 Otto Jimminez",
        "pts": 2,
        "bons": 2
       },
       {
-       "id": "221821522225004544",
-       "nom": "🥉🔴 Maruis Caplant",
+       "id": "1276579403253682216",
+       "nom": "🟢 Doze Yassine",
        "pts": 2,
        "bons": 2
       },
@@ -82907,14 +82919,14 @@
        "bons": 2
       },
       {
-       "id": "826526979204841482",
-       "nom": "⚫ Diego Herrera",
-       "pts": 1,
-       "bons": 1
+       "id": "1227697834501869629",
+       "nom": "🟢 Idriss Corleone",
+       "pts": 2,
+       "bons": 2
       },
       {
-       "id": "1213482703349882880",
-       "nom": "🟢 Otto Jimminez",
+       "id": "826526979204841482",
+       "nom": "⚫ Diego Herrera",
        "pts": 1,
        "bons": 1
       },
@@ -82925,8 +82937,8 @@
        "bons": 1
       },
       {
-       "id": "1227697834501869629",
-       "nom": "🟢 Idriss Corleone",
+       "id": "1226472675971436614",
+       "nom": "🔴 Jason Palmer",
        "pts": 1,
        "bons": 1
       }
@@ -84715,7 +84727,7 @@
      "nom": "─── AUTRES ───"
     }
    ],
-   "maj": 1796208472
+   "maj": 1796208522
   }
  },
  "reunions": [],
