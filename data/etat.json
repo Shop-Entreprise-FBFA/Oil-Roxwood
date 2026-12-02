@@ -69070,9 +69070,9 @@
    "sem": 47
   }
  },
- "_cid": "1064ccir0nng",
+ "_cid": "zm96wkjqawn",
  "_maj": 1796230551860,
- "_rev": "1wnzrfznkfqj-mx6dajit",
+ "_rev": "xxy46yv5qeq-mx6dbpz9",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796169323071,
@@ -69095,7 +69095,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796230551860,
+  "_tables": 1796230545806,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -71434,7 +71434,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-02T16:55:51.125Z",
+  "maj": "2026-12-02T16:56:46.149Z",
   "semaine": 49,
   "totalBarils": 131350,
   "ca": 656750,
@@ -85275,5 +85275,173 @@
  "_botFix1": true,
  "evtFermes": {},
  "_ctrFix1": true,
+ "contratsEnt": {
+  "base": {
+   "prix": 180
+  },
+  "modele": {
+   "prix": {
+    "type": "remise",
+    "val": 0
+   },
+   "limites": {
+    "jourEmp": "",
+    "semEmp": 20,
+    "semEnt": 500,
+    "auDela": "refus"
+   },
+   "quand": {
+    "on": false,
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "de": "08:00",
+    "a": "22:00"
+   },
+   "echeance": 7,
+   "criteres": []
+  },
+  "contrats": [
+   {
+    "id": "cmx3lnkxodde",
+    "nom": "test",
+    "contact": "",
+    "debut": "2026-11-30",
+    "fin": "",
+    "actif": true,
+    "formule": "mesure",
+    "emp": [
+     {
+      "id": "cmx3lq4twvqc",
+      "nom": "rr",
+      "grade": "dir",
+      "jour": "",
+      "sem": ""
+     },
+     {
+      "id": "cmx3lq7b65lm",
+      "nom": "ee",
+      "grade": "Nouveau grade",
+      "jour": "",
+      "sem": ""
+     }
+    ],
+    "prix": {
+     "type": "remise",
+     "val": 0
+    },
+    "limites": {
+     "jourEmp": 3,
+     "semEmp": 20,
+     "semEnt": 90000,
+     "auDela": "refus"
+    },
+    "quand": {
+     "on": false,
+     "jours": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "de": "08:00",
+     "a": "22:00"
+    },
+    "echeance": 7,
+    "criteres": [],
+    "grades": [
+     {
+      "n": "dir",
+      "jour": "",
+      "sem": ""
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 25
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 20
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 15
+     },
+     {
+      "n": "Nouveau grade",
+      "jour": "",
+      "sem": 10
+     }
+    ]
+   }
+  ],
+  "liv": [
+   {
+    "id": "cmx3ls9ulxyl",
+    "cid": "cmx3lnkxodde",
+    "emp": "rr",
+    "qte": 2,
+    "pu": 180,
+    "date": "2026-11-30",
+    "heure": "19:30",
+    "lieu": "",
+    "note": "",
+    "st": "ok",
+    "par": "Diego Herrera",
+    "motif": ""
+   },
+   {
+    "id": "cmx3lt26hm4f",
+    "cid": "cmx3lnkxodde",
+    "emp": "ee",
+    "qte": 10,
+    "pu": 180,
+    "date": "2026-11-30",
+    "heure": "19:30",
+    "lieu": "",
+    "note": "",
+    "st": "ok",
+    "par": "Diego Herrera",
+    "motif": ""
+   },
+   {
+    "id": "cmx3lt93dc8k",
+    "cid": "cmx3lnkxodde",
+    "emp": "ee",
+    "qte": 15,
+    "pu": 180,
+    "date": "2026-11-30",
+    "heure": "19:30",
+    "lieu": "",
+    "note": "",
+    "st": "ok",
+    "par": "Diego Herrera",
+    "motif": ""
+   },
+   {
+    "id": "cmx3octr5rte",
+    "cid": "cmx3lnkxodde",
+    "emp": "rr",
+    "qte": 1,
+    "pu": 180,
+    "date": "2026-11-30",
+    "heure": "20:41",
+    "lieu": "",
+    "note": "",
+    "st": "ok",
+    "par": "Diego Herrera",
+    "motif": ""
+   }
+  ],
+  "fact": {}
+ },
  "_app": "C-155"
 }
