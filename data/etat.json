@@ -15378,6 +15378,12 @@
     "client": "Employé — Ofélia Arlequin ⚡",
     "quantite": 4,
     "qui": "Emma Collins-rodriguez"
+   },
+   {
+    "date": "2026-12-02",
+    "client": "Citoyen ⚡",
+    "quantite": 3,
+    "qui": "Laurent Roquel"
    }
   ],
   "collection": [
@@ -69058,18 +69064,18 @@
    "sem": 47
   }
  },
- "_cid": "5km1rzcscpa",
+ "_cid": "9j1yj33sdml",
  "_maj": 1796215787841,
- "_rev": "wjxm89l4nx-mx64i6be",
+ "_rev": "us0msk8xe6c-mx64i70n",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796169323071,
   "users": 1796214997281,
   "weeks": 1795994429378,
-  "sheets": 1796215016418,
+  "sheets": 1796215787162,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796215016418,
+  "journal": 1796215787162,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1796207066517,
@@ -69083,7 +69089,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796215787841,
+  "_tables": 1796215787162,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -69111,6 +69117,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796215786992,
+   "u": "Laurent Roquel",
+   "a": "Vente rapide sans facture : 3 bidon(s) — Citoyen (vendeur : Laurent Roquel)"
+  },
   {
    "t": 1796215016646,
    "u": "Emma Collins-rodriguez",
@@ -70605,11 +70616,6 @@
    "t": 1795433475259,
    "u": "Diego Herrera",
    "a": "Sanction : Idris Nananao — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795433475201,
-   "u": "Diego Herrera",
-   "a": "Sanction : Hervé JeanBenoit — Avert. 1 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -71422,7 +71428,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-02T12:49:50.714Z",
+  "maj": "2026-12-02T12:49:51.624Z",
   "semaine": 49,
   "totalBarils": 119269,
   "ca": 596345,
@@ -85261,6 +85267,7 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "evtFermes": {},
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -85430,6 +85437,5 @@
   ],
   "fact": {}
  },
- "evtFermes": {},
  "_app": "C-154"
 }
