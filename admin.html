@@ -507,6 +507,39 @@ function initSync(){
   setInterval(()=>{ if(!document.hidden) sbResync(); }, 45*1000);
 }
 
+/* ---- Qu'est-ce qui a VRAIMENT changé ? (C-154) ----
+   Les dates de section bougent sans arrêt (présence, ordres du robot, onglet resté
+   ouvert) : s'y fier faisait redessiner la page toutes les 45 s pour rien. On compare
+   le contenu, clés triées, avant et après la fusion. */
+function stable(v){
+  if(v===null||typeof v!=='object') return JSON.stringify(v)||'';
+  if(Array.isArray(v)) return '['+v.map(stable).join(',')+']';
+  return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+stable(v[k])).join(',')+'}';
+}
+const TABLES_FOND=['oilroxwood_online','oilroxwood_bot_ordres']; // plomberie : rien à redessiner
+function sigVue(){
+  const t=S._tables||{};
+  return {
+    sec:fpOf(stable(SEC_KEYS.filter(k=>k!=='_tables').map(k=>S[k]===undefined?null:S[k]))),
+    tab:fpOf(stable(Object.keys(t).filter(n=>!TABLES_FOND.includes(n)&&n!=='oilroxwood_evenements').sort().map(n=>[n,t[n]]))),
+    evt:fpOf(stable(t.oilroxwood_evenements||null))
+  };
+}
+function fusionner(rem){
+  const a=sigVue(), r=mergeRemote(rem), b=sigVue();
+  const sec=a.sec!==b.sec;
+  const vu=sec||a.tab!==b.tab||(a.evt!==b.evt&&VIEW==='evenements');
+  return {vu,sec,localNewer:r.localNewer};
+}
+/* Un onglet resté sur une ancienne version réécrit le fichier sans les rubriques qu'il
+   ne connaît pas. Dès qu'une version plus récente a écrit, l'ancienne cesse d'envoyer. */
+function versionPerimee(rem){
+  if(!(rem&&rem._app&&numVersion(rem._app)>numVersion(APP_VERSION))) return false;
+  const b=document.getElementById('verBanner'); if(b) b.style.display='block';
+  syncDot(false,'Version ancienne — recharge la page pour continuer à enregistrer');
+  return true;
+}
+
 /* ---- lecture de l'état partagé ---- */
 async function sbPull(){
   if(!SYNC.on) return;
@@ -591,13 +624,13 @@ async function sbPushNow(force){
         try{ existe=!!(await RoxwoodGH.lire()); }catch(e){}
         if(existe){ await signalerAccesRefuse(); return; }
       }
+      if(versionPerimee(rem)) return;
       if(rem&&rem._majSec&&S._majSec&&((S.runners&&S.runners.length)||(S.users&&S.users.length))){
-        if(mergeRemote(rem).changed){
-          localStorage.setItem(LS_KEY,JSON.stringify(S));
-          if(sessionStorage.getItem('orx_auth')==='1'){ try{ applyPerms(); softRerender(); }catch(e){} }
-        }
+        const f=fusionner(rem);
+        localStorage.setItem(LS_KEY,JSON.stringify(S));
+        if(f.vu&&sessionStorage.getItem('orx_auth')==='1'){ try{ applyPerms(); majDispo(f.sec); }catch(e){} }
       }
-      const d=JSON.parse(JSON.stringify(S)); d._cid=SYNC.cid;
+      const d=JSON.parse(JSON.stringify(S)); d._cid=SYNC.cid; d._app=APP_VERSION;
       delete d.passHash;                     // jamais partagé
       delete d._fp;
       d._rev=Math.random().toString(36).slice(2)+'-'+Date.now().toString(36);
@@ -632,13 +665,11 @@ async function sbResync(){
     const rem=await RoxwoodGH.lire();
     if(!rem||rem._cid===SYNC.cid){ syncDot(true, RoxwoodGH.peutEcrire()?'Synchronisé':'Lecture seule'); return; }
     const localReal=(S.runners&&S.runners.length)||(S.users&&S.users.length);
+    if(versionPerimee(rem)) return;
     if(rem._majSec&&S._majSec&&localReal){
-      const r=mergeRemote(rem);
+      const r=fusionner(rem);
       localStorage.setItem(LS_KEY,JSON.stringify(S));
-      if(r.changed&&sessionStorage.getItem('orx_auth')==='1'){
-        try{ applyPerms(); softRerender(); }catch(e){}
-        toast('☁️ Mise à jour reçue d\'un autre admin');
-      }
+      if(r.vu&&sessionStorage.getItem('orx_auth')==='1'){ try{ applyPerms(); majDispo(r.sec); }catch(e){} }
       if(r.localNewer) sbQueue();
     }
     syncDot(true,'Synchronisé · '+new Date().toLocaleTimeString('fr-FR'));
@@ -882,7 +913,7 @@ async function alignerRolesBot(){
          et ses droits doivent suivre dans la seconde, pas au prochain F5. */
       if(typeof applyPerms==='function') applyPerms();
       if(typeof navBadges==='function') navBadges();
-      if(typeof rerender==='function') rerender();
+      if(typeof majDispo==='function') majDispo(true);
     }
     return n;
   }catch(e){ return 0; }
@@ -1388,7 +1419,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-153';
+const APP_VERSION='C-154';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -1713,6 +1744,7 @@ function mkChart(id, cfg){
   const el = document.getElementById(id); if(!el || typeof Chart==='undefined') return;
   Chart.defaults.color = '#8494a9'; Chart.defaults.borderColor = 'rgba(255,255,255,.06)';
   Chart.defaults.font.family = "'Segoe UI',system-ui,sans-serif";
+  if(REDESSIN) cfg.options=Object.assign({},cfg.options,{animation:false});
   charts.push(new Chart(el, cfg));
 }
 
@@ -1845,6 +1877,7 @@ function show(v){
   if(v==='params'){ if(VIEW!=='params'&&!PARAM_KEEP) PARAM_HUB=true; PARAM_KEEP=false; }   // entrée depuis une autre rubrique : tuiles
   const memeVue=(v===VIEW);
   const repere=memeVue?repereEcran():null;
+  REDESSIN=memeVue; majFini();
   VIEW=v;
   const sysV=['dlogs','journal','maj'].includes(v);
   document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v||((sysV||v==='bot')&&!!b.closest('#navTop')&&b.dataset.view==='params')));
@@ -1856,22 +1889,43 @@ function show(v){
   restaureEcran(repere);
 }
 function rerender(){ show(VIEW); }
-/* ---- rafraîchissement « poli » : jamais pendant une saisie ou un modal ouvert ---- */
-let RERENDER_WAIT=false;
+/* ---- Données reçues d'ailleurs : la page ne se redessine JAMAIS toute seule (C-154) ----
+   Une petite pastille propose d'afficher ; changer de page les affiche aussi.
+   Seule précaution : si les feuilles / fiches ont changé, le premier clic sur la page
+   affiche d'abord les nouvelles données, pour ne pas modifier la mauvaise ligne. */
+var MAJ_ATTENTE=false, MAJ_SENSIBLE=false, REDESSIN=false;
 function editionEnCours(){
   const a=document.activeElement;
   const modal=document.getElementById('modalBg');
   return (modal&&modal.classList.contains('open'))||
     (a&&a.closest&&a.closest('#main')&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName));
 }
-function softRerender(){
-  if(editionEnCours()){
-    if(!RERENDER_WAIT){ RERENDER_WAIT=true; toast('☁️ Mise à jour reçue — elle s\'affichera dès la fin de ta saisie'); }
-    return;
+function majDispo(sensible){
+  MAJ_ATTENTE=true; MAJ_SENSIBLE=MAJ_SENSIBLE||!!sensible;
+  let b=document.getElementById('majPastille');
+  if(!b){
+    b=document.createElement('button'); b.id='majPastille'; b.type='button';
+    b.style.cssText='position:fixed;left:18px;bottom:18px;z-index:1500;padding:9px 15px;border-radius:99px;cursor:pointer;'
+      +'background:var(--panel,#1b2230);color:var(--ink,#fff);border:1px solid var(--accent,#E8622C);font-size:.8rem;box-shadow:0 6px 18px rgba(0,0,0,.4)';
+    b.innerHTML='🔄 Nouvelles données · <b>Afficher</b>';
+    b.onclick=()=>{ majFini(); rerender(); };
+    document.body.appendChild(b);
   }
-  RERENDER_WAIT=false; rerender();
 }
-document.addEventListener('focusout',()=>{ setTimeout(()=>{ if(RERENDER_WAIT&&!editionEnCours()){ RERENDER_WAIT=false; rerender(); } },300); });
+function majFini(){
+  MAJ_ATTENTE=false; MAJ_SENSIBLE=false;
+  const b=document.getElementById('majPastille'); if(b) b.remove();
+}
+function majGarde(e){
+  if(!MAJ_ATTENTE||!MAJ_SENSIBLE||editionEnCours()) return;
+  const t=e.target;
+  if(!(t&&t.closest&&t.closest('#main')&&t.closest('input,select,textarea,button,[onclick]'))) return;
+  e.preventDefault(); e.stopPropagation();
+  majFini(); rerender();
+  toast('☁️ Données mises à jour par quelqu’un d’autre — refais ton clic');
+}
+document.addEventListener('pointerdown',majGarde,true);
+document.addEventListener('focusin',majGarde,true);
 
 /* ================== VUE D'ENSEMBLE ================== */
 /* ================== ACCUEIL & HUBS DE PÔLE ==================
@@ -5680,6 +5734,10 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-154',d:'02/12/2026',t:'La page ne se recharge plus toute seule',items:[
+   ['🔄','Fini les redessins','Quand des données arrivent d’ailleurs, une pastille « Nouvelles données · Afficher » apparaît en bas. La page ne bouge pas tant que tu n’as pas cliqué ou changé de page.'],
+   ['✨','Enregistrer sans clignoter','Après une modification, la page se met à jour sans rejouer les animations, les compteurs ni les graphiques.'],
+   ['🛡️','Onglets anciens','Un onglet resté sur une ancienne version cesse d’enregistrer et demande à être rechargé, pour ne plus écraser les nouveautés.']]},
  {v:'C-153',d:'02/12/2026',t:'Déclaration sur le nouveau site : le Bilan devient la liste des employés',items:[
    ['🏦','Page Déclaration','Elle remplace le Bilan compta : CA, salaires et primes par employé, bouton Copier tout et lignes manuelles. Barème d’imposition, impôts et dépenses déductibles disparaissent.'],
    ['🔓','Plus de plafonds','Salaires et primes affichent le calcul brut, aussi dans Semaine & Primes et à la clôture. Le bonus recruteur de 30 % n’est plus calculé.'],
@@ -9681,6 +9739,10 @@ document.addEventListener('pointerdown',e=>{
 
 /* ---- compteurs animés sur les KPI ---- */
 function animateCounters(){
+  if(REDESSIN){ // même page redessinée : tout est posé d’emblée, rien ne « recharge »
+    try{ document.getElementById('main').getAnimations({subtree:true}).forEach(a=>{ if(a.effect&&a.effect.getComputedTiming().iterations!==Infinity) a.finish(); }); }catch(e){}
+    return;
+  }
   if(!MOTION_OK) return;
   document.querySelectorAll('.kpi .val').forEach(el=>{
     if(el.dataset.anim) return; el.dataset.anim='1';
