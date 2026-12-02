@@ -41,7 +41,7 @@ window.ROXWOOD_CFG = {
 <script src="assets/contrat-modele.js?v=1"></script>
 <script src="assets/evenements.js?v=5"></script>
 <script src="assets/stocks.js?v=1"></script>
-<script src="assets/contrats.js?v=3"></script>
+<script src="assets/contrats.js?v=4"></script>
 <script src="assets/bot.js?v=1"></script>
 <div id="noelNeige" aria-hidden="true"></div>
 <div id="noelGuirlande" aria-hidden="true"></div>
@@ -139,9 +139,7 @@ window.ROXWOOD_CFG = {
     <div class="nav-grp">
     <div class="nav-sec" data-sec="compta">Compta</div>
     <button class="nav-item" data-view="ftablette">🖥️ <span class="txt">Tablette</span></button>
-    <button class="nav-item" data-view="fcompta">💸 <span class="txt">Dépenses &amp; retraits</span></button>
-    <button class="nav-item" data-view="frecues">📥 <span class="txt">Factures reçues</span></button>
-    <button class="nav-item" data-view="bilan">🏦 <span class="txt">Bilan compta</span></button>
+    <button class="nav-item" data-view="bilan">🏦 <span class="txt">Déclaration</span></button>
     <button class="nav-item" data-view="cloture">🗓️ <span class="txt">Clôture du lundi</span></button>
     <button class="nav-item" data-view="semaine">💰 <span class="txt">Semaine &amp; Primes</span></button>
     </div>
@@ -367,7 +365,6 @@ function sheetUndo(){
 }
 function save(){
   sheetUndoTrack(); // historise RH & Tablette avant d'écraser (retour en arrière)
-  palDirty();       // le palier fiscal sera recalculé à la prochaine lecture
   S._maj=nowSrv();
   S._majSec=S._majSec||{}; S._fp=S._fp||{};
   SEC_KEYS.forEach(k=>{
@@ -483,7 +480,6 @@ function mergeRemote(rem){
     if(S._tables[nom].length!==n) changed=true;
   });
   S._maj=Math.max(S._maj||0,rem._maj||0);
-  palDirty();
   return {changed,localNewer};
 }
 
@@ -1043,11 +1039,12 @@ function migrerPermsEvt(){
   return true;
 }
 function allowedViews(){
-  if(sessionStorage.getItem('orx_user')==='SECOURS') return PERMS.direction; // clé de secours
-  if(!S.users||!S.users.length) return PERMS.direction; // phase d'installation : tout ouvert
+  const sans=l=>l.filter(v=>v!=='fcompta'&&v!=='frecues'); // pages retirées : la déclaration se fait ailleurs
+  if(sessionStorage.getItem('orx_user')==='SECOURS') return sans(PERMS.direction); // clé de secours
+  if(!S.users||!S.users.length) return sans(PERMS.direction); // phase d'installation : tout ouvert
   const cu=currentUser();
   // Depuis C-77 les feuilles n'ont plus de réglage séparé : leur rubrique fait foi.
-  return cu ? (permsDe(cu.role)||PERMS.membre) : PERMS.membre; // session sans compte : minimum
+  return (cu ? (permsDe(cu.role)||PERMS.membre) : PERMS.membre).filter(v=>v!=='fcompta'&&v!=='frecues'); // session sans compte : minimum
 }
 /* Filet de sécurité après une suppression de rubrique : les permissions
    personnalisées enregistrées peuvent encore citer une vue qui n'existe plus.
@@ -1391,7 +1388,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-152';
+const APP_VERSION='C-153';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -1702,59 +1699,11 @@ function salFixeDe(rang){
   const k=Object.keys(sp).find(x=>x.toLowerCase()===String(rang||'').toLowerCase().trim());
   return k ? (+sp[k]||0) : 0;
 }
-/* ================== BARÈME PROGRESSIF (impôts & plafonds automatiques) ==================
-   Le taux d'imposition et les plafonds salaire/prime sont déduits du bénéfice APRÈS PRIMES,
-   par itération (les plafonds influencent les primes, qui influencent le bénéfice). */
-const BAREME_DEF=[
- {min:100,max:9999,taux:.06,se:5000,sp:8000,pe:2500,pp:4000},
- {min:10000,max:29999,taux:.08,se:10000,sp:15000,pe:5000,pp:7500},
- {min:30000,max:49999,taux:.13,se:20000,sp:25000,pe:10000,pp:12500},
- {min:50000,max:99999,taux:.18,se:35000,sp:40000,pe:17500,pp:20000},
- {min:100000,max:249999,taux:.20,se:55000,sp:60000,pe:27500,pp:30000},
- {min:250000,max:449999,taux:.24,se:65000,sp:70000,pe:32500,pp:35000},
- {min:450000,max:599999,taux:.26,se:75000,sp:80000,pe:37500,pp:40000},
- {min:600000,max:899999,taux:.29,se:85000,sp:90000,pe:42500,pp:45000},
- {min:900000,max:1499999,taux:.32,se:95000,sp:100000,pe:47500,pp:50000},
- {min:1500000,max:1799999,taux:.35,se:105000,sp:110000,pe:52500,pp:55000},
- {min:1800000,max:2499999,taux:.39,se:115000,sp:125000,pe:57500,pp:62500},
- {min:2500000,max:4999999,taux:.42,se:145000,sp:150000,pe:72500,pp:75000},
- {min:5000000,max:99000000,taux:.45,se:155000,sp:170000,pe:77500,pp:85000}
-];
-function bareme(){ const b=S.settings&&S.settings.bareme; return (Array.isArray(b)&&b.length)?b:BAREME_DEF; }
-function palIdxFor(v){ const B=bareme(); for(let i=B.length-1;i>=0;i--) if(v>=B[i].min) return i; return 0; }
-let PAL_CACHE=null, PAL_BUSY=false;
-function palDirty(){ if(!PAL_BUSY) PAL_CACHE=null; }
-function palierAuto(){
-  if(PAL_BUSY) return PAL_CACHE??0;
-  if(PAL_CACHE!=null&&PAL_CACHE>=0) return PAL_CACHE;
-  PAL_BUSY=true;
-  const B=bareme(); const fixes=[], scores=[];
-  try{
-    // règle officielle (Thomas) : le palier est déterminé par le BÉNÉFICE IMPOSABLE (avant primes)
-    for(let i=0;i<B.length;i++){
-      PAL_CACHE=i;
-      const net=Math.max(0,bilanData().benefice);
-      const j=palIdxFor(net);
-      if(j===i) fixes.push(i);
-      scores.push(Math.abs(j-i));
-    }
-  }catch(e){}
-  let idx=0;
-  if(fixes.length) idx=fixes[fixes.length-1];                    // point stable (le plus élevé si plusieurs)
-  else if(scores.length) idx=scores.indexOf(Math.min(...scores)); // sinon : le plus proche de la cohérence
-  PAL_CACHE=idx; PAL_BUSY=false;
-  return idx;
-}
-function palierIdx(){ return (S.bilanForce&&Number.isInteger(S.bilanForce.idx))?Math.min(S.bilanForce.idx,bareme().length-1):palierAuto(); }
-function palierCur(){ const B=bareme(); const i=PAL_BUSY?Math.min(PAL_CACHE??0,B.length-1):palierIdx(); return B[i]||BAREME_DEF[0]; }
-function tauxActuel(){ return palierCur().taux; }
-function caps(){ const t=palierCur(); return {empSal:t.se,patSal:t.sp,empPrime:t.pe,patPrime:t.pp}; }
 const PRIMES_OFF=false; // ▶️ primes actives (passer à true pour tout suspendre)
 function primeProj(r){
   if(PRIMES_OFF) return 0;
   if(!quotaOK(r)) return 0;
-  const cap = r.poste && /patron/i.test(r.poste) ? caps().patPrime : caps().empPrime;
-  return Math.min(r.barils * grade(r).mult, cap);
+  return r.barils * grade(r).mult; // calcul brut : les ajustements se font sur le site de déclaration
 }
 function seuilMontee(r){ const next=GRADES[r.grade+1]; return next?next.montee:null; } // seuil = montée du grade VISÉ
 function eligible(r){ const s=seuilMontee(r); return !r.poste && !estStagiaire(r) && s!==null && r.barils >= s; } // montée hebdo — jamais pour la direction ni les stagiaires (titularisation manuelle)
@@ -2007,9 +1956,7 @@ function comptable(){
   const al=allowedViews(), col=COULEURS_POLES.comptable;
   const CARTES=[
     {emoji:'🖥️',titre:'Tablette',sub:'Relevé de la tablette de production',view:'ftablette',couleur:col},
-    {emoji:'💸',titre:'Dépenses & retraits',sub:"Suivi des dépenses de l'entreprise",view:'fcompta',couleur:col},
-    {emoji:'📥',titre:'Factures reçues',sub:'Factures fournisseurs reçues',view:'frecues',couleur:col},
-    {emoji:'🏦',titre:'Bilan compta',sub:"Bilan complet de l'entreprise",view:'bilan',couleur:col},
+    {emoji:'🏦',titre:'Déclaration',sub:'Liste des employés à déclarer',view:'bilan',couleur:col},
     {emoji:'🗓️',titre:'Clôture du lundi',sub:'Clôturer la semaine de travail',view:'cloture',couleur:col},
     {emoji:'💰',titre:'Semaine & Primes',sub:'Salaires et primes de la semaine',view:'semaine',couleur:col},
   ];
@@ -2037,7 +1984,7 @@ function overview(){
   <div class="grid g4" style="margin-bottom:18px">
     <div class="panel kpi link" onclick="show('effectif')" onkeydown="actKey(event)" tabindex="0" role="button" title="Ouvrir l'Effectif"><div class="lbl">Effectif</div><div class="val">${R.length}</div><div class="delta">${R.filter(r=>r.grade===3&&!r.poste).length} expert(s)${R.filter(r=>r.grade===GR_RESP&&!r.poste).length?` · ${R.filter(r=>r.grade===GR_RESP&&!r.poste).length} resp. runner`:''}</div></div>
     <div class="panel kpi link" onclick="show('semaine')" onkeydown="actKey(event)" tabindex="0" role="button" title="Ouvrir Semaine & Primes"><div class="lbl">Barils · semaine</div><div class="val">${fmt(tot)}</div><div class="delta">${lastW?`sem. préc. : ${fmt(lastW.total)}`:weekRange()}</div></div>
-    <div class="panel kpi link" onclick="show('bilan')" onkeydown="actKey(event)" tabindex="0" role="button" title="Ouvrir le Bilan compta"><div class="lbl">Chiffre d'affaires</div><div class="val gold">${money(tot*S.settings.prix)}</div><div class="delta">à ${S.settings.prix} $/unité</div></div>
+    <div class="panel kpi link" onclick="show('bilan')" onkeydown="actKey(event)" tabindex="0" role="button" title="Ouvrir la Déclaration"><div class="lbl">Chiffre d'affaires</div><div class="val gold">${money(tot*S.settings.prix)}</div><div class="delta">à ${S.settings.prix} $/unité</div></div>
     <div class="panel kpi link" onclick="show('semaine')" onkeydown="actKey(event)" tabindex="0" role="button" title="Ouvrir Semaine & Primes"><div class="lbl">Quotas atteints</div><div class="val ${ok===R.length&&R.length?'up':''}">${ok}<span style="font-size:1rem;color:var(--muted)">/${R.length}</span></div><div class="delta">primes projetées : ${money(R.reduce((a,r)=>a+primeProj(r),0)+(S.primesExtra||[]).reduce((a,p)=>a+nn(p.montant),0))}</div></div>
   </div>
   ${ONLINE.length?`<div class="panel" style="margin-bottom:18px;padding:12px 18px;font-size:.85rem;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
@@ -2784,12 +2731,6 @@ function delRun(rid,t){
 
 /* ================== SEMAINE & PRIMES ================== */
 function prixRecrue(){ return S.settings.prixRecrue??4000; }
-/* Bonus recruteur : à partir de 10 recrutements dans la semaine de travail, 30 % du salaire maximum d'un employé
-   (le plafond du palier en cours) s'ajoutent AU-DESSUS du plafond. Seuil et pourcentage : settings.recBonusSeuil / recBonusPct. */
-function bonusRecrue(nom){
-  const seuil=S.settings.recBonusSeuil??10, pct=S.settings.recBonusPct??30;
-  return recruesAuto(nom)>=seuil?Math.round(caps().empSal*pct/100):0;
-}
 /* ---- rémunération commerciale : 45 $/bidon produit ---- */
 function estCommercial(r){ return !!(r.poste&&/commercial/i.test(r.poste)); }
 function commerciauxActifs(){
@@ -2832,8 +2773,7 @@ function salaireDe(r){
   if(r.absent||absDe(r.nom)) return 0; // absent déclaré → pas de salaire cette semaine
   const rec=r.poste?recruesAuto(r.nom)*prixRecrue():0; // recrues comptées automatiquement (colonne Recruteur de la RH)
   const base=salFixeDe(r.poste||'')+salaireProdCom(r)+rec;
-  const C=caps();
-  return Math.min(base, r.poste&&/patron/i.test(r.poste)?C.patSal:C.empSal)+(r.poste?bonusRecrue(r.nom):0); // le bonus recruteur dépasse le plafond
+  return base; // sans plafond
 }
 /* ---- Le début de la semaine de TRAVAIL (C-67) ----
    Ce n'est pas le lundi du calendrier. La semaine de travail n'avance qu'à la
@@ -3277,7 +3217,7 @@ async function semaine(){
   $('#main').innerHTML = `
   <div class="topbar">
     <div><h2>Semaine ${S.settings.semaine} — Primes</h2><div class="sub">${weekRange()} · prime = barils × multiplicateur
-      <span style="cursor:help;color:var(--accent)" title="Plafonds primes : ${fmt(caps().empPrime)} $ employés · ${fmt(caps().patPrime)} $ direction${(()=>{const n=commerciauxActifs().length,b=bidonsPayesCom(),dd=S.settings.prodComDiffere;return n?`\nCommerciaux (payés après production${dd&&dd.sem?`, bidons vendus en S${dd.sem}`:' — rien à payer cette semaine'}) : ${fmt(b)} bidons ÷ ${n} actif(s) = ${fmt(Math.round(b/n))} × ${S.settings.prixBidonCom??45} $ = ${money(Math.round(b/n)*(S.settings.prixBidonCom??45))} chacun`:''})()}">ℹ️ détails</span></div></div>
+      <span style="cursor:help;color:var(--accent)" title="Calcul brut, sans plafond${(()=>{const n=commerciauxActifs().length,b=bidonsPayesCom(),dd=S.settings.prodComDiffere;return n?`\nCommerciaux (payés après production${dd&&dd.sem?`, bidons vendus en S${dd.sem}`:' — rien à payer cette semaine'}) : ${fmt(b)} bidons ÷ ${n} actif(s) = ${fmt(Math.round(b/n))} × ${S.settings.prixBidonCom??45} $ = ${money(Math.round(b/n)*(S.settings.prixBidonCom??45))} chacun`:''})()}">ℹ️ détails</span></div></div>
     <div style="display:flex;gap:10px">
       <button class="btn btn-ghost" onclick="peModal()">💎 Primes exceptionnelles${(S.primesExtra||[]).length?` (${(S.primesExtra||[]).length})`:''}</button>
       ${S.closeUndo?`<button class="btn btn-ghost" onclick="undoClose()" title="Annuler la dernière clôture">↩ Annuler la clôture</button>`:''}
@@ -3312,7 +3252,7 @@ async function semaine(){
       <td>${okk?'<span class="up">✔ atteint</span>':`<span style="color:var(--muted)">${fmt(g.quota-r.barils)} restants</span>`}</td>
       <td>×${g.mult}</td>
       <td class="${okk?'gold':''}" style="font-weight:700">${okk?money(pr):'—'}${okk&&i<3?`<div style="font-size:.7rem;color:var(--muted)">dont TOP ${i+1} : ${money(S.settings.top[i])}</div>`:''}</td>
-      <td>${r.poste?`<b>${recruesAuto(r.nom)}</b>${bonusRecrue(r.nom)?` <span class="badge bg3" title="10 recrutements ou plus : +30 % du salaire max employé">+${money(bonusRecrue(r.nom))}</span>`:''} <small style="color:var(--muted)" title="Compté automatiquement : fiches RH où ${esc(r.nom)} est Recruteur, arrivées depuis le début de la semaine de travail (remise à zéro à la clôture, pas le lundi)">auto</small>`:'<span style="color:var(--muted)">—</span>'}</td>
+      <td>${r.poste?`<b>${recruesAuto(r.nom)}</b> <small style="color:var(--muted)" title="Compté automatiquement : fiches RH où ${esc(r.nom)} est Recruteur, arrivées depuis le début de la semaine de travail (remise à zéro à la clôture, pas le lundi)">auto</small>`:'<span style="color:var(--muted)">—</span>'}</td>
       <td>${sal?money(sal):'—'}</td>
       <td style="font-weight:700">${sal+pr?money(sal+pr):'—'}</td>
     </tr>`;};
@@ -5439,37 +5379,6 @@ function annuleRelance(i){
 }
 
 /* ================== BILAN COMPTABLE ================== */
-/* ---- table du barème (page Bilan) + forçage manuel ---- */
-let BAR_OPEN=false;
-function barTableHtml(){
-  const auto=palierAuto(), cur=palierIdx(), forced=!!S.bilanForce;
-  return `<div class="panel" style="margin-bottom:16px;overflow-x:auto">
-  <h3>Barème progressif — palier actuel : ${cur+1}/${bareme().length}</h3>
-  <table><thead><tr><th></th><th>Bénéfice min</th><th>Bénéfice max</th><th>Taux</th><th>Sal. max emp.</th><th>Sal. max dir.</th><th>Prime max emp.</th><th>Prime max dir.</th><th></th></tr></thead><tbody>
-  ${bareme().map((t,i)=>`<tr style="${i===cur&&forced?'background:rgba(90,160,255,.10)':i===auto?'background:rgba(232,98,44,.10)':''}">
-    <td><input type="radio" name="barSel" ${i===cur?'checked':''} style="accent-color:${forced?'#5aa0ff':'var(--accent)'};cursor:pointer" onchange="barForce(${i})" title="Forcer ce palier"></td>
-    <td>${money(t.min)}</td><td>${money(t.max)}</td><td><b>${Math.round(t.taux*100)} %</b></td>
-    <td>${money(t.se)}</td><td>${money(t.sp)}</td><td>${money(t.pe)}</td><td>${money(t.pp)}</td>
-    <td style="font-size:.72rem;white-space:nowrap">${i===auto?`<span style="color:var(--accent);font-weight:700">${forced?'palier auto attendu':'palier détecté automatiquement'}</span>`:''}${i===cur&&forced?'<span style="color:#5aa0ff;font-weight:700"> sélectionné manuellement</span>':''}</td>
-  </tr>`).join('')}</tbody></table>
-  <p style="color:var(--muted);font-size:.75rem;margin-top:8px">Palier déterminé par le <b>bénéfice imposable</b> (avant primes) — règle officielle. Le barème de référence s'édite dans Paramètres.</p>
-  </div>`;
-}
-function barForce(i){
-  const auto=palierAuto();
-  if(i<0||i===auto){ delete S.bilanForce; jlog('Palier fiscal : retour au calcul automatique'); }
-  else{
-    S.bilanForce={idx:i,par:(currentUser()||{}).user||'?',quand:new Date().toLocaleString('fr-FR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}),attendu:auto};
-    jlog(`Palier fiscal forcé : palier ${i+1} (automatique attendu : ${auto+1})`);
-  }
-  palDirty(); save(); sbPushNow(); bilan();
-}
-function barEdit(i,k,v){
-  if(!Array.isArray(S.settings.bareme)||!S.settings.bareme.length) S.settings.bareme=JSON.parse(JSON.stringify(BAREME_DEF));
-  const t=S.settings.bareme[i]; if(!t) return;
-  t[k]=k==='taux'?Math.max(0,(+v||0)/100):Math.max(0,+v||0);
-  palDirty(); jlog(`Barème d'imposition modifié : tranche ${i+1} (${k})`); save(); sbPushNow();
-}
 function bilanOrdGrade(rang){
   // ordre : Patron / Co Patron / Assistant de direction / Comptable / RH /
   //         Resp. Commercial / Commerciaux / Resp. Runner / Expert / Confirmé /
@@ -5496,7 +5405,6 @@ function bilanData(){
   const byB=[...S.runners].sort((a,b)=>b.barils-a.barils);
   const rangTop=new Map(byB.map((r,i)=>[r.id,i]));
   const low=s=>String(s||'').toLowerCase().trim();
-  const isPatron=r=>/patron/i.test(r.rang||'');
   // base = fiche RH (tout le personnel, même sans service) + éventuels présents uniquement dans la tablette
   const RH=(S.sheets.rh||[]).filter(x=>x.nom&&String(x.nom).trim());
   const vus=new Set();
@@ -5510,7 +5418,6 @@ function bilanData(){
     if(!vus.has(low(r.nom))) roster.push({nom:r.nom, rang:r.rang, runs:r.runs, factures:r.factures, ventes:r.ventes});
   });
   const lignes=roster.map(r=>{
-    const C=caps();
     // tout est automatique : prod. bidons, recrues, salaire fixe, prime hebdo + TOP 3
     const run=S.runners.find(x=>x.nom.toLowerCase()===low(r.nom));
     const rec=(run&&run.poste)?recruesAuto(r.nom)*prixRecrue():0; // recrues automatiques (colonne Recruteur)
@@ -5520,9 +5427,9 @@ function bilanData(){
     const nCom=commerciauxActifs().length;
     const prodCom=(estCom&&!absCom&&nCom)?Math.round(bidonsPayesCom()/nCom)*(S.settings.prixBidonCom??45):0;
     const base=salFixeDe(r.rang)+prodCom+rec; // additif, comme la feuille Excel d'origine
-    const sal=Math.min(base, isPatron(r)?C.patSal:C.empSal)+((run&&run.poste)?bonusRecrue(r.nom):0); // bonus recruteur au-dessus du plafond
+    const sal=base; // sans plafond ni bonus recruteur
     const topB=(!PRIMES_OFF&&run&&rangTop.get(run.id)<3&&run.barils>0)?S.settings.top[rangTop.get(run.id)]:0;
-    const prime=(run?Math.min(primeProj(run)+topB,isPatron(r)?C.patPrime:C.empPrime):0)+primeExtraDe(r.nom);
+    const prime=(run?primeProj(run)+topB:0)+primeExtraDe(r.nom);
     // grade vide ou « - » → pas de salaire ni de prime ; absent déclaré → idem (il ne produit pas)
     const sansGrade=!String(r.rang||'').trim()||String(r.rang).trim()==='-';
     const abs0=(run&&run.absent)||!!absDe(r.nom);
@@ -5537,57 +5444,26 @@ function bilanData(){
   const caBrut=lignes.reduce((a,l)=>a+l.ca,0);
   const masseSal=lignes.reduce((a,l)=>a+l.sal,0);
   const totalPrimes=lignes.reduce((a,l)=>a+l.prime,0);
-  const depDed=CPT.filter(c=>/d[ée]pense/i.test(c.type)).reduce((a,c)=>a+nn(c.montant),0);
-  const retraits=CPT.filter(c=>/retrait/i.test(c.type)).reduce((a,c)=>a+nn(c.montant),0);
-  // méthode compta FBFA : impôt sur (CA − salaires − dépenses), primes déduites APRÈS impôt
-  const depenses=masseSal+depDed;
-  const benefice=caBrut-depenses;
-  const taux=tauxActuel(); // barème progressif — voir palier sur la page Bilan
-  const impots=Math.max(0,benefice*taux);
-  const apresImpot=benefice-impots;
-  const apresPrimes=apresImpot-totalPrimes;
-  return {lignes,caBrut,masseSal,totalPrimes,depDed,retraits,depenses,benefice,taux,impots,apresImpot,apresPrimes,net:apresPrimes-retraits};
+  return {lignes,caBrut,masseSal,totalPrimes};
 }
 async function bilan(){
-  $('#main').innerHTML='<div class="panel"><div class="empty">Calcul du bilan…</div></div>';
+  $('#main').innerHTML='<div class="panel"><div class="empty">Calcul en cours…</div></div>';
   await ensureSheets();
   const B=bilanData();
   const actifs=B.lignes.filter(l=>!l.manuel).sort((a,b)=>bilanOrdGrade(a.rang)-bilanOrdGrade(b.rang)||b.ca-a.ca||a.nom.localeCompare(b.nom));
   $('#main').innerHTML=`
   <div class="topbar">
-    <div><h2>Bilan comptable</h2><div class="sub">Calculé en direct depuis les feuilles Tablette, Budget & salaires et Compta</div></div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <span class="chip">Taux : <b>${Math.round(B.taux*100)} %</b></span>
-      <span class="chip">Plafond salaire : <b>${fmt(caps().empSal)} / ${fmt(caps().patSal)}</b> emp/dir</span>
-      <span class="chip">Plafond prime : <b>${fmt(caps().empPrime)} / ${fmt(caps().patPrime)}</b> emp/dir</span>
-      ${S.bilanForce?'<span class="chip" style="color:#5aa0ff;border-color:rgba(90,160,255,.45)">🔵 forcé manuellement</span>':'<span class="chip" style="color:var(--accent)">palier détecté automatiquement</span>'}
-      <button class="btn btn-ghost btn-sm" onclick="BAR_OPEN=!BAR_OPEN;bilan()">${BAR_OPEN?'▾ Masquer':'▸ Voir'} le barème</button>
-    </div>
+    <div><h2>Déclaration</h2><div class="sub">La liste des employés à reporter sur le site de déclaration — calcul brut, sans plafond</div></div>
   </div>
-  ${S.bilanForce?`<div class="panel" style="margin-bottom:14px;font-size:.82rem;color:#9fc3ff;border-color:rgba(90,160,255,.35)">
-    🔵 Palier <b>${palierIdx()+1}</b> forcé par <b>${esc(S.bilanForce.par)}</b> le ${esc(S.bilanForce.quand)} — palier automatique attendu : <b>${S.bilanForce.attendu+1}</b>.
-    <button class="btn btn-sm btn-ghost" style="margin-left:8px" onclick="barForce(-1)">↺ Revenir à l'automatique</button></div>`:''}
-  ${BAR_OPEN?barTableHtml():''}
-  <div class="grid g4" style="margin-bottom:18px">
-    <div class="panel kpi"><div class="lbl">CA brut réalisé</div><div class="val gold">${money(B.caBrut)}</div><div class="delta">runs + factures + ventes</div></div>
-    <div class="panel kpi"><div class="lbl">Dépenses déductibles</div><div class="val">${money(B.depenses)}</div><div class="delta">salaires ${money(B.masseSal)} · autres ${money(B.depDed)}</div></div>
-    <div class="panel kpi"><div class="lbl">Bénéfice imposable</div><div class="val ${B.benefice>=0?'up':'down'}">${money(B.benefice)}</div><div class="delta">CA − dépenses</div></div>
-    <div class="panel kpi"><div class="lbl">Impôts (${Math.round(B.taux*100)} %)</div><div class="val down">${money(B.impots)}</div><div class="delta">sur le bénéfice</div></div>
-  </div>
-  <div class="grid g4" style="margin-bottom:18px">
-    <div class="panel kpi"><div class="lbl">Bénéfice après impôt</div><div class="val gold">${money(B.apresImpot)}</div></div>
-    <div class="panel kpi"><div class="lbl">Total des primes</div><div class="val">${money(B.totalPrimes)}</div><div class="delta">déduites après impôt</div></div>
-    <div class="panel kpi"><div class="lbl">Bénéfice après primes</div><div class="val ${B.apresPrimes>=0?'up':'down'}">${money(B.apresPrimes)}</div></div>
-    <div class="panel kpi"><div class="lbl">Trésorerie nette finale</div><div class="val ${B.net>=0?'up':'down'}">${money(B.net)}</div><div class="delta">après retraits (${money(B.retraits)})</div></div>
-  </div>
-  <div class="grid g2" style="margin-bottom:18px">
-    <div class="panel"><h3>Répartition du chiffre d'affaires</h3><canvas id="cBilan" height="230"></canvas></div>
-    <div class="panel"><h3>TOP contributeurs au CA</h3><canvas id="cTopCA" height="230"></canvas></div>
+  <div class="grid g3" style="margin-bottom:18px">
+    <div class="panel kpi"><div class="lbl">CA réalisé</div><div class="val gold">${money(B.caBrut)}</div><div class="delta">runs + factures + ventes</div></div>
+    <div class="panel kpi"><div class="lbl">Total salaires</div><div class="val">${money(B.masseSal)}</div><div class="delta">sans plafond</div></div>
+    <div class="panel kpi"><div class="lbl">Total primes</div><div class="val">${money(B.totalPrimes)}</div><div class="delta">sans plafond</div></div>
   </div>
   <div class="panel" style="padding:8px 16px;overflow-x:auto">
     <h3 style="padding:12px 0 4px">Détail par employé (${actifs.length} — fiche RH complète, 0 si pas de service)
       <span style="display:flex;gap:8px">
-        <button class="btn btn-sm btn-ghost" onclick="bilanCopy()">📋 Copier pour GDoc</button>
+        <button class="btn btn-sm btn-ghost" onclick="bilanCopy()">📋 Copier tout</button>
         <button class="btn btn-sm btn-gold" onclick="bxAdd()">＋ Ligne manuelle</button>
       </span></h3>
     <table><thead><tr><th>Employé</th><th>Grade</th><th>Runs</th><th>Factures</th><th>Ventes</th><th>CA total</th><th>Salaire</th><th>Prime</th><th></th></tr></thead><tbody>
@@ -5606,57 +5482,10 @@ async function bilan(){
       <td><button class="btn btn-sm btn-red" onclick="bxDel(${i})">✕</button></td>
     </tr>`).join('')}
     </tbody></table>
-    <p class="note">💡 Plafonds appliqués : employés ${fmt(caps().empSal)} $ / ${fmt(caps().empPrime)} $ · direction ${fmt(caps().patSal)} $ / ${fmt(caps().patPrime)} $ — modifiables en haut de page. Ajoute les dépenses et retraits dans Feuilles → 🏦 Compta.</p>
-  </div>
-  ${(()=>{
-    const CPT=(S.sheets&&S.sheets.compta)||[];
-    const dep=CPT.filter(c=>/d[ée]pense/i.test(c.type)), ret=CPT.filter(c=>/retrait/i.test(c.type));
-    const totD=dep.reduce((a,c)=>a+nn(c.montant),0), totR=ret.reduce((a,c)=>a+nn(c.montant),0);
-    const ligne=c=>`<tr><td>${c.date?frDate(c.date):'—'}</td><td>${esc(c.justif)}</td><td style="text-align:right">${money(nn(c.montant))}</td></tr>`;
-    return `<div class="grid g2" style="margin-top:18px">
-      <div class="panel" style="padding:8px 16px;overflow-x:auto">
-        <h3 style="padding:12px 0 4px">🧾 Dépenses déductibles
-          <button class="btn btn-sm btn-ghost" onclick="bilanCopyCompta()">📋 Copier pour GDoc</button></h3>
-        <table><thead><tr><th>Date</th><th>Justificatif</th><th style="text-align:right">Montant</th></tr></thead><tbody>
-          <tr style="background:rgba(232,98,44,.06)"><td>***</td><td><b>Salaire</b></td><td style="text-align:right"><b>${money(B.masseSal)}</b></td></tr>
-          ${dep.map(ligne).join('')}
-        </tbody><tfoot><tr><td></td><td><b>Total</b></td><td style="text-align:right"><b class="gold">${money(totD+B.masseSal)}</b></td></tr></tfoot></table>
-      </div>
-      <div class="panel" style="padding:8px 16px;overflow-x:auto">
-        <h3 style="padding:12px 0 4px">🏧 Tableau des retraits</h3>
-        <table><thead><tr><th>Date</th><th>Justificatif</th><th style="text-align:right">Montant</th></tr></thead><tbody>
-          ${ret.length?ret.map(ligne).join(''):'<tr><td colspan="3"><div class="empty">Aucun retrait</div></td></tr>'}
-        </tbody><tfoot><tr><td></td><td><b>Total</b></td><td style="text-align:right"><b class="gold">${money(totR)}</b></td></tr></tfoot></table>
-      </div>
-    </div>`;
-  })()}`;
-  const reste=Math.max(0,B.net);
-  mkChart('cBilan',{type:'doughnut',data:{
-    labels:['Salaires','Primes','Autres dépenses','Impôts','Retraits','Trésorerie nette'],
-    datasets:[{data:[B.masseSal,B.totalPrimes,B.depDed,B.impots,B.retraits,reste],
-      backgroundColor:['#5aa0ff','#a78bfa','#E8622C','#ff5c5c','#8494a9','#4A9D6F'],borderWidth:0}]},
-    options:{cutout:'60%',plugins:{legend:{position:'bottom'}}}});
-  const top=actifs.slice(0,8);
-  mkChart('cTopCA',{type:'bar',data:{labels:top.map(l=>l.nom),
-    datasets:[{data:top.map(l=>l.ca),backgroundColor:top.map((_,i)=>i===0?'#E8622C':i===1?'#E8622C':i===2?'#22d7ee':'rgba(90,160,255,.55)'),borderRadius:6}]},
-    options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true}}}});
+    <p class="note">💡 Rien n’est plafonné et le bonus recruteur n’est pas calculé : ajuste directement sur le site de déclaration.</p>
+  </div>`;
 }
 
-/* ---- export dépenses & retraits pour le GDoc (deux tableaux côte à côte) ---- */
-function bilanCopyCompta(){
-  const CPT=(S.sheets&&S.sheets.compta)||[];
-  const dep=CPT.filter(c=>/d[ée]pense/i.test(c.type)), ret=CPT.filter(c=>/retrait/i.test(c.type));
-  const jm=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}`:'';};
-  const n=v=>String(Math.round(nn(v)));
-  const rows=[]; // pas de ligne d'en-tête ***/Salaire/Total : le GDoc a déjà la sienne
-  for(let i=0;i<Math.max(dep.length,ret.length);i++){
-    const d=dep[i], r=ret[i];
-    rows.push([d?jm(d.date):'', d?d.justif:'', d?n(d.montant):'', r?jm(r.date):'', r?r.justif:'', r?n(r.montant):'']);
-  }
-  navigator.clipboard.writeText(rows.map(r=>r.join('\t')).join('\n'))
-    .then(()=>toast('📋 Dépenses & retraits copiés — un Ctrl+V dans le GDoc remplit les deux tableaux d\'un coup'))
-    .catch(()=>toast('⚠️ Copie refusée — clique d\'abord dans la page puis réessaie'));
-}
 /* ---- lignes manuelles du bilan ---- */
 function bxAdd(){ (S.bilanExtra=S.bilanExtra||[]).push({nom:'',grade:'',run:0,facture:0,vente:0,salaire:0,prime:0}); save(); bilan(); }
 function bxEdit(i,k,v){ S.bilanExtra[i][k]=v; save(); bilan(); }
@@ -5668,9 +5497,9 @@ function bilanCopy(){
   const $n=v=>String(Math.round(v)); // nombres bruts, sans « $ » : le GDoc peut calculer dessus
   const L=[['Nom du salarié','Grade','RUN','FACTURE','VENTE','CA TOTAL RÉALISÉ','Salaire','Prime'].join('\t')];
   rows.forEach(l=>L.push([l.nom,l.rang,$n(l.run),$n(l.facture),$n(l.vente),$n(l.ca),$n(l.sal),$n(l.prime)].join('\t')));
-  // uniquement le détail par employé : le récapitulatif (CA, impôts…) est calculé par le GDoc lui-même
+  // uniquement le détail par employé
   navigator.clipboard.writeText(L.join('\n'))
-    .then(()=>toast('📋 Bilan copié — colle-le tel quel dans ton GDoc (les colonnes se placent toutes seules)'))
+    .then(()=>toast('📋 Liste des employés copiée'))
     .catch(()=>toast('⚠️ Copie refusée par le navigateur — réessaie après un clic sur la page'));
 }
 
@@ -5689,8 +5518,8 @@ async function cloture(){
      btn:'👥 Ouvrir l\'Effectif',act:"show('effectif')"},
     {t:'Clôturer la semaine',d:'Fige les primes + TOP 3, applique les montées de grade, remet les compteurs à zéro. '+fmt(totB)+' barils en cours.',
      btn:'🗓️ Clôturer maintenant',act:"closeWeek();clSet(4)",danger:true},
-    {t:'Copier les GDocs et vérifier',d:'Bilan → 📋 Copier pour GDoc (détail employés) puis le second bouton pour dépenses/retraits. Vérifie que les totaux du GDoc correspondent au site.',
-     btn:'📋 Ouvrir le Bilan',act:"show('bilan');setTimeout(()=>bilanCopy(),300)"},
+    {t:'Faire la déclaration',d:'Déclaration → 📋 Copier tout, puis reporte la liste des employés sur le site de déclaration. Ajuste là-bas ce qui doit l’être.',
+     btn:'📋 Ouvrir la Déclaration',act:"show('bilan');setTimeout(()=>bilanCopy(),300)"},
     {t:'Réinitialiser les ventes de la semaine',d:'Vide la feuille Ventes de la semaine pour repartir propre.',
      btn:'♻️ Vider les ventes',act:"show('fventes');setTimeout(()=>sheetReset(),200)"},
     {t:'Statistiques de la semaine',d:'Compare la semaine close aux précédentes : recrutements, CA, ventes, production, % sans production, effectif — flèches vertes/rouges, archivées définitivement dans l\'Historique.',
@@ -5851,6 +5680,11 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-153',d:'02/12/2026',t:'Déclaration sur le nouveau site : le Bilan devient la liste des employés',items:[
+   ['🏦','Page Déclaration','Elle remplace le Bilan compta : CA, salaires et primes par employé, bouton Copier tout et lignes manuelles. Barème d’imposition, impôts et dépenses déductibles disparaissent.'],
+   ['🔓','Plus de plafonds','Salaires et primes affichent le calcul brut, aussi dans Semaine & Primes et à la clôture. Le bonus recruteur de 30 % n’est plus calculé.'],
+   ['🧹','Deux pages retirées','Dépenses & retraits et Factures reçues quittent le menu. Les données sont conservées.'],
+   ['🔍','Contrats : recherche d’employé','Un champ de recherche filtre la liste des employés au moment d’enregistrer un appel.']]},
  {v:'C-152',d:'30/11/2026',t:'Contrats : coller une liste, ajout rapide',items:[
    ['📋','Coller une liste d’employés','Dans « Employés autorisés » : tu colles ta liste (un nom par ligne ou séparés par des virgules), les numéros, puces et doublons sont ignorés. En Sur mesure, « Nom ; Grade » crée aussi le grade s’il manque.'],
    ['➕','Employé ou grade manquant à l’appel','Dans « Enregistrer un appel », l’option « Ajouter un employé… » permet de saisir le nom et le grade (ou d’en créer un) sans quitter l’écran.']
@@ -6901,7 +6735,7 @@ function peModal(){
   ].filter(Boolean))].sort((a,b)=>a.localeCompare(b));
   const L=S.primesExtra||[];
   openModal(`<h3>💎 Primes exceptionnelles — semaine ${S.settings.semaine}</h3>
-  <p style="color:var(--muted);font-size:.8rem;margin-bottom:14px">S'ajoute à la prime de la personne (hors quota et hors plafond) dans Semaine &amp; Primes et dans le Bilan compta. Versée puis remise à zéro à la clôture du lundi.</p>
+  <p style="color:var(--muted);font-size:.8rem;margin-bottom:14px">S'ajoute à la prime de la personne (hors quota) dans Semaine &amp; Primes et dans la Déclaration. Versée puis remise à zéro à la clôture du lundi.</p>
   <div class="f-row"><label class="f-lbl">Employé</label><select class="field" id="peN">${noms.map(n=>`<option>${esc(n)}</option>`).join('')}</select></div>
   <div class="f-row" style="display:grid;grid-template-columns:1fr 1.4fr;gap:10px">
     <div><label class="f-lbl">Montant ($)</label><input class="field" type="number" min="1" id="peM" placeholder="5000"></div>
@@ -7904,7 +7738,6 @@ function tourSteps(){
       add('frh','Fiches RH — 7/8',"Génère le contrat en cliquant sur le bouton en début de ligne.",'table.sheet tbody .btn-gold','rh');
       add('frh','Fiches RH — 8/8',"Il ne reste plus qu'à l'envoyer.",null,'rh');
     }
-    if(sv('compta')) add('fcompta','Dépenses & retraits',"Réservé Patron / Comptable : dépenses déductibles et retraits du compte entreprise.",null,'compta');
   }
   add('factures','Factures',"Ici tu vas créer les factures : dans « Émetteur », indique ton prénom, choisis ton client, renseigne la quantité commandée ainsi que la TVA en application. Si la livraison est effectuée par Post Op, n'oublie pas de cocher la case, puis génère la facture et envoie-la. Une fois payée, déclare-la comme payée dans l'historique. Si c'est un nouveau client ou que des données ont changé, retrouve tout dans « Base client ».");
   add('relances','Relances',"Les clients à relancer et leur historique.");
@@ -9460,7 +9293,7 @@ function paramGo(k){                      // ouvre un onglet de réglages, d'où
 function paramsHub(){
   const al=allowedViews(), col=COULEURS_POLES.params, cartes=[];
   const R=[['eco','💼','Économie','Prix du pétrole, salaires, limites, objectifs'],['apparence','🖼️','Apparence','Thème et fonds d’écran par section'],
-           ['acces','🔐','Accès & permissions','Qui voit quoi, rôles Discord, comptes'],['grades','📐','Grades & barèmes','Grades, impôts, primes'],
+           ['acces','🔐','Accès & permissions','Qui voit quoi, rôles Discord, comptes'],['grades','📐','Grades & barèmes','Grades et primes'],
            ['donnees','💾','Données & Discord','Sauvegardes, webhooks, jeton d’écriture']];
   if(al.includes('params')) R.forEach(([k,e,t,sub])=>cartes.push({emoji:e,titre:t,sub,view:'params',go:`paramGo('${k}')`,couleur:col}));
   const S2={dlogs:['📡','Logs en direct','Ce qui se passe sur Discord, en direct'],journal:['📜','Journal','Historique des modifications du dashboard'],
@@ -9512,7 +9345,7 @@ async function params(){
               onchange="salairesPoste()['${esc(p)}']=+this.value||0;save();toast('💼 Salaire fixe ${esc(p)} enregistré')">
           </div>`).join('');
         })()}
-        <p style="color:var(--muted);font-size:.76rem;margin-top:8px">Garantie plancher : si le salaire calculé (production, factures…) est inférieur, c'est ce montant qui s'applique dans le Bilan compta. Plafonds toujours respectés.</p>
+        <p style="color:var(--muted);font-size:.76rem;margin-top:8px">Garantie plancher : si le salaire calculé (production, factures…) est inférieur, c'est ce montant qui s'applique dans la Déclaration.</p>
       </div>
       <label class="f-lbl">Primes TOP 3 ($)</label>
       <div class="grid g3" style="gap:10px">
@@ -9678,17 +9511,6 @@ async function params(){
       </tbody></table>
       <p style="color:var(--muted);font-size:.74rem;margin-top:8px">Chaque clic fait tourner l'état : <b style="color:var(--muted)">—</b> aucun accès → <b style="color:var(--green)">✓</b> accès complet → <b style="color:#5aa0ff">👁</b> lecture seule (l'onglet est visible mais toutes les modifications sont désactivées) → <b style="color:var(--muted)">—</b>. 🔒 verrouillé.${(S.settings.permsCustom||S.settings.permsRO)?' <b style="color:var(--accent)">Permissions personnalisées actives.</b>':''}</p>`;
     })()}
-    </div>
-  </div>
-  <div class="panel" data-ptab="grades" style="margin-top:18px;overflow-x:auto">
-    ${enteteRepliable('bareme','📐 Barème progressif d\'imposition (référence)',
-      `<button class="btn btn-sm btn-ghost" onclick="if(confirm('Restaurer le barème par défaut (valeurs de Thomas) ?')){S.settings.bareme=JSON.parse(JSON.stringify(BAREME_DEF));palDirty();jlog('Barème d\\'imposition restauré aux valeurs par défaut');save();sbPushNow();params();}">↺ Valeurs par défaut</button>`)}
-    <div id="rp_bareme" ${replie('bareme')?'hidden':''}>
-    <p style="color:var(--muted);font-size:.78rem;margin-bottom:10px">Le palier actif est choisi automatiquement selon le bénéfice après primes (visible sur la page Bilan compta). Modifie ici les tranches de référence si les règles du serveur changent.</p>
-    <table><thead><tr><th>#</th><th>Bénéfice min</th><th>Bénéfice max</th><th>Taux %</th><th>Sal. max emp.</th><th>Sal. max dir.</th><th>Prime max emp.</th><th>Prime max dir.</th></tr></thead><tbody>
-    ${bareme().map((t,i)=>`<tr><td style="color:var(--muted)">${i+1}</td>
-      ${[['min',t.min],['max',t.max],['taux',Math.round(t.taux*100)],['se',t.se],['sp',t.sp],['pe',t.pe],['pp',t.pp]].map(([k,v])=>`<td><input class="field" type="number" style="padding:5px 8px;min-width:86px;text-align:right" value="${v}" onchange="barEdit(${i},'${k}',this.value)"></td>`).join('')}
-    </tr>`).join('')}</tbody></table>
     </div>
   </div>
   <div class="panel" data-ptab="grades" style="margin-top:18px">

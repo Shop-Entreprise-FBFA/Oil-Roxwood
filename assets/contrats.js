@@ -334,7 +334,7 @@ function ctAppelsHTML() {
   return `<div class="grid" style="grid-template-columns:420px 1fr;gap:16px;align-items:start">
   <div class="panel"><h3>📞 Enregistrer un appel</h3>
   ${c ? `<div class="lbl">Entreprise</div><select class="field" id="ctA_c" style="width:100%" onchange="window._ctAC=this.value;window._ctAE=null;contrats_()">${act.map(x => `<option value="${x.id}"${x.id === c.id ? ' selected' : ''}>${esc(x.nom)}</option>`).join('')}</select>
-    <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Employé</div><select class="field" id="ctA_e" style="width:100%" onchange="ctApercu()">${(c.emp || []).map(e => `<option value="${e.id}"${e.id === window._ctAE ? ' selected' : ''}>${esc(e.nom)}${e.grade ? ' · ' + esc(e.grade) : ''}</option>`).join('')}<option value="__new"${!(c.emp || []).length ? ' selected' : ''}>＋ Ajouter un employé…</option></select></div>
+    <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Employé</div><input class="field" id="ctA_s" style="width:100%;margin-bottom:6px" placeholder="🔍 Rechercher un employé…" autocomplete="off" oninput="ctEmpFiltre()" onkeydown="if(event.key===&quot;Enter&quot;){event.preventDefault();ctEmpFiltre(1)}"><select class="field" id="ctA_e" style="width:100%" onchange="ctApercu()">${(c.emp || []).map(e => `<option value="${e.id}"${e.id === window._ctAE ? ' selected' : ''}>${esc(e.nom)}${e.grade ? ' · ' + esc(e.grade) : ''}</option>`).join('')}<option value="__new"${!(c.emp || []).length ? ' selected' : ''}>＋ Ajouter un employé…</option></select></div>
       <div><div class="lbl">Bidons</div><input class="field" type="number" min="1" id="ctA_q" value="1" style="width:100%" oninput="ctApercu()"></div></div>
     <div class="grid g2" style="gap:10px;margin-top:10px"><div><div class="lbl">Date</div><input class="field" type="date" id="ctA_d" value="${ctAuj()}" style="width:100%" oninput="ctApercu()"></div><div><div class="lbl">Heure</div><input class="field" type="time" id="ctA_h" value="${ctHeure()}" style="width:100%" oninput="ctApercu()"></div></div>
     <div class="lbl" style="margin-top:10px">Lieu de livraison</div><input class="field" id="ctA_l" style="width:100%" placeholder="Adresse, repère…">
@@ -373,6 +373,19 @@ function ctApercu() {
       ${dec.etat === 'ok' ? `<button class="btn btn-gold" onclick="ctEnregistrer('ok')">Enregistrer l’appel</button>` : ''}
       ${part ? `<button class="btn btn-gold" onclick="ctEnregistrer('part')">Livrer ${dec.rest} bidon(s)</button>` : ''}
       ${val ? `<button class="btn ${part ? '' : 'btn-gold'}" onclick="ctEnregistrer('att')">Demander validation (${qte})</button>` : ''}</div>`;
+}
+/* Recherche dans la liste des employés (nom ou grade, sans accents). */
+function ctEmpFiltre() {
+  const c = ctOwner(window._ctAC), sel = $('#ctA_e'), q = String(($('#ctA_s') || {}).value || '');
+  if (!c || !sel) return;
+  const n = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''), k = n(q).trim();
+  const L = (c.emp || []).filter(e => !k || n(e.nom + ' ' + (e.grade || '')).includes(k));
+  const cur = sel.value;
+  sel.innerHTML = L.map(e => '<option value="' + e.id + '"' + (e.id === cur ? ' selected' : '') + '>' + esc(e.nom) + (e.grade ? ' · ' + esc(e.grade) : '') + '</option>').join('') + '<option value="__new"' + (!L.length ? ' selected' : '') + '>＋ Ajouter un employé' + (k && !L.length ? ' « ' + esc(q.trim()) + ' »' : '…') + '</option>';
+  if (L.length && !L.some(e => e.id === cur)) sel.value = L[0].id;
+  window._ctAE = sel.value === '__new' ? null : sel.value;
+  ctApercu();
+  if (sel.value === '__new' && k) { const i = $('#ctAN_nom'); if (i && !i.value) i.value = q.trim(); }
 }
 /* Employé ou grade manquant : on l’ajoute depuis l’appel, sans quitter l’écran. */
 function ctEmpRapideHTML(c) {
