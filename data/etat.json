@@ -8957,6 +8957,20 @@
  "sheets": {
   "rh": [
    {
+    "nom": "Ricardo Lambo",
+    "grade": "Intérimaire",
+    "tel": "555508847",
+    "rib": "571643",
+    "idU": "387194",
+    "arrivee": "2026-12-03",
+    "discord": "1322695680850133042",
+    "avert": "",
+    "contrat": false,
+    "recrut": "Marco Bellini",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "Marshall Crowford",
     "grade": "Intérimaire",
     "tel": "555 930 445",
@@ -10025,7 +10039,7 @@
     "arrivee": "2026-11-30",
     "discord": "1082034733422219275",
     "avert": "",
-    "contrat": false,
+    "contrat": true,
     "recrut": "Marco Bellini",
     "dernierService": "2026-11-30",
     "flagOut": false
@@ -69245,17 +69259,17 @@
   }
  },
  "_cid": "dqry5ulffr5",
- "_maj": 1796325974107,
- "_rev": "we9e9vo2vc-mx7y3st1",
+ "_maj": 1796325984876,
+ "_rev": "cyu5ox6swcp-mx7y3zdt",
  "_majSec": {
   "fer": 1795869751617,
   "fact": 1796169323071,
   "users": 1796302487511,
   "weeks": 1795994429378,
-  "sheets": 1796321783159,
+  "sheets": 1796325984876,
   "_qcFix1": 1795655061205,
   "_wkFix1": 1795655061205,
-  "journal": 1796302487511,
+  "journal": 1796325984876,
   "pending": 1795655061205,
   "prodDer": 1796061755620,
   "runners": 1796293990818,
@@ -69269,7 +69283,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796325974107,
+  "_tables": 1796325984862,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -69277,11 +69291,11 @@
   "_affFix1": 1795655061205,
   "produits": 1795655061205,
   "_prodFix1": 1795655061205,
-  "_recruesIgnore": 1796256287706,
+  "_recruesIgnore": 1796325984862,
   "ventesAlias": 1795655061205,
   "_ventesIgnore": 1795655061205,
   "_avertVus": 1795655061205,
-  "_signeVus": 1796256287719,
+  "_signeVus": 1796325984876,
   "sanctions": 1796057996702,
   "_sancFix1": 1795655061205,
   "historique": 1795994520032,
@@ -69297,6 +69311,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796325981606,
+   "u": "Marco Bellini",
+   "a": "Contrat(s) signé(s) via Discord : nolan boulard"
+  },
+  {
+   "t": 1796325981591,
+   "u": "Marco Bellini",
+   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Ricardo Lambo"
+  },
   {
    "t": 1796302488376,
    "u": "Emma Collins-rodriguez",
@@ -70786,16 +70810,6 @@
    "t": 1795433476018,
    "u": "Diego Herrera",
    "a": "Sanction : Melka Kamel — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795433475963,
-   "u": "Diego Herrera",
-   "a": "Sanction : Maya Haddad — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795433475899,
-   "u": "Diego Herrera",
-   "a": "Sanction : Maximilian Kaufmann — Avert. 2 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -71608,12 +71622,12 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-03T19:26:14.677Z",
+  "maj": "2026-12-03T19:26:23.201Z",
   "semaine": 49,
   "totalBarils": 164272,
   "ca": 821360,
   "objectif": 375000,
-  "effectif": 92,
+  "effectif": 93,
   "clientsServis": 224,
   "theme": "",
   "top3": [
@@ -84999,7 +85013,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1791654537780",
   "1791663965298",
   "1791672698641",
   "1791672703369",
@@ -85198,7 +85211,8 @@
   "1796152184255",
   "1796229867443",
   "1796238984458",
-  "1796247684905"
+  "1796247684905",
+  "1796309446595"
  ],
  "_signeVus": [
   "1789477305650",
@@ -85452,7 +85466,9 @@
   "1796129861575",
   "1796152968768",
   "1796239079806",
-  "1796247770495"
+  "1796247770495",
+  "1796299409211",
+  "1796317050946"
  ],
  "_agSupp": [
   "1789145270913",
