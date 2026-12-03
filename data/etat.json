@@ -69347,7 +69347,7 @@
   }
  },
  "_cid": "bot",
- "_maj": 1796330972919,
+ "_maj": 1796330975586,
  "_rev": "pypnu6tud3-mx812wzw",
  "_majSec": {
   "fer": 1795869751617,
@@ -69371,7 +69371,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796330972919,
+  "_tables": 1796330975586,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -82673,10 +82673,16 @@
      "debut": 1796256000,
      "nul": false,
      "score": true,
-     "etat": "ferme",
+     "etat": "termine",
      "votes": 17,
      "grille": "Tournois 30/11-06/12",
-     "resultat": null
+     "resultat": {
+      "c": "a",
+      "s": [
+       119,
+       103
+      ]
+     }
     },
     {
      "id": 27,
@@ -83270,8 +83276,14 @@
       {
        "id": "221821522225004544",
        "nom": "🥉🔴 Maruis Caplant",
+       "pts": 8,
+       "bons": 8
+      },
+      {
+       "id": "1572989386180788326",
+       "nom": "⚫ COM | Diego Sypher",
        "pts": 7,
-       "bons": 7
+       "bons": 5
       },
       {
        "id": "1213482703349882880",
@@ -83286,10 +83298,10 @@
        "bons": 6
       },
       {
-       "id": "1572989386180788326",
-       "nom": "⚫ COM | Diego Sypher",
+       "id": "1175139734633328690",
+       "nom": "🔵 Clara Soules",
        "pts": 6,
-       "bons": 4
+       "bons": 6
       },
       {
        "id": "612206513200562196",
@@ -83298,8 +83310,14 @@
        "bons": 4
       },
       {
-       "id": "1175139734633328690",
-       "nom": "🔵 Clara Soules",
+       "id": "1338776295575912581",
+       "nom": "🔴 Darian Nguyen",
+       "pts": 5,
+       "bons": 5
+      },
+      {
+       "id": "410157854855528449",
+       "nom": "🟢 Flavio Bellini",
        "pts": 5,
        "bons": 5
       },
@@ -83310,50 +83328,50 @@
        "bons": 4
       },
       {
-       "id": "1338776295575912581",
-       "nom": "🔴 Darian Nguyen",
-       "pts": 4,
-       "bons": 4
-      },
-      {
-       "id": "410157854855528449",
-       "nom": "🟢 Flavio Bellini",
-       "pts": 4,
-       "bons": 4
-      },
-      {
        "id": "1276579403253682216",
        "nom": "🟢 Doze Yassine",
-       "pts": 3,
-       "bons": 3
+       "pts": 4,
+       "bons": 4
       },
       {
        "id": "1227697834501869629",
        "nom": "🟢 Idriss Corleone",
-       "pts": 3,
-       "bons": 3
+       "pts": 4,
+       "bons": 4
       },
       {
        "id": "1226472675971436614",
        "nom": "🌴 Jason Palmer",
-       "pts": 2,
-       "bons": 2
+       "pts": 3,
+       "bons": 3
       },
       {
        "id": "593431852291850281",
        "nom": "⚫ Tyler Collins",
-       "pts": 2,
-       "bons": 2
+       "pts": 3,
+       "bons": 3
       },
       {
        "id": "1153081912630460476",
        "nom": "🟢 Ayrton Hilton",
-       "pts": 2,
-       "bons": 2
+       "pts": 3,
+       "bons": 3
       },
       {
        "id": "707695913187016785",
        "nom": "⚫ Laurent Roquel",
+       "pts": 2,
+       "bons": 2
+      },
+      {
+       "id": "787336122288046110",
+       "nom": "🟢 Dwayne Garcia",
+       "pts": 1,
+       "bons": 1
+      },
+      {
+       "id": "1441751376366534657",
+       "nom": "🟢 Yann Rosario",
        "pts": 1,
        "bons": 1
       }
@@ -85160,7 +85178,7 @@
      "nom": "─── AUTRES ───"
     }
    ],
-   "maj": 1796330946
+   "maj": 1796330975
   }
  },
  "reunions": [],
