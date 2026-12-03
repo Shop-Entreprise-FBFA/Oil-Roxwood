@@ -69347,7 +69347,7 @@
   }
  },
  "_cid": "bot",
- "_maj": 1796330944252,
+ "_maj": 1796330947034,
  "_rev": "hltgjnwmg2f-mx8123jg",
  "_majSec": {
   "fer": 1795869751617,
@@ -69371,7 +69371,7 @@
   "primesExtra": 1795655061205,
   "quotasComHist": 1795994429378,
   "profils": 1795655061205,
-  "_tables": 1796330944252,
+  "_tables": 1796330947034,
   "_permsFix1": 1795655061205,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1795655061205,
@@ -82768,10 +82768,16 @@
      "debut": 1796242500,
      "nul": true,
      "score": true,
-     "etat": "ferme",
+     "etat": "termine",
      "votes": 14,
      "grille": "Tournois 30/11-06/12",
-     "resultat": null
+     "resultat": {
+      "c": "a",
+      "s": [
+       2,
+       1
+      ]
+     }
     },
     {
      "id": 20,
@@ -83249,20 +83255,32 @@
       {
        "id": "221821522225004544",
        "nom": "🥉🔴 Maruis Caplant",
-       "pts": 6,
-       "bons": 6
+       "pts": 7,
+       "bons": 7
       },
       {
        "id": "1213482703349882880",
        "nom": "🟢 Otto Jimminez",
-       "pts": 5,
-       "bons": 5
+       "pts": 6,
+       "bons": 6
       },
       {
        "id": "899043253817585704",
        "nom": "🔵 Damien Mienda",
-       "pts": 5,
-       "bons": 5
+       "pts": 6,
+       "bons": 6
+      },
+      {
+       "id": "1572989386180788326",
+       "nom": "⚫ COM | Diego Sypher",
+       "pts": 6,
+       "bons": 4
+      },
+      {
+       "id": "612206513200562196",
+       "nom": "🔴 Gérard Smith",
+       "pts": 6,
+       "bons": 4
       },
       {
        "id": "1175139734633328690",
@@ -83289,15 +83307,9 @@
        "bons": 4
       },
       {
-       "id": "1572989386180788326",
-       "nom": "⚫ COM | Diego Sypher",
-       "pts": 4,
-       "bons": 3
-      },
-      {
-       "id": "612206513200562196",
-       "nom": "🔴 Gérard Smith",
-       "pts": 4,
+       "id": "1276579403253682216",
+       "nom": "🟢 Doze Yassine",
+       "pts": 3,
        "bons": 3
       },
       {
@@ -83305,12 +83317,6 @@
        "nom": "🟢 Idriss Corleone",
        "pts": 3,
        "bons": 3
-      },
-      {
-       "id": "1276579403253682216",
-       "nom": "🟢 Doze Yassine",
-       "pts": 2,
-       "bons": 2
       },
       {
        "id": "1226472675971436614",
@@ -83327,6 +83333,12 @@
       {
        "id": "1153081912630460476",
        "nom": "🟢 Ayrton Hilton",
+       "pts": 2,
+       "bons": 2
+      },
+      {
+       "id": "707695913187016785",
+       "nom": "⚫ Laurent Roquel",
        "pts": 1,
        "bons": 1
       }
@@ -85133,7 +85145,7 @@
      "nom": "─── AUTRES ───"
     }
    ],
-   "maj": 1796330898
+   "maj": 1796330946
   }
  },
  "reunions": [],
