@@ -15669,6 +15669,12 @@
     "quantite": 50,
     "qui": "Laurent Roquel",
     "fact": 253242
+   },
+   {
+    "date": "2026-12-04",
+    "client": "Employé — Otto Jimminez ⚡",
+    "quantite": 50,
+    "qui": "Laurent Roquel"
    }
   ],
   "collection": [
@@ -69512,18 +69518,18 @@
    "sem": 47
   }
  },
- "_cid": "fxfpw68echb",
- "_maj": 1796413647493,
- "_rev": "mzsmob5qtzr-mx9ebekh",
+ "_cid": "4ufpd2yqyqv",
+ "_maj": 1796413686094,
+ "_rev": "usijhsxfnvi-mx9ebpik",
  "_majSec": {
   "fer": 1796408983490,
   "fact": 1796413647493,
   "users": 1796408983526,
   "weeks": 1796408983490,
-  "sheets": 1796413610798,
+  "sheets": 1796413686094,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796411317527,
+  "journal": 1796413686094,
   "pending": 1796408983490,
   "prodDer": 1796411317527,
   "runners": 1796408983490,
@@ -69537,7 +69543,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796413607839,
+  "_tables": 1796413682582,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -69565,6 +69571,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796413683400,
+   "u": "Laurent Roquel",
+   "a": "Vente rapide sans facture : 50 bidon(s) — Employé Otto Jimminez (vendeur : Laurent Roquel)"
+  },
   {
    "t": 1796411318082,
    "u": "Diego Herrera",
@@ -71059,11 +71070,6 @@
    "t": 1795434603849,
    "u": "Diego Herrera",
    "a": "Clôture de la semaine 46 — 192 118 barils · 299 143 $ de primes · promus : Booskap Ba, Lorenzo Rojas, Freddy Carlson, Maruis Caplant, Darian Nguyen, Isaac Jackson"
-  },
-  {
-   "t": 1795434575292,
-   "u": "Diego Herrera",
-   "a": "↩ Retour en arrière sur la feuille Tablette"
   }
  ],
  "prodDer": {
@@ -71989,7 +71995,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-04T19:47:49.505Z",
+  "maj": "2026-12-04T19:48:03.692Z",
   "semaine": 49,
   "totalBarils": 191206,
   "ca": 956030,
@@ -86195,6 +86201,11 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
+ },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -86363,11 +86374,6 @@
    }
   ],
   "fact": {}
- },
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
  },
  "_app": "C-156"
 }
