@@ -15662,6 +15662,13 @@
     "client": "Citoyen ⚡",
     "quantite": 21,
     "qui": "Stella Collins"
+   },
+   {
+    "date": "2026-12-04",
+    "client": "Smokebro",
+    "quantite": 50,
+    "qui": "Laurent Roquel",
+    "fact": 253242
    }
   ],
   "collection": [
@@ -18029,7 +18036,7 @@
     "rib": "",
     "tel": "555 334 643",
     "adresse": "Roxwood",
-    "lastCmd": "2026-11-16",
+    "lastCmd": "2026-12-04",
     "type": "famille",
     "salon": "1541425431314436096"
    },
@@ -18207,8 +18214,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253242,
+  "compteur": 253243,
   "factures": [
+   {
+    "num": 253242,
+    "date": "2026-12-04",
+    "client": "Smokebro",
+    "emetteur": "Laurent Roquel",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 50,
+      "tva": 0.04,
+      "pu": 180,
+      "ht": 9000,
+      "ttc": 9360,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 9000,
+    "ttc": 9360,
+    "poids": 100,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796413611576,
+     "par": "Laurent Roquel",
+     "statut": "en_cours",
+     "ordre": 1796413609122,
+     "rapport": ""
+    }
+   },
    {
     "num": 253241,
     "date": "2026-12-01",
@@ -69474,15 +69511,15 @@
    "sem": 47
   }
  },
- "_cid": "fxfpw68echb",
- "_maj": 1796413607839,
- "_rev": "s71vhb4ly-mx9ea4yr",
+ "_cid": "4ufpd2yqyqv",
+ "_maj": 1796413611576,
+ "_rev": "cwilli68cym-mx9ea5t6",
  "_majSec": {
   "fer": 1796408983490,
-  "fact": 1796412938409,
+  "fact": 1796413611576,
   "users": 1796408983526,
   "weeks": 1796408983490,
-  "sheets": 1796409131980,
+  "sheets": 1796413610798,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
   "journal": 1796411317527,
@@ -69499,7 +69536,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796413607839,
+  "_tables": 1796413611554,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71951,13 +71988,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-04T19:46:50.403Z",
+  "maj": "2026-12-04T19:46:51.498Z",
   "semaine": 49,
   "totalBarils": 191206,
   "ca": 956030,
   "objectif": 375000,
   "effectif": 97,
-  "clientsServis": 224,
+  "clientsServis": 225,
   "theme": "",
   "top3": [
    {
@@ -80201,6 +80238,48 @@
     "id": 1796335916507,
     "statut": "fait",
     "rapport": "Giveaway terminé."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253242,
+     "salon": "1541425431314436096",
+     "reedition": false,
+     "facture": {
+      "num": 253242,
+      "date": "2026-12-04",
+      "client": "Smokebro",
+      "emetteur": "Laurent Roquel",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 50,
+        "tva": 0.04,
+        "pu": 180,
+        "ht": 9000,
+        "ttc": 9360,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 9000,
+      "ttc": 9360,
+      "poids": 100,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Smokebro",
+      "rib": "",
+      "tel": "555 334 643",
+      "adresse": "Roxwood",
+      "lastCmd": "2026-12-04",
+      "type": "famille",
+      "salon": "1541425431314436096"
+     },
+     "par": "Laurent Roquel"
+    },
+    "id": 1796413609122
    }
   ],
   "oilroxwood_coffres": [
@@ -86113,6 +86192,11 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
+ },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -86281,11 +86365,6 @@
    }
   ],
   "fact": {}
- },
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
  },
  "_app": "C-156"
 }
