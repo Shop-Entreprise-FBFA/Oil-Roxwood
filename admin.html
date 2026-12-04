@@ -437,7 +437,9 @@ function mergeRemote(rem){
     let lt=S._majSec[k]||S._maj||0;
     if(rt>lim) rt=nowSrv();
     if(lt>lim){ lt=nowSrv(); S._majSec[k]=lt; }
-    if(rt>lt){ if(rem[k]!==undefined) S[k]=rem[k]; S._majSec[k]=rt; S._fp[k]=fpOf(S[k]); changed=true; }
+    // à date égale, une rubrique absente ici mais présente en ligne est un trou (laissé par un ancien onglet) : on la reprend
+    const trou=rt===lt&&S[k]===undefined&&rem[k]!==undefined;
+    if(rt>lt||trou){ if(rem[k]!==undefined) S[k]=rem[k]; S._majSec[k]=rt; S._fp[k]=fpOf(S[k]); changed=true; }
     else if(lt>rt) localNewer=true;
   });
   if(rem._tables){
@@ -726,7 +728,8 @@ const ROLES_DISCORD_DEF=[
   {id:'1472927781192208518', role:'comptable'},   // Comptable
   {id:'1498757191044305086', role:'respcom'},     // Responsable commercial
   {id:'1246586673140203601', role:'commercial'},  // Commercial
-  {id:'1487435766547349604', role:'resprunner'},  // Responsable Runner
+  {id:'1574891946634248373', role:'resprunner'},  // Responsable Runner
+  {id:'1487435766547349604', role:'resprunner'},  // Responsable Runner (ancien rôle)
   {id:'1513313167931871362', role:'membre'},      // Runner
   {id:'1246584841785446480', role:'membre'},      // Runner
   {id:'1246585410461896879', role:'membre'},      // Runner
@@ -734,7 +737,7 @@ const ROLES_DISCORD_DEF=[
 ];
 /* Mise à jour unique de la table : la première version n'avait qu'une ligne.
    On tamponne pour ne le faire qu'une fois, sans écraser les réglages suivants. */
-const ROLES_DISCORD_VER=4;   // v4 : Responsable commercial et Assistant de direction distingués
+const ROLES_DISCORD_VER=5;   // v4 : Responsable commercial et Assistant de direction distingués
 function rolesDiscord(){
   const st=S.settings||{};
   if(st.rolesDiscordV!==ROLES_DISCORD_VER){
@@ -750,6 +753,10 @@ function rolesDiscord(){
       if(!l.some(x=>x.role==='assistdir')){
         const i=l.map(x=>x.role).lastIndexOf('direction');
         l.splice(i<0?0:i+1,0,{id:'',role:'assistdir'});
+      }
+      if(!l.some(x=>String(x.id)==='1574891946634248373')){
+        const j=l.findIndex(x=>x.role==='resprunner');
+        l.splice(j<0?l.length:j,0,{id:'1574891946634248373',role:'resprunner'});
       }
       st.rolesDiscord=l;
     }
@@ -1419,7 +1426,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-155';
+const APP_VERSION='C-156';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5443,6 +5450,7 @@ function bilanOrdGrade(rang){
   if(/patron/.test(s)) return 0;
   if(/assistant/.test(s)&&/direction/.test(s)) return 1.5; // le bras droit, juste après les patrons
   if(/comptable/.test(s)) return 2;
+  if(/\bdrh\b|direct(eur|rice)\s*(des\s*)?(rh\b|ressources)/.test(s)) return 2.8; // DRH : au-dessus des RH
   if(/\brh\b|ressources\s*humaines/.test(s)) return 3;
   if(/resp/.test(s)&&/commercial/.test(s)) return 4;
   if(/commercial/.test(s)) return 5;
@@ -5734,6 +5742,10 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-156',d:'02/12/2026',t:'Contrats entreprises réparés, nouveau rôle Responsable Runner',items:[
+   ['👔','DRH','Dans la Déclaration, l’Effectif et la fiche RH, le DRH est classé juste au-dessus des RH.'],
+   ['🩷','Responsable Runner','Le nouveau rôle Discord Responsable Runner est reconnu pour les accès au site.'],
+   ['🩹','Rubrique manquante','Un navigateur qui avait perdu la rubrique Contrats entreprises la récupère tout seul au lieu de réenregistrer sans elle.']]},
  {v:'C-155',d:'02/12/2026',t:'Déclaration : Factures avant Runs',items:[
    ['↔️','Colonnes','Sur la page Déclaration et dans « Copier tout », la colonne Factures passe avant la colonne Runs.']]},
  {v:'C-154',d:'02/12/2026',t:'La page ne se recharge plus toute seule',items:[
