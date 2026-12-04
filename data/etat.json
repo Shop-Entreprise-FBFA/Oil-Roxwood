@@ -69475,8 +69475,8 @@
   }
  },
  "_cid": "fxfpw68echb",
- "_maj": 1796411129980,
- "_rev": "fe6ketjpl9j-mx9ct047",
+ "_maj": 1796411136386,
+ "_rev": "17jwt094v87-mx9ct4wa",
  "_majSec": {
   "fer": 1796408983490,
   "fact": 1796408983490,
@@ -69485,9 +69485,9 @@
   "sheets": 1796409131980,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796411129980,
+  "journal": 1796411136386,
   "pending": 1796408983490,
-  "prodDer": 1796411129980,
+  "prodDer": 1796411136386,
   "runners": 1796408983490,
   "absences": 1796408983490,
   "imported": 1796408983490,
@@ -69527,6 +69527,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796411136940,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « kokuen » → 20 000 $"
+  },
   {
    "t": 1796411130535,
    "u": "Diego Herrera",
@@ -71021,11 +71026,6 @@
    "t": 1795433476653,
    "u": "Diego Herrera",
    "a": "Sanction : Zerss Sharko — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795433476598,
-   "u": "Diego Herrera",
-   "a": "Sanction : William Hart — Avert. 2 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -71082,7 +71082,7 @@
    },
    {
     "n": "kokuen",
-    "p": 25000
+    "p": 20000
    },
    {
     "n": "traineau de Noel",
@@ -71534,7 +71534,8 @@
     },
     "pr": {
      "ryujin": 25000,
-     "tsuchigami": 25000
+     "tsuchigami": 25000,
+     "kokuen": 25000
     }
    },
    {
@@ -71557,7 +71558,8 @@
     },
     "pr": {
      "ryujin": 25000,
-     "tsuchigami": 25000
+     "tsuchigami": 25000,
+     "kokuen": 25000
     }
    },
    {
@@ -71751,6 +71753,18 @@
     "date": "2026-12-04",
     "prix": 20000,
     "raison": "Baisse simulée"
+   },
+   {
+    "produit": "kokuen",
+    "date": "0000-00-00",
+    "prix": 25000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "kokuen",
+    "date": "2026-12-04",
+    "prix": 20000,
+    "raison": "Baisse simulée"
    }
   ],
   "sem": {
@@ -71906,7 +71920,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-04T19:05:31.352Z",
+  "maj": "2026-12-04T19:05:37.546Z",
   "semaine": 49,
   "totalBarils": 191206,
   "ca": 956030,
