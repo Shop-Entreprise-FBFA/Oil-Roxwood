@@ -1,9 +1,9 @@
 {
- "t": "2026-12-04T22:13:31+00:00",
+ "t": "2026-12-04T22:17:35+00:00",
  "en_ligne": true,
  "version_cfg": 1,
  "latence_ms": 105,
- "uptime_s": 86572,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1684,
  "cogs": [
@@ -53,25 +53,13 @@
   "TirageCog",
   "TombolaCog",
   "VehiculesCog",
+  "VenteCog",
   "VerificationAccesCog",
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 5,
- "top_cmds": [
-  [
-   "pari classement",
-   2
-  ],
-  [
-   "info",
-   2
-  ],
-  [
-   "init-absences",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -573,6 +561,12 @@
    "type": "texte"
   },
   {
+   "id": "1578518869847441468",
+   "nom": "michel-midwood",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1574833342333853787",
    "nom": "🔵-billy-badav",
    "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
@@ -654,6 +648,12 @@
    "id": "1460745636227055802",
    "nom": "🍸・pacific-bluffs",
    "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578395451168653484",
+   "nom": "carter-collins",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -1653,6 +1653,12 @@
    "type": "texte"
   },
   {
+   "id": "1578424373390475264",
+   "nom": "𝖱𝖧-dario-cruz",
+   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1248329877891846145",
    "nom": "🍇・vignoble",
    "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
@@ -1788,6 +1794,12 @@
    "id": "1572596745559347230",
    "nom": "⚽tournoil-roxwood",
    "cat": "╭─ 👷 ESPACE EMPLOYÉS 👷─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578535423884660766",
+   "nom": "___hidden___",
+   "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
    "type": "texte"
   },
   {
@@ -1932,6 +1944,12 @@
    "id": "1529929448525140109",
    "nom": "🤖・alerte-bot",
    "cat": "╭─ ⭐ GRADÉS ⭐─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578519085044465877",
+   "nom": "🟢-miguel-smith-entretien",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -2328,30 +2346,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・klan-ozumiya",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578395451168653484",
-   "nom": "carter-collins",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578424373390475264",
-   "nom": "𝖱𝖧-dario-cruz",
-   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578518869847441468",
-   "nom": "michel-midwood",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578519085044465877",
-   "nom": "miguel-smith-entretien",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
  ],
