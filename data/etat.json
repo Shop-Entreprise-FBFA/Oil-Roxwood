@@ -15834,6 +15834,13 @@
     "quantite": 500,
     "qui": "Emma Collins-rodriguez",
     "fact": 253243
+   },
+   {
+    "date": "2026-12-05",
+    "client": "Nordhaven",
+    "quantite": 150,
+    "qui": "Emma Collins-rodriguez",
+    "fact": 253244
    }
   ],
   "collection": [
@@ -17236,7 +17243,8 @@
     "tel": "555086467",
     "rib": "",
     "type": "famille",
-    "salon": "1578758807683727380"
+    "salon": "1578758807683727380",
+    "lastCmd": "2026-12-05"
    },
    {
     "nom": "B2B",
@@ -18396,8 +18404,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253244,
+  "compteur": 253245,
   "factures": [
+   {
+    "num": 253244,
+    "date": "2026-12-05",
+    "client": "Nordhaven",
+    "emetteur": "Emma Collins-rodriguez",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 150,
+      "tva": 0.04,
+      "pu": 180,
+      "ht": 27000,
+      "ttc": 28080,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 27000,
+    "ttc": 28080,
+    "poids": 300,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796483601811,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1796483602795,
+     "rapport": ""
+    }
+   },
    {
     "num": 253243,
     "date": "2026-12-05",
@@ -69838,14 +69876,14 @@
   }
  },
  "_cid": "84yuvszjqwp",
- "_maj": 1796483587953,
- "_rev": "z3g0md0e27-mxajy35g",
+ "_maj": 1796483601811,
+ "_rev": "pm7qvjcn51p-mxajyb26",
  "_majSec": {
   "fer": 1796475861689,
-  "fact": 1796483583167,
+  "fact": 1796483601811,
   "users": 1796473294563,
   "weeks": 1796408983490,
-  "sheets": 1796479744459,
+  "sheets": 1796483601253,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
   "journal": 1796475861987,
@@ -69862,7 +69900,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796483587953,
+  "_tables": 1796483601797,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -72340,13 +72378,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-05T15:13:12.052Z",
+  "maj": "2026-12-05T15:13:22.302Z",
   "semaine": 49,
   "totalBarils": 225868,
   "ca": 1129340,
   "objectif": 375000,
   "effectif": 100,
-  "clientsServis": 226,
+  "clientsServis": 227,
   "theme": "",
   "top3": [
    {
@@ -80691,6 +80729,48 @@
     "id": 1796473930006,
     "statut": "fait",
     "rapport": "Facture n°253243 postee dans le salon 1578747293367279646."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253244,
+     "salon": "1578758807683727380",
+     "reedition": false,
+     "facture": {
+      "num": 253244,
+      "date": "2026-12-05",
+      "client": "Nordhaven",
+      "emetteur": "Emma Collins-rodriguez",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 150,
+        "tva": 0.04,
+        "pu": 180,
+        "ht": 27000,
+        "ttc": 28080,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 27000,
+      "ttc": 28080,
+      "poids": 300,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Nordhaven",
+      "adresse": "Los Santos",
+      "tel": "555086467",
+      "rib": "",
+      "type": "famille",
+      "salon": "1578758807683727380",
+      "lastCmd": "2026-12-05"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1796483602795
    }
   ],
   "oilroxwood_coffres": [
