@@ -69875,9 +69875,9 @@
    "sem": 47
   }
  },
- "_cid": "00zd1xniskt",
- "_maj": 1796488545845,
- "_rev": "z8ukdxv7c6-mxamxlx4",
+ "_cid": "35zwbdldq7c",
+ "_maj": 1796488604391,
+ "_rev": "8j4h4hyk9wg-mxamxm7r",
  "_majSec": {
   "fer": 1796475861689,
   "fact": 1796483615055,
@@ -69886,11 +69886,11 @@
   "sheets": 1796483601253,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796475861987,
+  "journal": 1796488604306,
   "pending": 1796408983490,
   "prodDer": 1796415822197,
   "runners": 1796479744494,
-  "absences": 1796426479644,
+  "absences": 1796488604306,
   "imported": 1796408983490,
   "settings": 1796408983490,
   "closeUndo": 1796408983490,
@@ -69900,7 +69900,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796488545845,
+  "_tables": 1796488604391,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -69929,33 +69929,8 @@
  "_wkFix1": true,
  "journal": [
   {
-   "t": 1796475861226,
-   "u": "Emma Collins-rodriguez",
-   "a": "Achats de fer : 14 relevé(s) repris du salon"
-  },
-  {
-   "t": 1796473293990,
-   "u": "Emma Collins-rodriguez",
-   "a": "Rôle aligné depuis Discord (relevé du bot) : Emma Collins-rodriguez · Responsable commercial → Commercial"
-  },
-  {
-   "t": 1796473293851,
-   "u": "?",
-   "a": "Rôle aligné sur Discord : Emma Collins-rodriguez · Commercial → Responsable commercial"
-  },
-  {
-   "t": 1796435344615,
-   "u": "Dario Cruz",
-   "a": "Contrat(s) signé(s) via Discord : Michel Midwood, Miguel Smith, Anton DRAVEN"
-  },
-  {
-   "t": 1796435344584,
-   "u": "Dario Cruz",
-   "a": "Recrutements Discord : 3 fiche(s) créée(s), 0 case(s) complétée(s) — Michel Midwood, Miguel Smith, Anton DRAVEN"
-  },
-  {
-   "t": 1796426480922,
-   "u": "Diego Herrera",
+   "t": 1796488604306,
+   "u": "Stella Collins",
    "a": "Absences Discord reprises : billy badav"
   },
   {
@@ -71427,6 +71402,31 @@
    "t": 1795454961601,
    "u": "Stella Collins",
    "a": "Contrat(s) signé(s) via Discord : Flavio Bellini"
+  },
+  {
+   "t": 1795454961578,
+   "u": "Stella Collins",
+   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Flavio Bellini"
+  },
+  {
+   "t": 1795438432591,
+   "u": "Laurent Roquel",
+   "a": "Vente rapide sans facture : 2 bidon(s) — Employé DAVEN PARKER (vendeur : Laurent Roquel)"
+  },
+  {
+   "t": 1795436488409,
+   "u": "Stella Collins",
+   "a": "Contrat(s) signé(s) via Discord : Tarik ben"
+  },
+  {
+   "t": 1795436480348,
+   "u": "Stella Collins",
+   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Tarik ben"
+  },
+  {
+   "t": 1795434622453,
+   "u": "Diego Herrera",
+   "a": "Réinitialisation de la feuille « Tablette » (54 lignes)"
   }
  ],
  "prodDer": {
@@ -72367,7 +72367,7 @@
    "auto": true
   },
   {
-   "id": 1796426487797,
+   "id": 1796488604908,
    "nom": "billy badav",
    "du": "2026-12-07",
    "au": "2026-12-13",
@@ -72378,7 +72378,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-05T16:36:48.568Z",
+  "maj": "2026-12-05T16:36:48.951Z",
   "semaine": 49,
   "totalBarils": 225868,
   "ca": 1129340,
@@ -86702,6 +86702,11 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
+ },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -86870,11 +86875,6 @@
    }
   ],
   "fact": {}
- },
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
  },
  "_app": "C-156"
 }
