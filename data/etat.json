@@ -17569,11 +17569,7 @@
     "rib": "",
     "tel": "",
     "adresse": "Los Santos",
-    "lastCmd": "2026-06-20",
-    "relance": {
-     "par": "Bjorn Frost",
-     "date": "2026-09-30"
-    },
+    "lastCmd": "2026-12-05",
     "notes": [
      {
       "t": 1790762955383,
@@ -18410,8 +18406,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253245,
+  "compteur": 253246,
   "factures": [
+   {
+    "num": 253245,
+    "date": "2026-12-05",
+    "client": "Concess Auto",
+    "emetteur": "Emma Collins-rodriguez",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "",
+      "qte": 12,
+      "tva": 0.05,
+      "desc": "PACK Objets de collection Noel",
+      "pu": 30000,
+      "ht": 360000,
+      "ttc": 378000
+     }
+    ],
+    "offert": 0,
+    "ht": 360000,
+    "ttc": 378000,
+    "poids": 24,
+    "statut": "attente"
+   },
    {
     "num": 253244,
     "date": "2026-12-05",
@@ -69882,17 +69901,17 @@
   }
  },
  "_cid": "00zd1xniskt",
- "_maj": 1796500776647,
- "_rev": "zpm4xw8zo8m-mxau6j80",
+ "_maj": 1796500802639,
+ "_rev": "i8mv87nhxcd-mxau710p",
  "_majSec": {
   "fer": 1796475861689,
-  "fact": 1796483615055,
+  "fact": 1796500802639,
   "users": 1796473294563,
   "weeks": 1796408983490,
   "sheets": 1796488629919,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796488629919,
+  "journal": 1796500802639,
   "pending": 1796408983490,
   "prodDer": 1796495464096,
   "runners": 1796479744494,
@@ -69906,7 +69925,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796500776647,
+  "_tables": 1796500802639,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -69934,6 +69953,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796500804262,
+   "u": "Diego Herrera",
+   "a": "⚠️ Facture n°253245 (Concess Auto) : aucune ligne reconnue comme bidon, rien ajouté aux Ventes de la semaine"
+  },
   {
    "t": 1796488626435,
    "u": "Stella Collins",
@@ -71428,11 +71452,6 @@
    "t": 1795436488409,
    "u": "Stella Collins",
    "a": "Contrat(s) signé(s) via Discord : Tarik ben"
-  },
-  {
-   "t": 1795436480348,
-   "u": "Stella Collins",
-   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Tarik ben"
   }
  ],
  "prodDer": {
@@ -72389,13 +72408,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-05T19:59:42.288Z",
+  "maj": "2026-12-05T20:00:05.353Z",
   "semaine": 49,
   "totalBarils": 225868,
   "ca": 1129340,
   "objectif": 375000,
   "effectif": 100,
-  "clientsServis": 227,
+  "clientsServis": 228,
   "theme": "",
   "top3": [
    {
