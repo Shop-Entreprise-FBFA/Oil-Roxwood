@@ -1,9 +1,9 @@
 {
- "t": "2026-12-05T09:33:39+00:00",
+ "t": "2026-12-05T09:48:40+00:00",
  "en_ligne": true,
  "version_cfg": 1,
- "latence_ms": 107,
- "uptime_s": 40587,
+ "latence_ms": 105,
+ "uptime_s": 41488,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1684,
  "cogs": [
@@ -58,15 +58,32 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 1,
+ "cmds24h": 5,
  "top_cmds": [
+  [
+   "info",
+   4
+  ],
   [
    "blacklist ajouter",
    1
   ]
  ],
- "erreurs24h": 0,
- "erreurs": [],
+ "erreurs24h": 3,
+ "erreurs": [
+  {
+   "t": 1796463361227,
+   "txt": "/info : CommandInvokeError(\"Command 'info' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
+  },
+  {
+   "t": 1796463373801,
+   "txt": "/info : CommandInvokeError(\"Command 'info' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
+  },
+  {
+   "t": 1796463390326,
+   "txt": "/info : CommandInvokeError(\"Command 'info' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
+  }
+ ],
  "commandes": [
   {
    "nom": "add",
@@ -2351,6 +2368,18 @@
    "id": "1578552948638748834",
    "nom": "anton-draven",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578708891863351368",
+   "nom": "___hidden___",
+   "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578709149536231506",
+   "nom": "ticket-0506",
+   "cat": "",
    "type": "texte"
   }
  ],
