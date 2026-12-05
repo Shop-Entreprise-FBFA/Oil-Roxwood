@@ -63468,6 +63468,23 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1796512909581,
+    "srcId": "1796511425785",
+    "nom": "Seamus Irish",
+    "discord": "715788859811561515",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-12-05",
+    "motif": "Abandons de vehicule ( garage ouvert / gradé disponible )",
+    "par": "⚫ Diego Herrera (Discord)",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null,
+    "auto": true
+   },
+   {
     "id": 1796057991872,
     "srcId": "1796057980745",
     "nom": "Yann Rosario",
@@ -66061,6 +66078,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1796512909279,
+    "u": "⚫ Diego Herrera (Discord)",
+    "a": "Rappel oral · Conduite inappropriée — « Abandons de vehicule ( garage ouvert / gradé disponible ) » (donnée sur Discord)",
+    "nom": "Seamus Irish",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1796512909581
+   },
    {
     "t": 1796057991853,
     "u": "Stella Collins (Discord)",
@@ -69901,8 +69928,8 @@
   }
  },
  "_cid": "00zd1xniskt",
- "_maj": 1796512845844,
- "_rev": "secphy765ic-mxb1eesc",
+ "_maj": 1796512907857,
+ "_rev": "05ybmz6dnjb-mxb1ejiy",
  "_majSec": {
   "fer": 1796475861689,
   "fact": 1796500812183,
@@ -69911,7 +69938,7 @@
   "sheets": 1796506130659,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796510079926,
+  "journal": 1796512907857,
   "pending": 1796408983490,
   "prodDer": 1796495464096,
   "runners": 1796506130689,
@@ -69925,7 +69952,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796512845844,
+  "_tables": 1796512907857,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -69938,7 +69965,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1796435385097,
-  "sanctions": 1796408983490,
+  "sanctions": 1796512907857,
   "_sancFix1": 1796408983490,
   "historique": 1796408983490,
   "_evtFix1": 1796408983490,
@@ -69953,6 +69980,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796512909279,
+   "u": "Diego Herrera",
+   "a": "Sanctions Discord reprises : Seamus Irish"
+  },
   {
    "t": 1796510081377,
    "u": "Diego Herrera",
@@ -71447,11 +71479,6 @@
    "t": 1795454961578,
    "u": "Stella Collins",
    "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Flavio Bellini"
-  },
-  {
-   "t": 1795438432591,
-   "u": "Laurent Roquel",
-   "a": "Vente rapide sans facture : 2 bidon(s) — Employé DAVEN PARKER (vendeur : Laurent Roquel)"
   }
  ],
  "prodDer": {
@@ -72414,7 +72441,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-05T23:21:47.100Z",
+  "maj": "2026-12-05T23:21:53.242Z",
   "semaine": 49,
   "totalBarils": 234256,
   "ca": 1171280,
