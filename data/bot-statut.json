@@ -1,9 +1,9 @@
 {
- "t": "2026-12-06T12:36:45+00:00",
+ "t": "2026-12-06T12:49:54+00:00",
  "en_ligne": true,
  "version_cfg": 1,
- "latence_ms": 108,
- "uptime_s": 137973,
+ "latence_ms": 106,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1686,
  "cogs": [
@@ -58,41 +58,8 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 12,
- "top_cmds": [
-  [
-   "info",
-   3
-  ],
-  [
-   "plaque",
-   2
-  ],
-  [
-   "mes-stats",
-   2
-  ],
-  [
-   "add",
-   1
-  ],
-  [
-   "cloture-commande",
-   1
-  ],
-  [
-   "lier-personnage",
-   1
-  ],
-  [
-   "tombola recap",
-   1
-  ],
-  [
-   "avertissement",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -534,6 +501,12 @@
    "type": "texte"
   },
   {
+   "id": "1578947337152106537",
+   "nom": "sam-berton-entretien",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1250202998223802500",
    "nom": "🏬✅・ltd-cayo",
    "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
@@ -633,6 +606,12 @@
    "id": "1467843206199775232",
    "nom": "🌷・bellaflora",
    "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578758807683727380",
+   "nom": "🧑‍🧑‍🧒‍🧒・nordhaven",
+   "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
    "type": "texte"
   },
   {
@@ -1560,6 +1539,12 @@
    "type": "texte"
   },
   {
+   "id": "1578959158202601492",
+   "nom": "damone-raven",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1488883254407860435",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -1743,6 +1728,12 @@
    "id": "1501235039860559922",
    "nom": "⚖️・mairie",
    "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578747293367279646",
+   "nom": "👨‍👩‍👧‍👦・b2b",
+   "cat": "╭─ 📜 CLIENTS ・ FAMILLES SOUS CONTRAT  📜 ─╮",
    "type": "texte"
   },
   {
@@ -2007,6 +1998,12 @@
    "id": "1539686109154508923",
    "nom": "🎰・ls-event",
    "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1578552948638748834",
+   "nom": "anton-draven",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -2367,36 +2364,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・klan-ozumiya",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578552948638748834",
-   "nom": "anton-draven",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578747293367279646",
-   "nom": "👨‍👩‍👧‍👦・b2b",
-   "cat": "╭─ 📜 CLIENTS ・ FAMILLES SOUS CONTRAT  📜 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578758807683727380",
-   "nom": "🧑‍🧑‍🧒‍🧒・nordhaven",
-   "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578947337152106537",
-   "nom": "sam-berton-entretien",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1578959158202601492",
-   "nom": "damone-raven",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   }
  ],
