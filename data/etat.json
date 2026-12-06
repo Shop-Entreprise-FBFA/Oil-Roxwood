@@ -69949,9 +69949,9 @@
    "sem": 47
   }
  },
- "_cid": "5ivpu3phceh",
- "_maj": 1796589249992,
- "_rev": "0dqws46ye08q-mxcaupj3",
+ "_cid": "iudrqvhalrs",
+ "_maj": 1796589256330,
+ "_rev": "tmuyiiikpyh-mxcav24p",
  "_majSec": {
   "fer": 1796475861689,
   "fact": 1796500812183,
@@ -69960,9 +69960,9 @@
   "sheets": 1796578616635,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796586850035,
+  "journal": 1796589256330,
   "pending": 1796408983490,
-  "prodDer": 1796586850035,
+  "prodDer": 1796589256330,
   "runners": 1796578616667,
   "absences": 1796510079926,
   "imported": 1796408983490,
@@ -69974,7 +69974,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796589249992,
+  "_tables": 1796589256330,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -70002,6 +70002,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796589262423,
+   "u": "Laurent Roquel",
+   "a": "Produits dérivés : vente déclarée 1 × lots de noel à 30 000 $"
+  },
   {
    "t": 1796586856064,
    "u": "Laurent Roquel",
@@ -71496,11 +71501,6 @@
    "t": 1795462671623,
    "u": "Diego Herrera",
    "a": "Contrat de travail généré : Lia Cruz (Runner)"
-  },
-  {
-   "t": 1795462669056,
-   "u": "Diego Herrera",
-   "a": "Contrat(s) signé(s) via Discord : SOULES Clara, Daryl Jenckin, Lia Cruz"
   }
  ],
  "prodDer": {
@@ -72212,6 +72212,22 @@
     "decl": 1,
     "st": "ok",
     "note": ""
+   },
+   {
+    "date": "2026-12-06",
+    "qui": "Laurent Roquel",
+    "q": {
+     "lots de noel": 1
+    },
+    "pr": {
+     "lots de noel": 30000
+    },
+    "cat": {
+     "lots de noel": 30000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -72559,7 +72575,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-06T20:34:10.240Z",
+  "maj": "2026-12-06T20:34:26.569Z",
   "semaine": 49,
   "totalBarils": 284967,
   "ca": 1424835,
