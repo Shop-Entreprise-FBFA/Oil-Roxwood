@@ -1,9 +1,9 @@
 {
- "t": "2026-12-06T20:39:01+00:00",
+ "t": "2026-12-06T20:54:03+00:00",
  "en_ligne": true,
  "version_cfg": 1,
- "latence_ms": 106,
- "uptime_s": 27979,
+ "latence_ms": 108,
+ "uptime_s": 28881,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1680,
  "cogs": [
@@ -59,7 +59,7 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 6,
+ "cmds24h": 7,
  "top_cmds": [
   [
    "mes-stats",
@@ -71,6 +71,10 @@
   ],
   [
    "rattraper-webhooks",
+   1
+  ],
+  [
+   "plaque",
    1
   ]
  ],
@@ -2383,6 +2387,12 @@
   {
    "id": "1579227917987094648",
    "nom": "hugo-dumont-attente-info",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1579237693945159783",
+   "nom": "fabrice-dumont-attente-info",
    "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
