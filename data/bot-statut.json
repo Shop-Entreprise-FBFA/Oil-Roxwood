@@ -1,9 +1,9 @@
 {
- "t": "2026-12-06T09:21:22+00:00",
+ "t": "2026-12-06T09:36:24+00:00",
  "en_ligne": true,
  "version_cfg": 1,
- "latence_ms": 105,
- "uptime_s": 126249,
+ "latence_ms": 103,
+ "uptime_s": 127151,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1686,
  "cogs": [
@@ -58,11 +58,11 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 15,
+ "cmds24h": 14,
  "top_cmds": [
   [
    "info",
-   6
+   5
   ],
   [
    "plaque",
@@ -93,16 +93,8 @@
    1
   ]
  ],
- "erreurs24h": 3,
+ "erreurs24h": 1,
  "erreurs": [
-  {
-   "t": 1796463361227,
-   "txt": "/info : CommandInvokeError(\"Command 'info' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
-  },
-  {
-   "t": 1796463373801,
-   "txt": "/info : CommandInvokeError(\"Command 'info' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
-  },
   {
    "t": 1796463390326,
    "txt": "/info : CommandInvokeError(\"Command 'info' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
