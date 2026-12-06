@@ -69950,8 +69950,8 @@
   }
  },
  "_cid": "iudrqvhalrs",
- "_maj": 1796586819998,
- "_rev": "qsly9k2uv5r-mxc9f13w",
+ "_maj": 1796586850035,
+ "_rev": "hvzncv0t2si-mxc9fexp",
  "_majSec": {
   "fer": 1796475861689,
   "fact": 1796500812183,
@@ -69960,9 +69960,9 @@
   "sheets": 1796578616635,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796583384578,
+  "journal": 1796586850035,
   "pending": 1796408983490,
-  "prodDer": 1796585768545,
+  "prodDer": 1796586850035,
   "runners": 1796578616667,
   "absences": 1796510079926,
   "imported": 1796408983490,
@@ -69974,7 +69974,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796586804828,
+  "_tables": 1796586850035,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -70002,6 +70002,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796586856064,
+   "u": "Laurent Roquel",
+   "a": "Produits dérivés : vente déclarée 1 × lots de noel à 30 000 $"
+  },
   {
    "t": 1796583385546,
    "u": "William Rodriguez-Collins",
@@ -71496,11 +71501,6 @@
    "t": 1795462669056,
    "u": "Diego Herrera",
    "a": "Contrat(s) signé(s) via Discord : SOULES Clara, Daryl Jenckin, Lia Cruz"
-  },
-  {
-   "t": 1795462669019,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 3 fiche(s) créée(s), 0 case(s) complétée(s) — SOULES Clara, Lia Cruz, Daryl Jenckin"
   }
  ],
  "prodDer": {
@@ -72196,6 +72196,22 @@
     "date": "2026-12-06",
     "qui": "Laurent Roquel",
     "q": {}
+   },
+   {
+    "date": "2026-12-06",
+    "qui": "Laurent Roquel",
+    "q": {
+     "lots de noel": 1
+    },
+    "pr": {
+     "lots de noel": 30000
+    },
+    "cat": {
+     "lots de noel": 30000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -72543,7 +72559,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-06T19:53:59.132Z",
+  "maj": "2026-12-06T19:54:17.053Z",
   "semaine": 49,
   "totalBarils": 284967,
   "ca": 1424835,
