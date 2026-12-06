@@ -69928,7 +69928,7 @@
   }
  },
  "_cid": "bot",
- "_maj": 1796553220819,
+ "_maj": 1796553223985,
  "_rev": "rolnhxggi2-mxbpecpw",
  "_majSec": {
   "fer": 1796475861689,
@@ -69952,7 +69952,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796408983490,
   "profils": 1796408983490,
-  "_tables": 1796553220819,
+  "_tables": 1796553223985,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -83641,10 +83641,16 @@
      "debut": 1796346000,
      "nul": false,
      "score": true,
-     "etat": "ferme",
+     "etat": "termine",
      "votes": 21,
      "grille": "Tournois 30/11-06/12",
-     "resultat": null
+     "resultat": {
+      "c": "b",
+      "s": [
+       104,
+       116
+      ]
+     }
     },
     {
      "id": 33,
@@ -84370,8 +84376,8 @@
       {
        "id": "1572989386180788326",
        "nom": "⚫ COM | Diego Sypher",
-       "pts": 9,
-       "bons": 7
+       "pts": 10,
+       "bons": 8
       },
       {
        "id": "1213482703349882880",
@@ -84392,22 +84398,22 @@
        "bons": 8
       },
       {
-       "id": "1338776295575912581",
-       "nom": "🔴 Darian Nguyen",
-       "pts": 7,
-       "bons": 7
-      },
-      {
        "id": "410157854855528449",
        "nom": "🟢 Flavio Bellini",
-       "pts": 7,
-       "bons": 7
+       "pts": 8,
+       "bons": 8
       },
       {
        "id": "612206513200562196",
        "nom": "🔴 Gérard Smith",
+       "pts": 8,
+       "bons": 6
+      },
+      {
+       "id": "1338776295575912581",
+       "nom": "🔴 Darian Nguyen",
        "pts": 7,
-       "bons": 5
+       "bons": 7
       },
       {
        "id": "826526979204841482",
@@ -84434,6 +84440,12 @@
        "bons": 5
       },
       {
+       "id": "1226472675971436614",
+       "nom": "🔴 🌴 Jason Palmer",
+       "pts": 4,
+       "bons": 4
+      },
+      {
        "id": "593431852291850281",
        "nom": "⚫ Tyler Collins",
        "pts": 4,
@@ -84446,22 +84458,16 @@
        "bons": 4
       },
       {
-       "id": "1226472675971436614",
-       "nom": "🔴 🌴 Jason Palmer",
-       "pts": 3,
-       "bons": 3
-      },
-      {
        "id": "787336122288046110",
        "nom": "🟢 Dwayne Garcia",
-       "pts": 1,
-       "bons": 1
+       "pts": 2,
+       "bons": 2
       },
       {
        "id": "1441751376366534657",
        "nom": "🟢 Yann Rosario",
-       "pts": 1,
-       "bons": 1
+       "pts": 2,
+       "bons": 2
       }
      ]
     }
@@ -86320,7 +86326,7 @@
      "nom": "─── AUTRES ───"
     }
    ],
-   "maj": 1796525241
+   "maj": 1796553223
   }
  },
  "reunions": [],
