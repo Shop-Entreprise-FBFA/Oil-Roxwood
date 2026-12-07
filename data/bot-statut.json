@@ -1,9 +1,9 @@
 {
- "t": "2026-12-07T16:39:00+00:00",
+ "t": "2026-12-07T16:53:00+00:00",
  "en_ligne": true,
  "version_cfg": 2,
- "latence_ms": 104,
- "uptime_s": 99978,
+ "latence_ms": 107,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1684,
  "cogs": [
@@ -59,56 +59,10 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 16,
- "top_cmds": [
-  [
-   "candidature",
-   8
-  ],
-  [
-   "mes-stats",
-   4
-  ],
-  [
-   "plaque",
-   2
-  ],
-  [
-   "info",
-   1
-  ],
-  [
-   "avertissement",
-   1
-  ]
- ],
- "erreurs24h": 8,
- "erreurs": [
-  {
-   "t": 1796647522282,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  },
-  {
-   "t": 1796647911506,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  },
-  {
-   "t": 1796647960529,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  },
-  {
-   "t": 1796648911597,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  },
-  {
-   "t": 1796648963117,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  },
-  {
-   "t": 1796651213131,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  }
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
+ "erreurs24h": 0,
+ "erreurs": [],
  "commandes": [
   {
    "nom": "add",
@@ -554,6 +508,12 @@
    "type": "texte"
   },
   {
+   "id": "1579279398140514324",
+   "nom": "nordine-shalby-entretien",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1250202998223802500",
    "nom": "🏬✅・ltd-cayo",
    "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
@@ -848,6 +808,12 @@
    "type": "texte"
   },
   {
+   "id": "1579278689718378567",
+   "nom": "marlone-shalby-entretien",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1564432314103111741",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -1100,6 +1066,12 @@
    "type": "texte"
   },
   {
+   "id": "1579478396004466688",
+   "nom": "ticket-5615",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1245400913473179732",
    "nom": "logs-spawn-véhicule",
    "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
@@ -1190,6 +1162,12 @@
    "type": "texte"
   },
   {
+   "id": "1579497376647745690",
+   "nom": "ticket-5616",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1246399931103842425",
    "nom": "🔑・demande-de-rôles",
    "cat": "╭─ 🛢️ BIENVENUE🛢️ ─╮",
@@ -1247,6 +1225,12 @@
    "id": "1440251913601024062",
    "nom": "🏬✅・ltd-roxwood",
    "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1579272150270091374",
+   "nom": "refuse-zepeck-alkanto",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   },
   {
@@ -1502,6 +1486,12 @@
    "type": "texte"
   },
   {
+   "id": "1579275193417736342",
+   "nom": "refuse-ilyes-bissap",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1575598039899447391",
    "nom": "🔵-idriss-corleone",
    "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
@@ -1682,6 +1672,12 @@
    "type": "texte"
   },
   {
+   "id": "1579296056590729300",
+   "nom": "___hidden___",
+   "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1497628901189357729",
    "nom": "𝖱𝖢-𝖤𝗆𝗆𝖺-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -1751,6 +1747,12 @@
    "id": "1245400913066066098",
    "nom": "logs-facture",
    "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1579227917987094648",
+   "nom": "hugo-dumont",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
    "type": "texte"
   },
   {
@@ -1895,6 +1897,12 @@
    "id": "1570172570823688303",
    "nom": "🟢-herve-jeanbenoit",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1579482225450291241",
+   "nom": "ticket-0508",
+   "cat": "",
    "type": "texte"
   },
   {
@@ -2180,6 +2188,12 @@
    "type": "texte"
   },
   {
+   "id": "1579275638282657823",
+   "nom": "yanis-hamadi",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1528805778507567309",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -2348,6 +2362,12 @@
    "type": "texte"
   },
   {
+   "id": "1579237693945159783",
+   "nom": "fabrice-dumont",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1544735020311117866",
    "nom": "👨‍👩‍👧‍👦✅・the-black-order",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
@@ -2411,72 +2431,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・klan-ozumiya",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579227917987094648",
-   "nom": "hugo-dumont",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579237693945159783",
-   "nom": "fabrice-dumont",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579272150270091374",
-   "nom": "refuse-zepeck-alkanto",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579275193417736342",
-   "nom": "refuse-ilyes-bissap",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579275638282657823",
-   "nom": "yanis-hamadi",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579278689718378567",
-   "nom": "marlone-shalby-entretien",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579279398140514324",
-   "nom": "nordine-shalby-entretien",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579296056590729300",
-   "nom": "___hidden___",
-   "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579478396004466688",
-   "nom": "ticket-5615",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579482225450291241",
-   "nom": "ticket-0508",
-   "cat": "",
-   "type": "texte"
-  },
-  {
-   "id": "1579497376647745690",
-   "nom": "ticket-5616",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
  ],
