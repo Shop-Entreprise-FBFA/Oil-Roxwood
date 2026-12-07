@@ -8825,6 +8825,20 @@
  "sheets": {
   "rh": [
    {
+    "nom": "yanis hamadi",
+    "grade": "Intérimaire",
+    "tel": "555 752 311",
+    "rib": "572022",
+    "idU": "387502",
+    "arrivee": "2026-12-07",
+    "discord": "828920276426555453",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Marco Bellini",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "Hugo dumont",
     "grade": "Intérimaire",
     "tel": "555 504 159",
@@ -70718,20 +70732,20 @@
  },
  "_cid": "hj8bstrc55q",
  "_maj": 1796633571868,
- "_rev": "h2liaf158nq-mxd585ha",
+ "_rev": "eezi8qgh15i-mxd5890t",
  "_majSec": {
   "fer": 1796558920294,
   "fact": 1796500812183,
   "users": 1796558685244,
   "weeks": 1796558920294,
-  "sheets": 1796558920294,
+  "sheets": 1796558924016,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796558920297,
+  "journal": 1796558924016,
   "pending": 1796408983490,
   "prodDer": 1796558920299,
   "runners": 1796558920294,
-  "absences": 1796558920297,
+  "absences": 1796558922257,
   "imported": 1796408983490,
   "settings": 1796558920297,
   "closeUndo": 1796558920297,
@@ -70741,7 +70755,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796558920297,
   "profils": 1796408983490,
-  "_tables": 1796558919001,
+  "_tables": 1796558922257,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -70749,11 +70763,11 @@
   "_affFix1": 1796408983490,
   "produits": 1796408983490,
   "_prodFix1": 1796408983490,
-  "_recruesIgnore": 1796558920299,
+  "_recruesIgnore": 1796558923988,
   "ventesAlias": 1796408983490,
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
-  "_signeVus": 1796558920299,
+  "_signeVus": 1796558924016,
   "sanctions": 1796558920297,
   "_sancFix1": 1796408983490,
   "historique": 1796558920297,
@@ -70769,6 +70783,21 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796640269570,
+   "u": "Stella Collins",
+   "a": "Contrat(s) signé(s) via Discord : yanis hamadi"
+  },
+  {
+   "t": 1796640269543,
+   "u": "Stella Collins",
+   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — yanis hamadi"
+  },
+  {
+   "t": 1796640267812,
+   "u": "Stella Collins",
+   "a": "Absences Discord reprises : Javon Keita · Bryan STORM · Mia Sanchez · Dwayne Garcia · Helena Rhosé · Daryl Jenckin"
+  },
   {
    "t": 1796601764148,
    "u": "Diego Herrera",
@@ -72253,21 +72282,6 @@
    "t": 1795869193230,
    "u": "Stella Collins",
    "a": "Achats de fer : 3 relevé(s) repris du salon"
-  },
-  {
-   "t": 1795869032007,
-   "u": "William Rodriguez-Collins",
-   "a": "Achats de fer : 17 relevé(s) repris du salon"
-  },
-  {
-   "t": 1795868923218,
-   "u": "Stella Collins",
-   "a": "Achats de fer : 11 relevé(s) repris du salon"
-  },
-  {
-   "t": 1795866788010,
-   "u": "Emma Collins-rodriguez",
-   "a": "Rôle aligné depuis Discord (relevé du bot) : Emma Collins-rodriguez · Responsable commercial → Commercial"
   }
  ],
  "prodDer": {
@@ -73305,15 +73319,75 @@
    "nom": "Diego Sypher",
    "du": "2026-11-30",
    "au": "2026-12-06"
+  },
+  {
+   "id": 1796640273206,
+   "nom": "Javon Keita",
+   "du": "2026-11-12",
+   "au": "2026-11-26",
+   "srcId": "1794434711575",
+   "motif": "Personnel",
+   "par": "⚫ Diego Herrera",
+   "auto": true
+  },
+  {
+   "id": 1796640273971,
+   "nom": "Bryan STORM",
+   "du": "2026-11-23",
+   "au": "2026-11-29",
+   "srcId": "1794816909322",
+   "motif": "Je ne pourrais pas effectuer mon quotas a temps a cause de plusieurs raison personnel",
+   "par": "Stella Collins",
+   "auto": true
+  },
+  {
+   "id": 1796640272641,
+   "nom": "Mia Sanchez",
+   "du": "2026-11-19",
+   "au": "2026-11-25",
+   "srcId": "1795029373389",
+   "motif": "part en vacances",
+   "par": "Stella Collins",
+   "auto": true
+  },
+  {
+   "id": 1796640268559,
+   "nom": "Dwayne Garcia",
+   "du": "2026-11-21",
+   "au": "2026-11-23",
+   "srcId": "1795231496413",
+   "motif": "taff intense oublier de préciser avant désoler",
+   "par": "⚫ Diego Herrera",
+   "auto": true
+  },
+  {
+   "id": 1796640276977,
+   "nom": "Helena Rhosé",
+   "du": "2026-11-25",
+   "au": "2026-11-29",
+   "srcId": "1795513696393",
+   "motif": "Travaux chez moi et j'ai de la paperasse",
+   "par": "⚫ Diego Herrera",
+   "auto": true
+  },
+  {
+   "id": 1796640272926,
+   "nom": "Daryl Jenckin",
+   "du": "2026-11-25",
+   "au": "2026-11-27",
+   "srcId": "1795544774807",
+   "motif": "rachat d'une plus gros machine le temps de la config",
+   "par": "⚫ Diego Herrera",
+   "auto": true
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-07T10:44:25.918Z",
+  "maj": "2026-12-07T10:44:30.509Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
-  "effectif": 83,
+  "effectif": 84,
   "clientsServis": 228,
   "theme": "",
   "top3": [],
@@ -87933,7 +88007,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1791905943107",
   "1791999502843",
   "1792001309493",
   "1792082123654",
@@ -88132,7 +88205,8 @@
   "1796525212698",
   "1796582126656",
   "1796591533823",
-  "1796591550173"
+  "1796591550173",
+  "1796602084595"
  ],
  "_signeVus": [
   "1789477305650",
@@ -88397,7 +88471,8 @@
   "1796525445249",
   "1796582170269",
   "1796591590698",
-  "1796591623006"
+  "1796591623006",
+  "1796602121010"
  ],
  "_agSupp": [
   "1789145270913",
