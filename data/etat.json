@@ -23162,14 +23162,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23193,6 +23185,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -70552,7 +70552,7 @@
     "affiches"
    ]
   },
-  "semaine": 49,
+  "semaine": 50,
   "webhook": "",
   "objectif": 375000,
   "salPoste": {
@@ -70759,7 +70759,7 @@
   "capBidons": 50,
   "salonContrats": "1328076154586009660",
   "postesV4": 1,
-  "semaineDebut": "2026-11-30",
+  "semaineDebut": "2026-12-07",
   "salonRappelRH": "1288994620918861866",
   "salonRappelDirection": "1479199890855825551",
   "theme": "",
@@ -70773,18 +70773,18 @@
    "params": ""
   },
   "prodComDiffere": {
-   "vendus": 4900,
-   "sem": 47
+   "vendus": 3409,
+   "sem": 48
   }
  },
- "_cid": "t8mh2i1satn",
- "_maj": 1796661560939,
- "_rev": "j7sejalpxl-mxdhxlvh",
+ "_cid": "fi6f97o1cr5",
+ "_maj": 1796661640280,
+ "_rev": "a5vp9r9bmq-mxdhyfbt",
  "_majSec": {
   "fer": 1796594004933,
   "fact": 1796500812183,
   "users": 1796661381179,
-  "weeks": 1796559188891,
+  "weeks": 1796601727561,
   "sheets": 1796661395838,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
@@ -70792,17 +70792,17 @@
   "pending": 1796408983490,
   "prodDer": 1796595149066,
   "runners": 1796661381076,
-  "absences": 1796559188892,
+  "absences": 1796600944653,
   "imported": 1796408983490,
-  "settings": 1796566148966,
-  "closeUndo": 1796559188893,
-  "quotasCom": 1796559188893,
+  "settings": 1796601727561,
+  "closeUndo": 1796601727561,
+  "quotasCom": 1796601727561,
   "bilanExtra": 1796408983490,
   "bilanForce": 1796408983490,
   "primesExtra": 1796408983490,
-  "quotasComHist": 1796559188893,
+  "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796661560939,
+  "_tables": 1796661640280,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -70817,7 +70817,7 @@
   "_signeVus": 1796655165969,
   "sanctions": 1796650349781,
   "_sancFix1": 1796408983490,
-  "historique": 1796559188893,
+  "historique": 1796601727561,
   "_evtFix1": 1796408983490,
   "_stkFix1": 1796408983490,
   "stocks": 1796408983490,
@@ -73369,8 +73369,8 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-07T16:40:08.957Z",
-  "semaine": 49,
+  "maj": "2026-12-07T16:40:47.129Z",
+  "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
@@ -88499,11 +88499,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -88672,6 +88667,11 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
  },
  "_app": "C-156"
 }
