@@ -70819,8 +70819,8 @@
    "sem": 48
   }
  },
- "_cid": "fi6f97o1cr5",
- "_maj": 1796665316743,
+ "_cid": "bot",
+ "_maj": 1796665376727,
  "_rev": "hoychy3xt24-mxdk5du4",
  "_majSec": {
   "fer": 1796594004933,
@@ -70844,7 +70844,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796665265935,
+  "_tables": 1796665376727,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -86161,6 +86161,12 @@
    ],
    "salons": [
     {
+     "id": "1579482225450291241",
+     "nom": "ticket-0508",
+     "cat": "",
+     "ok": true
+    },
+    {
      "id": "1319014926236516407",
      "nom": "🟢・rc-support",
      "cat": "╭─ ⚙️ Modération⚙️─╮",
@@ -86349,31 +86355,19 @@
     {
      "id": "1497628901189357729",
      "nom": "𝖱𝖢-𝖤𝗆𝗆𝖺-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
-     "cat": "╭─ 🎫 TICK",
-     "ok": true
-    },
-    {
-     "id": "1492998331503345885",
-     "nom": "📢・annonces-commercial",
-     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
-     "ok": true
-    },
-    {
-     "id": "1560326938084647004",
-     "nom": "𝖱𝖧-𝖬𝖺𝗋𝖼𝗈-𝖡𝖾𝗅𝗅𝗂𝗇𝗂",
-     "cat": "╭─ 🎫 TICK",
-     "ok": true
-    },
-    {
-     "id": "1328076154586009660",
-     "nom": "💬・discussion-commercial",
-     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
     {
      "id": "1578424373390475264",
      "nom": "𝖱𝖧-dario-cruz",
-     "cat": "╭─ 🎫 TICK",
+     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1560326938084647004",
+     "nom": "𝖱𝖧-𝖬𝖺𝗋𝖼𝗈-𝖡𝖾𝗅𝗅𝗂𝗇𝗂",
+     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
     {
@@ -86383,15 +86377,69 @@
      "ok": true
     },
     {
+     "id": "1481669538050216019",
+     "nom": "𝖢-𝖫𝖺𝗎𝗋𝖾𝗇𝗍-𝖱𝗈𝗊𝗎𝖾𝗅",
+     "cat": "╭─ 🎫 TICK",
+     "ok": true
+    },
+    {
+     "id": "1406342840002547814",
+     "nom": "𝖢-𝖶𝗂𝗅𝗅𝗂𝖺𝗆-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
+     "cat": "╭─ 🎫 TICK",
+     "ok": true
+    },
+    {
+     "id": "1481653298711892038",
+     "nom": "𝖢𝖯-𝖣𝗂𝖾𝗀𝗈-𝖧𝖾𝗋𝗋𝖾𝗋𝖺",
+     "cat": "╭─ 🎫 TICK",
+     "ok": true
+    },
+    {
+     "id": "1488562652048396359",
+     "nom": "𝖢𝖯-𝖳𝗒𝗅𝖾𝗋-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
+     "cat": "╭─ 🎫 TICK",
+     "ok": true
+    },
+    {
+     "id": "1566548583413580016",
+     "nom": "recompense-tombola-biens-immo",
+     "cat": "╭─ 🎫 TICK",
+     "ok": true
+    },
+    {
+     "id": "1576299976584204380",
+     "nom": "ticket-0504",
+     "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1577055686632935464",
+     "nom": "ticket-0505",
+     "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1492998331503345885",
+     "nom": "📢・annonces-commercial",
+     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+     "ok": true
+    },
+    {
+     "id": "1328076154586009660",
+     "nom": "💬・discussion-commercial",
+     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+     "ok": true
+    },
+    {
      "id": "1577058771107323994",
      "nom": "demarchage-🥰",
      "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
      "ok": true
     },
     {
-     "id": "1561651018855612466",
-     "nom": "📋notes-marco",
-     "cat": "╭─ 👔 RESSOURCES HUMAINES 👔─╮",
+     "id": "1550847130195722361",
+     "nom": "👔・resp-commercial",
+     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
      "ok": true
     },
     {
@@ -86401,21 +86449,9 @@
      "ok": true
     },
     {
-     "id": "1570116588298838078",
-     "nom": "⚠️・listing-avertissements",
-     "cat": "╭─ 👔 RESSOURCES HUMAINES 👔─╮",
-     "ok": true
-    },
-    {
      "id": "1472963473595043900",
      "nom": "🧰✅・harmony’s",
      "cat": "╭─ 🔧 CLIENTS ・ GARAGES🔧 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1577303802955038832",
-     "nom": "🔵-ayrton-hilton",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -86425,21 +86461,9 @@
      "ok": true
     },
     {
-     "id": "1570171196559982723",
-     "nom": "🟢-bob-yara",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1366733111429435432",
      "nom": "🧰・cayo-garage",
      "cat": "╭─ 🔧 CLIENTS ・ GARAGES🔧 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1569330105363472424",
-     "nom": "🟢-costa-santa",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86449,21 +86473,9 @@
      "ok": true
     },
     {
-     "id": "1576289720617672946",
-     "nom": "🟢-dagobert-michel",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1260767439160086579",
      "nom": "🧰・bennys",
      "cat": "╭─ 🔧 CLIENTS ・ GARAGES🔧 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1578013541561008178",
-     "nom": "🔴-daryl-jenckin",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
      "ok": true
     },
     {
@@ -86473,21 +86485,9 @@
      "ok": true
     },
     {
-     "id": "1573702537448652870",
-     "nom": "🟢-daven-parker",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1434924330344775720",
      "nom": "🍸✅・the-hen-house",
      "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
-     "ok": true
-    },
-    {
-     "id": "1576228451327811694",
-     "nom": "🟢-doze-yassine",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86497,21 +86497,9 @@
      "ok": true
     },
     {
-     "id": "1571511715064057927",
-     "nom": "🟢-draness-louhany",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1248694556833353799",
      "nom": "🍸✅・grapeseed-pub",
      "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
-     "ok": true
-    },
-    {
-     "id": "1547680374706933861",
-     "nom": "🟢-drew-miller",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86521,21 +86509,9 @@
      "ok": true
     },
     {
-     "id": "1570378128159940619",
-     "nom": "🟢-dwayne-garcia",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1475452582146084924",
      "nom": "🍸・burning-bush",
      "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
-     "ok": true
-    },
-    {
-     "id": "1571986398884536522",
-     "nom": "🟢-ewan-rockefeller",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86545,21 +86521,9 @@
      "ok": true
     },
     {
-     "id": "1575955484026994721",
-     "nom": "🟢-ezio-balotely",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1433191707477938428",
      "nom": "🍸・unicorn",
      "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
-     "ok": true
-    },
-    {
-     "id": "1574455043120300213",
-     "nom": "🟢-flavio-bellini",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86569,21 +86533,9 @@
      "ok": true
     },
     {
-     "id": "1570172570823688303",
-     "nom": "🟢-herve-jeanbenoit",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1323350990849835069",
      "nom": "🍔・hornys",
      "cat": "╭─ 🍔 CLIENTS ・ FAST-FOODS 🍔 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1575598039899447391",
-     "nom": "🔵-idriss-corleone",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -86593,21 +86545,9 @@
      "ok": true
     },
     {
-     "id": "1576955849027493952",
-     "nom": "🟢-isaac-reed",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1488975936589398066",
      "nom": "🍕・la-linterna",
      "cat": "╭─ 🍔 CLIENTS ・ FAST-FOODS 🍔 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1577076535444115626",
-     "nom": "🟢-jean-legrand",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86617,21 +86557,9 @@
      "ok": true
     },
     {
-     "id": "1572388552006836245",
-     "nom": "🟢-jerome-johns",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1438646280372097145",
      "nom": "🍝・casa-del-gusto",
      "cat": "╭─ 🍔 CLIENTS ・ FAST-FOODS 🍔 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1577077436137603154",
-     "nom": "🟢-jhon-rousco",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86641,21 +86569,9 @@
      "ok": true
     },
     {
-     "id": "1570173474821902396",
-     "nom": "🟢-joe-lopez",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1247271293317812264",
      "nom": "🏬✅・ltd-strawberry",
      "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
-     "ok": true
-    },
-    {
-     "id": "1563217043753271369",
-     "nom": "🟢-john-alvarez",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86665,21 +86581,9 @@
      "ok": true
     },
     {
-     "id": "1575953731533545684",
-     "nom": "🔴-john-doe",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
      "id": "1439681391733248120",
      "nom": "🏬✅・ltd-paleto",
      "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
-     "ok": true
-    },
-    {
-     "id": "1575953217714389134",
-     "nom": "🔴-junior-carter",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
      "ok": true
     },
     {
@@ -86689,33 +86593,15 @@
      "ok": true
     },
     {
-     "id": "1574487182163316828",
-     "nom": "🟢-lia-cruz",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1248767211045257348",
      "nom": "🏬✅ltd-groove-street",
      "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
      "ok": true
     },
     {
-     "id": "1567307152811622571",
-     "nom": "🟢-lyna-jones-entretien",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1546176185254547617",
      "nom": "🏬・fish-and-grill",
      "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
-     "ok": true
-    },
-    {
-     "id": "1562953382962929714",
-     "nom": "🟢-malcom-browns",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86731,21 +86617,9 @@
      "ok": true
     },
     {
-     "id": "1550508712437883000",
-     "nom": "🟢-marcus-vance",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1463297199738978532",
      "nom": "🏬・ltd-sandy-shores",
      "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
-     "ok": true
-    },
-    {
-     "id": "1577791467248680983",
-     "nom": "🟢-marshall-crowford",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86755,21 +86629,9 @@
      "ok": true
     },
     {
-     "id": "1571981782675361922",
-     "nom": "🟢-matteo-rockefeller",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1248329877891846145",
      "nom": "🍇・vignoble",
      "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
-     "ok": true
-    },
-    {
-     "id": "1569370504320786597",
-     "nom": "🟢-maya-haddad",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86779,21 +86641,9 @@
      "ok": true
     },
     {
-     "id": "1571520818163351753",
-     "nom": "🟢-mia-sanchez",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1309552364042326077",
      "nom": "📦✅・post-op",
      "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
-     "ok": true
-    },
-    {
-     "id": "1570793901214793789",
-     "nom": "🟢-nass-toofast",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86803,21 +86653,9 @@
      "ok": true
     },
     {
-     "id": "1576725519280378066",
-     "nom": "🔵-nolan-boulard",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
-     "ok": true
-    },
-    {
      "id": "1489561553685581946",
      "nom": "☢️✅・brat-industry",
      "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
-     "ok": true
-    },
-    {
-     "id": "1576955649273630820",
-     "nom": "🔴-ofelia-arlequin",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
      "ok": true
     },
     {
@@ -86827,21 +86665,9 @@
      "ok": true
     },
     {
-     "id": "1569738790212337804",
-     "nom": "🟢-otto-jimminez",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1411321153863159818",
      "nom": "🧑‍🌾・ferme-paleto",
      "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
-     "ok": true
-    },
-    {
-     "id": "1576329989488517222",
-     "nom": "🔴-pablito-reyes",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
      "ok": true
     },
     {
@@ -86851,21 +86677,9 @@
      "ok": true
     },
     {
-     "id": "1562923559486226522",
-     "nom": "🟢-pedro-alonzo",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1440372256298635384",
      "nom": "🐺✅・loup-blanc-pressing",
      "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
-     "ok": true
-    },
-    {
-     "id": "1562115830727053333",
-     "nom": "🟢-ramaoui-idhir",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86875,21 +86689,9 @@
      "ok": true
     },
     {
-     "id": "1578054034969862194",
-     "nom": "🟢-ricardo-lambo",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1318897305964777553",
      "nom": "🧑‍🌾・ferme-cayo",
      "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
-     "ok": true
-    },
-    {
-     "id": "1576007032991916195",
-     "nom": "🟢-santiago-morales",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86899,21 +86701,9 @@
      "ok": true
     },
     {
-     "id": "1571614444386001017",
-     "nom": "🟢-straviski-vorkuta",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1252503214939439206",
      "nom": "🍦・bean-ice-cream",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1576725938941464786",
-     "nom": "🟢-sylvain-ducon",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86923,21 +86713,9 @@
      "ok": true
     },
     {
-     "id": "1576004739437432862",
-     "nom": "🟢-twin-mayer",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1482451614336815114",
      "nom": "📽️✅・rockford-records",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1567161569815699517",
-     "nom": "🟢-vincent-vega",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86947,21 +86725,9 @@
      "ok": true
     },
     {
-     "id": "1576225714544312520",
-     "nom": "🟢-yann-rosario",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
      "id": "1486464514932215899",
      "nom": "👮・gruppe-sechs",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1569421782841294929",
-     "nom": "🟢-zoran-kross",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -86971,21 +86737,9 @@
      "ok": true
     },
     {
-     "id": "1578395451168653484",
-     "nom": "🔵-carter-collins",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
-     "ok": true
-    },
-    {
      "id": "1539686109154508923",
      "nom": "🎰・ls-event",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1574833342333853787",
-     "nom": "🔵-billy-badav",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -86995,21 +86749,9 @@
      "ok": true
     },
     {
-     "id": "1574700716818440282",
-     "nom": "🔵-damien-mienda",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
-     "ok": true
-    },
-    {
      "id": "1471876851789201490",
      "nom": "🖌️・nyrex-creative",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1494673061679595640",
-     "nom": "🔵-helena-rhosé",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -87019,21 +86761,9 @@
      "ok": true
     },
     {
-     "id": "1574345860777640007",
-     "nom": "🔵-iriselia-vayne",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
-     "ok": true
-    },
-    {
      "id": "1537836051131932683",
      "nom": "🏳️・ambassade-de-cayo",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1573707203884486756",
-     "nom": "🔵-jalil-eden",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -87043,21 +86773,9 @@
      "ok": true
     },
     {
-     "id": "1568219284667105402",
-     "nom": "🔵-kader-benali",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
-     "ok": true
-    },
-    {
      "id": "1475414519995175012",
      "nom": "🖌️・atelier-komori",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1567631366823223526",
-     "nom": "🔵-maxime-smith",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -87067,21 +86785,9 @@
      "ok": true
     },
     {
-     "id": "1574463809442287743",
-     "nom": "🔵-soules-clara",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
-     "ok": true
-    },
-    {
      "id": "1254806597612343358",
      "nom": "🔥・lsfd",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1551358301311074378",
-     "nom": "🔵-yannn-zigzag",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
      "ok": true
     },
     {
@@ -87097,21 +86803,9 @@
      "ok": true
     },
     {
-     "id": "1565442398950260806",
-     "nom": "🟠-tyrese-jackson",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS CONFIRMÉS ─╮",
-     "ok": true
-    },
-    {
      "id": "1301574434754269194",
      "nom": "🥑・ls-avocat",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-     "ok": true
-    },
-    {
-     "id": "1570594683674038273",
-     "nom": "🔴-booskap-ba",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
      "ok": true
     },
     {
@@ -87121,45 +86815,15 @@
      "ok": true
     },
     {
-     "id": "1564560343223640076",
-     "nom": "🔴-bryan-storm",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1572597873051177060",
-     "nom": "🔴-darian-nguyen-entretien",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1565508482336293015",
-     "nom": "🔴-fred-berthier",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
      "id": "1578758807683727380",
      "nom": "🧑‍🧑‍🧒‍🧒・nordhaven",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
     {
-     "id": "1570086354400968867",
-     "nom": "🔴-gerard-smith",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
      "id": "1575125675960959116",
      "nom": "👨‍👩‍👧‍👦✅・famille-komora",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1564328515334176788",
-     "nom": "🔴-jack-berthier",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
      "ok": true
     },
     {
@@ -87175,18 +86839,6 @@
      "ok": true
     },
     {
-     "id": "1565354733999235122",
-     "nom": "🔴-jason-palmer",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1565113204227571842",
-     "nom": "🔴-jeff-beaumont",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
      "id": "1570246420907298859",
      "nom": "👨‍👩‍👧‍👦✅・white-hacker",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
@@ -87199,20 +86851,14 @@
      "ok": true
     },
     {
-     "id": "1571847935774171166",
-     "nom": "🔴-lorenzo-rojas",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1564340595756105833",
-     "nom": "🔴-luc-rouza",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
      "id": "1570670060173922524",
      "nom": "👨‍👩‍👧‍👦✅・fenice",
+     "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
+     "ok": true
+    },
+    {
+     "id": "1554046897298214943",
+     "nom": "👨‍👩‍👧‍👦✅・wintoria",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
@@ -87223,68 +86869,20 @@
      "ok": true
     },
     {
-     "id": "1572009620547965079",
-     "nom": "🔴-marius-caplant",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1569792781717610568",
-     "nom": "🧑‍🧑‍🧒‍🧒✅・sameblood",
-     "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1574520727380566117",
-     "nom": "🔴-max-bennett",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1455735836950790164",
-     "nom": "👨‍👩‍👧‍👦✅・les-ricains",
-     "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1553114496086839428",
-     "nom": "🔴-ryan-brooks",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
      "id": "1558197407039356989",
      "nom": "👨‍👩‍👧‍👦✅・maja-13",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
     {
-     "id": "1481669538050216019",
-     "nom": "𝖢-𝖫𝖺𝗎𝗋𝖾𝗇𝗍-𝖱𝗈𝗊𝗎𝖾𝗅",
-     "cat": "╭─ 🎫 TICK",
-     "ok": true
-    },
-    {
-     "id": "1554046897298214943",
-     "nom": "👨‍👩‍👧‍👦✅・wintoria",
+     "id": "1512149037329944666",
+     "nom": "👨‍👩‍👧‍👦✅・strada-nostra",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
     {
-     "id": "1574168448978649250",
-     "nom": "🔴-victor-white",
-     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
-     "ok": true
-    },
-    {
-     "id": "1406342840002547814",
-     "nom": "𝖢-𝖶𝗂𝗅𝗅𝗂𝖺𝗆-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
-     "cat": "╭─ 🎫 TICK",
-     "ok": true
-    },
-    {
-     "id": "1512149037329944666",
-     "nom": "👨‍👩‍👧‍👦✅・strada-nostra",
+     "id": "1569792781717610568",
+     "nom": "🧑‍🧑‍🧒‍🧒✅・sameblood",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
@@ -87295,15 +86893,15 @@
      "ok": true
     },
     {
-     "id": "1549522426730254336",
-     "nom": "🧑‍🧑‍🧒‍🧒✅・gaïa-lavyrinthos",
+     "id": "1455735836950790164",
+     "nom": "👨‍👩‍👧‍👦✅・les-ricains",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
     {
-     "id": "1481653298711892038",
-     "nom": "𝖢𝖯-𝖣𝗂𝖾𝗀𝗈-𝖧𝖾𝗋𝗋𝖾𝗋𝖺",
-     "cat": "╭─ 🎫 TICK",
+     "id": "1549522426730254336",
+     "nom": "🧑‍🧑‍🧒‍🧒✅・gaïa-lavyrinthos",
+     "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
     {
@@ -87313,21 +86911,9 @@
      "ok": true
     },
     {
-     "id": "1488562652048396359",
-     "nom": "𝖢𝖯-𝖳𝗒𝗅𝖾𝗋-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
-     "cat": "╭─ 🎫 TICK",
-     "ok": true
-    },
-    {
      "id": "1478840758030045335",
      "nom": "👨‍👩‍👧‍👦✅・famille-krueger",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1566548583413580016",
-     "nom": "recompense-tombola-biens-immo",
-     "cat": "╭─ 🎫 TICK",
      "ok": true
     },
     {
@@ -87343,33 +86929,9 @@
      "ok": true
     },
     {
-     "id": "1576299976584204380",
-     "nom": "ticket-0504",
-     "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1245400913066066097",
-     "nom": "logs-prise-de-service",
-     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
-     "ok": true
-    },
-    {
      "id": "1548076416405610519",
      "nom": "🧑‍🧑‍🧒‍🧒✅・fyfty-boys",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1577055686632935464",
-     "nom": "ticket-0505",
-     "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1245400913473179731",
-     "nom": "logs-recrutement",
-     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
      "ok": true
     },
     {
@@ -87412,12 +86974,6 @@
      "id": "1503725116876394646",
      "nom": "👨‍👩‍👧‍👦✅・klan-zambolie",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1550847130195722361",
-     "nom": "👔・resp-commercial",
-     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
      "ok": true
     },
     {
@@ -87472,6 +87028,534 @@
      "id": "1548136265998667876",
      "nom": "👨‍👩‍👧‍👦✅・silver-luna",
      "cat": "╭─ 📜 CLIENTS ・ FAMILLES SOUS CONTRAT  📜 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1561651018855612466",
+     "nom": "📋notes-marco",
+     "cat": "╭─ 👔 RESSOURCES HUMAINES 👔─╮",
+     "ok": true
+    },
+    {
+     "id": "1570116588298838078",
+     "nom": "⚠️・listing-avertissements",
+     "cat": "╭─ 👔 RESSOURCES HUMAINES 👔─╮",
+     "ok": true
+    },
+    {
+     "id": "1579272150270091374",
+     "nom": "refuse-zepeck-alkanto",
+     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579275193417736342",
+     "nom": "refuse-ilyes-bissap",
+     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579278689718378567",
+     "nom": "marlone-shalby-entretien",
+     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579279398140514324",
+     "nom": "nordine-shalby-entretien",
+     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579478396004466688",
+     "nom": "larry-biggs-attente-info",
+     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570171196559982723",
+     "nom": "🟢-bob-yara",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1569330105363472424",
+     "nom": "🟢-costa-santa",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576289720617672946",
+     "nom": "🟢-dagobert-michel",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1573702537448652870",
+     "nom": "🟢-daven-parker",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576228451327811694",
+     "nom": "🟢-doze-yassine",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1571511715064057927",
+     "nom": "🟢-draness-louhany",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1547680374706933861",
+     "nom": "🟢-drew-miller",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570378128159940619",
+     "nom": "🟢-dwayne-garcia",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1571986398884536522",
+     "nom": "🟢-ewan-rockefeller",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1575955484026994721",
+     "nom": "🟢-ezio-balotely",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574455043120300213",
+     "nom": "🟢-flavio-bellini",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570172570823688303",
+     "nom": "🟢-herve-jeanbenoit",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576955849027493952",
+     "nom": "🟢-isaac-reed",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1577076535444115626",
+     "nom": "🟢-jean-legrand",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1572388552006836245",
+     "nom": "🟢-jerome-johns",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1577077436137603154",
+     "nom": "🟢-jhon-rousco",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570173474821902396",
+     "nom": "🟢-joe-lopez",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1563217043753271369",
+     "nom": "🟢-john-alvarez",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574487182163316828",
+     "nom": "🟢-lia-cruz",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1567307152811622571",
+     "nom": "🟢-lyna-jones-entretien",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1562953382962929714",
+     "nom": "🟢-malcom-browns",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1550508712437883000",
+     "nom": "🟢-marcus-vance",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1577791467248680983",
+     "nom": "🟢-marshall-crowford",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1571981782675361922",
+     "nom": "🟢-matteo-rockefeller",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1569370504320786597",
+     "nom": "🟢-maya-haddad",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1571520818163351753",
+     "nom": "🟢-mia-sanchez",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570793901214793789",
+     "nom": "🟢-nass-toofast",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1569738790212337804",
+     "nom": "🟢-otto-jimminez",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1562923559486226522",
+     "nom": "🟢-pedro-alonzo",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1562115830727053333",
+     "nom": "🟢-ramaoui-idhir",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578054034969862194",
+     "nom": "🟢-ricardo-lambo",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576007032991916195",
+     "nom": "🟢-santiago-morales",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1571614444386001017",
+     "nom": "🟢-straviski-vorkuta",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576725938941464786",
+     "nom": "🟢-sylvain-ducon",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576004739437432862",
+     "nom": "🟢-twin-mayer",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1567161569815699517",
+     "nom": "🟢-vincent-vega",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576225714544312520",
+     "nom": "🟢-yann-rosario",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1569421782841294929",
+     "nom": "🟢-zoran-kross",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578518869847441468",
+     "nom": "michel-midwood",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578552948638748834",
+     "nom": "anton-draven",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578959158202601492",
+     "nom": "damone-raven",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579275638282657823",
+     "nom": "yanis-hamadi",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579497376647745690",
+     "nom": "🟢-ethan-olivia-entretien",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578947337152106537",
+     "nom": "🟢-sam-berton-entretien",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579227917987094648",
+     "nom": "hugo-dumont",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1579237693945159783",
+     "nom": "fabrice-dumont",
+     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1577303802955038832",
+     "nom": "🔵-ayrton-hilton",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1575598039899447391",
+     "nom": "🔵-idriss-corleone",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576725519280378066",
+     "nom": "🔵-nolan-boulard",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578395451168653484",
+     "nom": "🔵-carter-collins",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574833342333853787",
+     "nom": "🔵-billy-badav",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574700716818440282",
+     "nom": "🔵-damien-mienda",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1494673061679595640",
+     "nom": "🔵-helena-rhosé",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574345860777640007",
+     "nom": "🔵-iriselia-vayne",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1573707203884486756",
+     "nom": "🔵-jalil-eden",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1568219284667105402",
+     "nom": "🔵-kader-benali",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1567631366823223526",
+     "nom": "🔵-maxime-smith",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574463809442287743",
+     "nom": "🔵-soules-clara",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1551358301311074378",
+     "nom": "🔵-yannn-zigzag",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1565442398950260806",
+     "nom": "🟠-tyrese-jackson",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS CONFIRMÉS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1578013541561008178",
+     "nom": "🔴-daryl-jenckin",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1575953731533545684",
+     "nom": "🔴-john-doe",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1575953217714389134",
+     "nom": "🔴-junior-carter",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576955649273630820",
+     "nom": "🔴-ofelia-arlequin",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1576329989488517222",
+     "nom": "🔴-pablito-reyes",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570594683674038273",
+     "nom": "🔴-booskap-ba",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1564560343223640076",
+     "nom": "🔴-bryan-storm",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1572597873051177060",
+     "nom": "🔴-darian-nguyen-entretien",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1565508482336293015",
+     "nom": "🔴-fred-berthier",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1570086354400968867",
+     "nom": "🔴-gerard-smith",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1564328515334176788",
+     "nom": "🔴-jack-berthier",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1565354733999235122",
+     "nom": "🔴-jason-palmer",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1565113204227571842",
+     "nom": "🔴-jeff-beaumont",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1571847935774171166",
+     "nom": "🔴-lorenzo-rojas",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1564340595756105833",
+     "nom": "🔴-luc-rouza",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1572009620547965079",
+     "nom": "🔴-marius-caplant",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574520727380566117",
+     "nom": "🔴-max-bennett",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1553114496086839428",
+     "nom": "🔴-ryan-brooks",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1574168448978649250",
+     "nom": "🔴-victor-white",
+     "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
+     "ok": true
+    },
+    {
+     "id": "1245400913066066097",
+     "nom": "logs-prise-de-service",
+     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
+     "ok": true
+    },
+    {
+     "id": "1245400913473179731",
+     "nom": "logs-recrutement",
+     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
      "ok": true
     },
     {
@@ -87532,90 +87616,6 @@
      "id": "1288981818389041195",
      "nom": "logs-coffre-entrepôt",
      "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
-     "ok": true
-    },
-    {
-     "id": "1578518869847441468",
-     "nom": "michel-midwood",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
-     "id": "1578552948638748834",
-     "nom": "anton-draven",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
-     "id": "1578947337152106537",
-     "nom": "🟢-sam-berton-entretien",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1578959158202601492",
-     "nom": "damone-raven",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579227917987094648",
-     "nom": "hugo-dumont",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579237693945159783",
-     "nom": "fabrice-dumont",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES 2 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579272150270091374",
-     "nom": "refuse-zepeck-alkanto",
-     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579275193417736342",
-     "nom": "refuse-ilyes-bissap",
-     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579275638282657823",
-     "nom": "yanis-hamadi",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579278689718378567",
-     "nom": "marlone-shalby-entretien",
-     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579279398140514324",
-     "nom": "nordine-shalby-entretien",
-     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579478396004466688",
-     "nom": "larry-biggs-attente-info",
-     "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-     "ok": true
-    },
-    {
-     "id": "1579482225450291241",
-     "nom": "ticket-0508",
-     "cat": "",
-     "ok": true
-    },
-    {
-     "id": "1579497376647745690",
-     "nom": "ethan-olivia",
-     "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
      "ok": true
     },
     {
@@ -88013,7 +88013,7 @@
      "nom": "─── AUTRES ───"
     }
    ],
-   "maj": 1796665290
+   "maj": 1796665376
   }
  },
  "reunions": [],
