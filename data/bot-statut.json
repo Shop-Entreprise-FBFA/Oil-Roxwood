@@ -1,11 +1,11 @@
 {
- "t": "2026-12-07T12:41:11+00:00",
+ "t": "2026-12-07T12:56:13+00:00",
  "en_ligne": true,
  "version_cfg": 1,
- "latence_ms": 108,
- "uptime_s": 85709,
+ "latence_ms": 104,
+ "uptime_s": 86611,
  "serveur": "Oil Roxwood | FlashbackFA",
- "membres": 1683,
+ "membres": 1684,
  "cogs": [
   "AbsencesCog",
   "AideCog",
@@ -59,10 +59,14 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 10,
+ "cmds24h": 16,
  "top_cmds": [
   [
    "mes-stats",
+   6
+  ],
+  [
+   "candidature",
    5
   ],
   [
@@ -82,8 +86,29 @@
    1
   ]
  ],
- "erreurs24h": 0,
- "erreurs": [],
+ "erreurs24h": 5,
+ "erreurs": [
+  {
+   "t": 1796647485421,
+   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
+  },
+  {
+   "t": 1796647495040,
+   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
+  },
+  {
+   "t": 1796647522282,
+   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
+  },
+  {
+   "t": 1796647911506,
+   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
+  },
+  {
+   "t": 1796647960529,
+   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
+  }
+ ],
  "commandes": [
   {
    "nom": "add",
@@ -2434,6 +2459,12 @@
    "id": "1579296056590729300",
    "nom": "___hidden___",
    "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1579478396004466688",
+   "nom": "ticket-5615",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
  ],
