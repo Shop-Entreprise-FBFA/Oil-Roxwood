@@ -23162,14 +23162,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23193,6 +23185,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -23689,10 +23689,10 @@
     "1575858337801830553": "ign"
    }
   },
-  "v": 2,
-  "maj": 1796658808318,
-  "par": "Stella Collins",
-  "maintenance": true,
+  "v": 3,
+  "maj": 1796662742917,
+  "par": "Diego Herrera",
+  "maintenance": false,
   "actions": [],
   "retours": [
    {
@@ -23758,6 +23758,35 @@
       }
      },
      "maintenance": true
+    }
+   },
+   {
+    "v": 3,
+    "t": 1796662742917,
+    "par": "Diego Herrera",
+    "n": 1,
+    "ch": [
+     "maintenance"
+    ],
+    "snap": {
+     "msglog": {
+      "marques": {
+       "1575998060490789045": "ign",
+       "1575998001669865683": "ign",
+       "1575990532549644391": "ign",
+       "1575978249513865309": "ign",
+       "1575971605576814845": "ign",
+       "1575961029173841943": "ign",
+       "1576006724337274911": "ign",
+       "1575986403282784349": "ign",
+       "1575975954734645502": "ign",
+       "1575959344246165760": "ign",
+       "1575945142362308888": "ign",
+       "1575923262326579361": "ign",
+       "1575858337801830553": "ign"
+      }
+     },
+     "maintenance": false
     }
    }
   ]
@@ -70777,9 +70806,9 @@
    "sem": 48
   }
  },
- "_cid": "t8mh2i1satn",
- "_maj": 1796662730798,
- "_rev": "7dnzt2aex4w-mxdilqjo",
+ "_cid": "fi6f97o1cr5",
+ "_maj": 1796662740949,
+ "_rev": "gwmvfrn6up-mxdilxof",
  "_majSec": {
   "fer": 1796594004933,
   "fact": 1796500812183,
@@ -70788,7 +70817,7 @@
   "sheets": 1796661395838,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796661381179,
+  "journal": 1796662740949,
   "pending": 1796408983490,
   "prodDer": 1796595149066,
   "runners": 1796661381076,
@@ -70802,7 +70831,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796662730798,
+  "_tables": 1796662740949,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -70821,7 +70850,7 @@
   "_evtFix1": 1796408983490,
   "_stkFix1": 1796408983490,
   "stocks": 1796408983490,
-  "botcfg": 1796658816203,
+  "botcfg": 1796662740949,
   "_botFix1": 1796408983490,
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
@@ -70830,6 +70859,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796662742917,
+   "u": "Diego Herrera",
+   "a": "Gestion du bot : version 3 enregistrée (1 réglage(s))"
+  },
   {
    "t": 1796661381117,
    "u": "Emma Collins-rodriguez",
@@ -72324,11 +72358,6 @@
    "t": 1795870692865,
    "u": "Stella Collins",
    "a": "Facture reçue archivée : umami — 50 000 $"
-  },
-  {
-   "t": 1795870626073,
-   "u": "Stella Collins",
-   "a": "Facture reçue archivée : sandy repairs — 25 000 $"
   }
  ],
  "prodDer": {
@@ -73369,7 +73398,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-07T16:58:54.756Z",
+  "maj": "2026-12-07T16:59:03.999Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88505,11 +88534,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -88678,6 +88702,11 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
  },
  "_app": "C-156"
 }
