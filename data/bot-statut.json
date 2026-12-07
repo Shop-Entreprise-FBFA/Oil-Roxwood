@@ -1,9 +1,9 @@
 {
- "t": "2026-12-07T13:41:19+00:00",
+ "t": "2026-12-07T13:56:22+00:00",
  "en_ligne": true,
  "version_cfg": 1,
- "latence_ms": 103,
- "uptime_s": 89317,
+ "latence_ms": 104,
+ "uptime_s": 90220,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1683,
  "cogs": [
@@ -59,15 +59,15 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 17,
+ "cmds24h": 16,
  "top_cmds": [
   [
    "candidature",
-   7
+   8
   ],
   [
    "mes-stats",
-   6
+   4
   ],
   [
    "info",
@@ -82,12 +82,8 @@
    1
   ]
  ],
- "erreurs24h": 7,
+ "erreurs24h": 8,
  "erreurs": [
-  {
-   "t": 1796647495040,
-   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
-  },
   {
    "t": 1796647522282,
    "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
@@ -106,6 +102,10 @@
   },
   {
    "t": 1796648963117,
+   "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
+  },
+  {
+   "t": 1796651213131,
    "txt": "/candidature : CommandInvokeError(\"Command 'candidature' raised an exception: OperationalError: database or disk is full\")"
   }
  ],
