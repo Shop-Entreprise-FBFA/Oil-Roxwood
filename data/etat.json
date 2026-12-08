@@ -71115,8 +71115,8 @@
   }
  },
  "_cid": "08dlrfs3faty",
- "_maj": 1796761151999,
- "_rev": "k9bkucjjqyk-mxf578v6",
+ "_maj": 1796761177794,
+ "_rev": "5618gkj4jy6-mxf57qog",
  "_majSec": {
   "fer": 1796756877969,
   "fact": 1796752902502,
@@ -71125,9 +71125,9 @@
   "sheets": 1796759010859,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796758758418,
+  "journal": 1796761177794,
   "pending": 1796408983490,
-  "prodDer": 1796753602904,
+  "prodDer": 1796761177794,
   "runners": 1796661381076,
   "absences": 1796756876290,
   "imported": 1796408983490,
@@ -71139,7 +71139,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796761151999,
+  "_tables": 1796761177794,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71170,6 +71170,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796761177861,
+   "u": "Emma Collins-rodriguez",
+   "a": "Produits dérivés : vente déclarée 1 × flarex à 15 000 $, 1 × sparky à 15 000 $, 1 × Octobre Rose 2K26 à 3 000 $, 1 × kokuen à 20 000 $"
+  },
   {
    "t": 1796758760182,
    "u": "Diego Herrera",
@@ -72664,11 +72669,6 @@
    "t": 1795877045708,
    "u": "Diego Herrera",
    "a": "Facture reçue archivée : SafeGuard — 300 000 $"
-  },
-  {
-   "t": 1795877027464,
-   "u": "Diego Herrera",
-   "a": "Facture reçue archivée : SafeGuard — 80 000 $"
   }
  ],
  "prodDer": {
@@ -73443,6 +73443,31 @@
     "date": "2026-12-08",
     "qui": "Emma Collins-rodriguez",
     "q": {}
+   },
+   {
+    "date": "2026-12-08",
+    "qui": "Emma Collins-rodriguez",
+    "q": {
+     "flarex": 1,
+     "sparky": 1,
+     "Octobre Rose 2K26": 1,
+     "kokuen": 1
+    },
+    "pr": {
+     "flarex": 15000,
+     "sparky": 15000,
+     "Octobre Rose 2K26": 3000,
+     "kokuen": 20000
+    },
+    "cat": {
+     "flarex": 15000,
+     "sparky": 15000,
+     "Octobre Rose 2K26": 3000,
+     "kokuen": 20000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -73774,7 +73799,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T20:19:16.002Z",
+  "maj": "2026-12-08T20:19:39.088Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
