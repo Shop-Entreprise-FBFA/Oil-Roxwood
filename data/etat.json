@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "d5yi3gvqbcr",
- "_maj": 1796738290901,
- "_rev": "7em6o85cs7-mxerla72",
+ "_maj": 1796738304966,
+ "_rev": "10y2i9btqw-mxerli5u",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -71005,7 +71005,7 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796738290901,
+  "devDraft": 1796738304966,
   "dev": 1796737829368,
   "devHist": 1796737829368
  },
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T13:58:16.286Z",
+  "maj": "2026-12-08T13:58:26.610Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88957,11 +88957,18 @@
        "formule": "[Site.Effectif]"
       },
       {
-       "id": "bmxerl0kstkjs16",
+       "id": "bmxerl0ksrgx3164",
        "type": "chiffre",
        "w": 3,
-       "titre": "Barils",
-       "formule": "[Site.Barils]"
+       "titre": "Primes",
+       "formule": "[Site.Primes]",
+       "format": "argent"
+      },
+      {
+       "id": "bmxerl0kst3bt955",
+       "type": "effectif",
+       "w": 6,
+       "titre": "Effectif par grade"
       },
       {
        "id": "bmxerl0ksesi8929",
@@ -88972,24 +88979,17 @@
        "format": "argent"
       },
       {
-       "id": "bmxerl0ksrgx3164",
+       "id": "bmxerl0kstkjs16",
        "type": "chiffre",
        "w": 3,
-       "titre": "Primes",
-       "formule": "[Site.Primes]",
-       "format": "argent"
+       "titre": "Barils",
+       "formule": "[Site.Barils]"
       },
       {
        "id": "bmxerl0kswa02511",
        "type": "classement",
        "w": 6,
        "titre": "Meilleurs runners"
-      },
-      {
-       "id": "bmxerl0kst3bt955",
-       "type": "effectif",
-       "w": 6,
-       "titre": "Effectif par grade"
       }
      ]
     }
@@ -89038,7 +89038,7 @@
    }
   },
   "essais": [],
-  "maj": 1796738288397,
+  "maj": 1796738302460,
   "par": "Diego Herrera"
  },
  "devHist": [
