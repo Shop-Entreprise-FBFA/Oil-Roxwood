@@ -14842,6 +14842,20 @@
     "quantite": 100,
     "qui": "Emma Collins-rodriguez",
     "fact": 253248
+   },
+   {
+    "date": "2026-12-08",
+    "client": "LD Organics",
+    "quantite": 100,
+    "qui": "Emma Collins-rodriguez",
+    "fact": 253249
+   },
+   {
+    "date": "2026-12-08",
+    "client": "LD Organics",
+    "quantite": 100,
+    "qui": "Laurent Roquel",
+    "fact": 253249
    }
   ],
   "collection": [
@@ -16909,7 +16923,7 @@
     "tel": "",
     "adresse": "Roxwood",
     "type": "entreprise",
-    "lastCmd": "2026-11-23",
+    "lastCmd": "2026-12-08",
     "salon": "1556904652900147243"
    },
    {
@@ -17421,8 +17435,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253249,
+  "compteur": 253250,
   "factures": [
+   {
+    "num": 253249,
+    "date": "2026-12-08",
+    "client": "LD Organics",
+    "emetteur": "Emma Collins-rodriguez, Laurent Roquel",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 200,
+      "tva": 0,
+      "pu": 180,
+      "ht": 36000,
+      "ttc": 36000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 36000,
+    "ttc": 36000,
+    "poids": 400,
+    "statut": "attente",
+    "envoi": {
+     "t": 1796751104578,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1796751105414,
+     "rapport": ""
+    }
+   },
    {
     "num": 253248,
     "date": "2026-12-08",
@@ -23289,6 +23333,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23312,14 +23364,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -71045,15 +71089,15 @@
    "sem": 48
   }
  },
- "_cid": "m0dfanz97w",
- "_maj": 1796751074886,
- "_rev": "rvsc4r1eq1j-mxez7miw",
+ "_cid": "08dlrfs3faty",
+ "_maj": 1796751104578,
+ "_rev": "bx7s7d9nghw-mxez7tg3",
  "_majSec": {
   "fer": 1796735334170,
-  "fact": 1796750486207,
+  "fact": 1796751104578,
   "users": 1796751072366,
   "weeks": 1796601727561,
-  "sheets": 1796750457576,
+  "sheets": 1796751103978,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
   "journal": 1796751072366,
@@ -71070,7 +71114,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796751074886,
+  "_tables": 1796751104548,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -73690,13 +73734,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T17:31:36.008Z",
+  "maj": "2026-12-08T17:31:44.979Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
   "objectif": 375000,
   "effectif": 84,
-  "clientsServis": 231,
+  "clientsServis": 232,
   "theme": "",
   "top3": [],
   "runners": [],
@@ -82943,6 +82987,48 @@
     "id": 1796750467752,
     "statut": "fait",
     "rapport": "Facture n°253248 postee dans le salon 1247271293317812264."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253249,
+     "salon": "1556904652900147243",
+     "reedition": false,
+     "facture": {
+      "num": 253249,
+      "date": "2026-12-08",
+      "client": "LD Organics",
+      "emetteur": "Emma Collins-rodriguez, Laurent Roquel",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 200,
+        "tva": 0,
+        "pu": 180,
+        "ht": 36000,
+        "ttc": 36000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 36000,
+      "ttc": 36000,
+      "poids": 400,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "LD Organics",
+      "rib": "",
+      "tel": "",
+      "adresse": "Roxwood",
+      "type": "entreprise",
+      "lastCmd": "2026-12-08",
+      "salon": "1556904652900147243"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1796751105414
    }
   ],
   "oilroxwood_coffres": [
