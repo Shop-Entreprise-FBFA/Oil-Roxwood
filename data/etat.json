@@ -23334,6 +23334,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -23357,14 +23365,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -71164,9 +71164,9 @@
    "sem": 48
   }
  },
- "_cid": "auufqsttg7i",
- "_maj": 1796764518737,
- "_rev": "xbllxnudm2-mxf77saw",
+ "_cid": "mf2eg7ociqf",
+ "_maj": 1796764520412,
+ "_rev": "u08y7vgkl8-mxf77i7b",
  "_majSec": {
   "fer": 1796756877969,
   "fact": 1796752902502,
@@ -71175,11 +71175,11 @@
   "sheets": 1796759010859,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796762975045,
+  "journal": 1796764520351,
   "pending": 1796408983490,
   "prodDer": 1796761177794,
   "runners": 1796661381076,
-  "absences": 1796756876290,
+  "absences": 1796764520351,
   "imported": 1796408983490,
   "settings": 1796601727561,
   "closeUndo": 1796601727561,
@@ -71189,7 +71189,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796764518737,
+  "_tables": 1796764520412,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71220,6 +71220,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796764521054,
+   "u": "William Rodriguez-Collins",
+   "a": "Absences Discord reprises : DAVEN PARKER"
+  },
   {
    "t": 1796762976862,
    "u": "Diego Herrera",
@@ -72714,11 +72719,6 @@
    "t": 1795877098461,
    "u": "Diego Herrera",
    "a": "Facture reçue archivée : SafeGuard — 80 000 $"
-  },
-  {
-   "t": 1795877084437,
-   "u": "Diego Herrera",
-   "a": "Facture reçue archivée : SafeGuard — 80 000 $"
   }
  ],
  "prodDer": {
@@ -73846,10 +73846,20 @@
    "motif": "Absente",
    "par": "Stella Collins",
    "auto": true
+  },
+  {
+   "id": 1796764523012,
+   "nom": "DAVEN PARKER",
+   "du": "2026-12-08",
+   "au": "2026-12-13",
+   "srcId": "1796764485163",
+   "motif": "malade Grippe",
+   "par": "Stella Collins",
+   "auto": true
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T21:15:40.424Z",
+  "maj": "2026-12-08T21:15:27.335Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -89196,11 +89206,11 @@
   "1793580275560"
  ],
  "_tablesSupp": [],
+ "_accFix1": true,
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "_accFix1": true,
  "evtFermes": {
   "g:1": 1796335643856,
   "g:2": 1796335647072,
