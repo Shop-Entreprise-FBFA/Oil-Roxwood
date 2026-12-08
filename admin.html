@@ -35,7 +35,7 @@ window.ROXWOOD_CFG = {
 <link rel="stylesheet" href="assets/roxwood-refonte.css?v=R-21">
 <link rel="stylesheet" href="assets/roxwood-portail.css?v=1">
 <link rel="stylesheet" href="assets/roxwood-vues.css?v=3">
-<link rel="stylesheet" href="assets/dev.css?v=2">
+<link rel="stylesheet" href="assets/dev.css?v=3">
 </head>
 <body>
 <script src="assets/roxwood-portail.js?v=1"></script>
@@ -1428,7 +1428,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-159';
+const APP_VERSION='C-160';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5744,6 +5744,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-160',d:'08/12/2026',t:'Mode DEV : cartes posées librement',items:[
+   ['✋','Placement libre','Les cartes se posent n’importe où sur l’Accueil et les pôles, et prennent la taille voulue. Sur téléphone elles restent empilées.'],
+   ['↕️','Sans bannière','Quand la grande bannière est retirée, les cartes ne collent plus à la barre du haut.']]},
  {v:'C-159',d:'08/12/2026',t:'Mode DEV : déplacer les cartes à la souris',items:[
    ['✋','Déplacer','En mode DEV, sur l’Accueil ou un pôle : « Déplacer les cartes », puis on attrape une carte et on la pose ailleurs. Son coin permet de l’agrandir.'],
    ['⬜','Case vide','Une case vide permet de laisser un espace entre deux cartes.'],
@@ -9940,7 +9943,7 @@ document.addEventListener('click',e=>{ if(e.target&&e.target.id==='syncDot'){ e.
 </script>
 <!-- MODE DEV : chargé en dernier, il enveloppe des fonctions définies plus haut -->
 <script src="assets/dev-formules.js?v=2"></script>
-<script src="assets/dev-core.js?v=3"></script>
+<script src="assets/dev-core.js?v=4"></script>
 <script src="assets/dev-pages.js?v=2"></script>
 <script src="assets/dev-editeur.js?v=3"></script>
 </body>

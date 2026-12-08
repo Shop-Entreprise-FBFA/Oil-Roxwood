@@ -203,7 +203,7 @@ function devCssTheme(t) {
   if (t.bordure && devCoul(t.bordure)) css += `#main .panel{border-color:${t.bordure}!important}`;
   if (t.particules === false) css += `#bgCanvas{display:none!important}`;
   if (t.animations === false) css += `#main *,#main *::before,#main *::after{animation:none!important;transition:none!important}`;
-  if (t.hero === false) css += `#main .hero-sec{display:none!important}`;
+  if (t.hero === false) css += `#main .hero-sec{visibility:hidden;height:26px!important;min-height:0!important;padding:0!important;margin-bottom:0!important;border:0!important;background:none!important;overflow:hidden}`;
   if (t.menuCote) css += `@media(min-width:1000px){#navTop{position:fixed;left:0;top:var(--refonte-h);bottom:0;width:190px;flex-direction:column;align-items:stretch;margin:0;padding:14px 8px;background:rgba(8,15,25,.96);border-right:1px solid rgba(255,255,255,.1);z-index:40}#navTop .nav-item{text-align:left}#main{margin-left:190px}#topbarApp .brand{flex:1}}`;
   if (t.css) css += '\n' + String(t.css).replace(/<\/?style/gi, '').replace(/@import[^;]*;?/gi, '');
   return css;
@@ -315,100 +315,134 @@ function devStyleRetouche(el, r) {
   if (+r.taille && +r.taille !== 100) el.style.zoom = Math.min(250, Math.max(40, +r.taille)) / 100;
   if (+r.largeur) { el.style.width = r.largeur + '%'; el.style.gridColumn = r.largeur >= 100 ? '1 / -1' : ''; }
 }
-/* ---------- placer, déplacer, étirer les cartes ----------
-   Tant qu'aucune carte d'un pôle n'a de taille ni de case vide, l'affichage d'origine ne change pas.
-   Sinon : grille de 60 colonnes (on peut en mettre 2, 3, 4, 5 ou 6 par ligne). Sur téléphone, tout s'empile. */
-let DEV_RANGER = false, DEV_GLISSE = null;
+/* ---------- placer les cartes ----------
+   Placement LIBRE : x et w en % de la largeur (suit la taille de l'écran), y et h en pixels.
+   Sur téléphone les cartes s'empilent, de haut en bas puis de gauche à droite.
+   (Les anciennes dispositions en grille de 60 colonnes restent affichées tant qu'on n'a rien déplacé.) */
+let DEV_RANGER = false;
 const devCleCarte = c => c.cle || c.view;
+const devLarge = () => window.innerWidth > 800;
 function devGrilleCartes() { const c = document.querySelector('#main .pole-carte, #main .dv-case-vide'); return c ? c.parentNode : null; }
+function devPoser(el, nom, v) { el.style.setProperty(nom, v, 'important'); }
+function devPlacer(el, r) {
+  devPoser(el, 'position', 'absolute'); devPoser(el, 'margin', '0'); devPoser(el, 'left', r.x + '%'); devPoser(el, 'top', r.y + 'px');
+  devPoser(el, 'width', r.w + '%'); devPoser(el, 'height', r.h + 'px'); devPoser(el, 'min-height', '0'); devPoser(el, 'overflow', 'hidden');
+}
+function devHauteurToile(g) {
+  const bas = Math.max(0, ...[...g.children].filter(x => x.style.position === 'absolute').map(x => x.offsetTop + x.offsetHeight));
+  devPoser(g, 'height', (DEV_RANGER ? Math.max(bas + 260, window.innerHeight - 180) : bas) + 'px');
+}
 function devMiseEnPage() {
   if (!DEV_HUBS[VIEW]) return;
   const g = devGrilleCartes(); if (!g || g.children.length !== DEV_RENDUES.length) return;
-  const m = CFG().menu, perso = DEV_RENDUES.some(c => c.vide || ((m.cartes || {})[devCleCarte(c)] || {}).l || ((m.cartes || {})[devCleCarte(c)] || {}).h);
-  devGrille60(g, perso);
+  const m = CFG().menu, regles = DEV_RENDUES.map(c => (m.cartes || {})[devCleCarte(c)] || {});
+  const libre = regles.some(r => r.x !== undefined);
+  const grille = !libre && DEV_RENDUES.some((c, i) => c.vide || regles[i].l || regles[i].h);
   [...g.children].forEach((el, i) => {
-    const c = DEV_RENDUES[i], r = (m.cartes || {})[devCleCarte(c)] || {};
+    const c = DEV_RENDUES[i];
     el.dataset.cle = devCleCarte(c);
     if (c.vide && !el.classList.contains('dv-case-vide')) {
       el.className = 'dv-case-vide'; el.removeAttribute('onclick'); el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('title'); el.innerHTML = '';
     }
-    if (perso) { el.style.gridColumn = 'span ' + Math.min(60, Math.max(10, +r.l || 20)); el.style.minHeight = +r.h ? r.h + 'px' : ''; }
-    if (!DEV_RANGER) return;
-    el.draggable = true;
-    if (!el.querySelector(':scope > .dv-poignee')) {
-      el.insertAdjacentHTML('beforeend', `<i class="dv-poignee" title="Étirer"></i>${c.vide ? '<button type="button" class="dv-oter" title="Retirer la case vide">✕</button>' : ''}`);
-    }
+    if (c.vide && libre) el.classList.add('dv-masque');
+  });
+  if (libre) {
+    g.classList.add('dv-libre');
+    let bas = Math.max(0, ...regles.map(r => r.x !== undefined ? r.y + r.h : 0)), colonne = 0;
+    [...g.children].forEach((el, i) => {
+      if (DEV_RENDUES[i].vide) return;
+      let r = regles[i];
+      if (r.x === undefined) { r = { x: colonne * 20, y: bas + 14, w: 19, h: 190 }; colonne = (colonne + 1) % 5; if (!colonne) bas += 204; }   // carte ajoutée depuis : en dessous
+      if (devLarge()) devPlacer(el, r);
+      else { el.style.cssText = el.style.cssText.replace(/(position|left|top|width|height|margin|overflow|min-height)\s*:[^;]+;?/g, ''); devPoser(el, 'order', String(Math.round(r.y / 40) * 1000 + Math.round(r.x))); }
+    });
+    if (devLarge()) devHauteurToile(g);
+    else { devPoser(g, 'display', 'flex'); devPoser(g, 'flex-direction', 'column'); g.style.removeProperty('height'); }
+  } else if (grille) {
+    g.classList.add('dv-cartes'); devPoser(g, 'grid-template-columns', 'repeat(60,minmax(0,1fr))');
+    [...g.children].forEach((el, i) => { el.style.gridColumn = 'span ' + Math.min(60, Math.max(10, +regles[i].l || 20)); el.style.minHeight = +regles[i].h ? regles[i].h + 'px' : ''; });
+  }
+  if (DEV_RANGER) [...g.children].forEach(el => {
+    if (!el.classList.contains('dv-case-vide') && !el.querySelector(':scope > .dv-poignee')) el.insertAdjacentHTML('beforeend', '<i class="dv-poignee" title="Étirer"></i>');
   });
 }
-/* En « style en ligne important » : le site impose ses propres colonnes (ex. 3 quand il y a 6 cartes). */
-function devGrille60(g, oui) {
-  if (!oui) return;
-  g.classList.add('dv-cartes');
-  g.style.setProperty('grid-template-columns', 'repeat(60,minmax(0,1fr))', 'important');
-}
-/* Fige les largeurs actuelles avant le premier changement, pour que rien d'autre ne bouge. */
-function devFigerCartes() {
-  const g = devGrilleCartes(), m = devBrouillon().cfg.menu; if (!g) return;
-  const large = g.clientWidth;
-  [...g.children].forEach(el => {
-    const k = el.dataset.cle; m.cartes[k] = m.cartes[k] || {};
-    if (!m.cartes[k].l) m.cartes[k].l = Math.min(60, Math.max(10, Math.round(el.offsetWidth / large * 12) * 5));
+/* Au premier geste : chaque carte garde exactement la place qu'elle a à l'écran. */
+function devLiberer(g) {
+  const m = devBrouillon().cfg.menu;
+  /* places mesurées à l'écran AVANT de quitter la grille (qui a ses propres marges) */
+  const toile = g.getBoundingClientRect();                 // même instant : le défilement peut changer ensuite
+  const avant = [...g.children].map(el => ({ el, b: el.getBoundingClientRect() }));
+  m.vides = m.vides.filter(v => v.hub !== VIEW);
+  g.classList.remove('dv-cartes'); g.classList.add('dv-libre');
+  g.style.removeProperty('grid-template-columns');
+  const o = g.getBoundingClientRect(), large = g.clientWidth;
+  avant.forEach(({ el, b }) => {
+    el.style.gridColumn = '';
+    if (el.classList.contains('dv-case-vide')) { el.classList.add('dv-masque'); return; }
+    const k = el.dataset.cle, r = m.cartes[k] = m.cartes[k] || {};
+    if (r.x === undefined) Object.assign(r, { x: +(Math.max(0, b.left - o.left) / large * 100).toFixed(2), y: Math.max(0, Math.round(b.top - toile.top)), w: +(Math.min(large, b.width) / large * 100).toFixed(2), h: Math.round(b.height) });
+    delete r.l; devPlacer(el, r);
   });
+  devHauteurToile(g);
 }
-function devOrdreCartes(cles) { const m = devBrouillon().cfg.menu; cles.forEach((k, n) => { m.cartes[k] = m.cartes[k] || {}; m.cartes[k].ordre = n; }); }
 function devRanger(oui) {
-  DEV_RANGER = oui === undefined ? !DEV_RANGER : oui;
+  const veut = oui === undefined ? !DEV_RANGER : oui;
+  if (veut && !devLarge()) return toast('✋ Le placement libre se fait sur ordinateur');
+  DEV_RANGER = veut;
   if (DEV_RANGER && DEV_PINCEAU) devPinceau();
   document.body.classList.toggle('dv-ranger', DEV_RANGER);
   if (DEV_HUBS[VIEW]) show(VIEW); else devBandeau();
-  if (DEV_RANGER) toast('✋ Attrape une carte pour la déplacer, tire son coin pour l’agrandir', 6000);
+  if (DEV_RANGER) toast('✋ Attrape une carte et pose-la où tu veux ; le carré orange change sa taille', 6000);
 }
-function devCaseVide() { devMemoriser(); devFigerCartes(); devBrouillon().cfg.menu.vides.push({ id: dUid('v'), hub: VIEW }); devToucher(true); show(VIEW); }
 function devCartesOrigine() {
   if (!confirm('Remettre les cartes de cette page comme à l’origine ?')) return;
   devMemoriser();
   const m = devBrouillon().cfg.menu;
-  DEV_RENDUES.forEach(c => { const r = m.cartes[devCleCarte(c)]; if (r) { delete r.l; delete r.h; delete r.ordre; } });
+  DEV_RENDUES.forEach(c => { const r = m.cartes[devCleCarte(c)]; if (r) ['x', 'y', 'w', 'h', 'l', 'ordre'].forEach(k => delete r[k]); });
   m.vides = m.vides.filter(x => x.hub !== VIEW);
   devToucher(true); show(VIEW);
 }
-['click', 'keydown'].forEach(type => document.addEventListener(type, e => {      // en rangement, un clic n'ouvre pas la carte
+['click', 'keydown', 'dragstart'].forEach(type => document.addEventListener(type, e => {      // en rangement, un clic n'ouvre pas la carte
   if (!DEV_RANGER || !devOn() || !e.target.closest || !e.target.closest('#main [data-cle]')) return;
   if (type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
   e.preventDefault(); e.stopPropagation();
-  const x = e.target.closest('.dv-oter');
-  if (x) { devMemoriser(); const m = devBrouillon().cfg.menu, k = x.parentNode.dataset.cle; m.vides = m.vides.filter(v => v.id !== k); delete m.cartes[k]; devToucher(true); show(VIEW); }
 }, true));
-document.addEventListener('dragstart', e => {
-  const c = DEV_RANGER && e.target.closest && e.target.closest('#main [data-cle]'); if (!c) return;
-  DEV_GLISSE = c.dataset.cle; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text', DEV_GLISSE); c.classList.add('dv-enmain');
-});
-document.addEventListener('dragover', e => { if (DEV_GLISSE && e.target.closest && e.target.closest('#main [data-cle]')) e.preventDefault(); });
-document.addEventListener('dragend', () => { DEV_GLISSE = null; document.querySelectorAll('.dv-enmain').forEach(x => x.classList.remove('dv-enmain')); });
-document.addEventListener('drop', e => {
-  const cible = DEV_GLISSE && e.target.closest && e.target.closest('#main [data-cle]'); if (!cible) return;
-  e.preventDefault();
-  const de = DEV_GLISSE; DEV_GLISSE = null;
-  const cles = [...cible.parentNode.children].map(x => x.dataset.cle), i = cles.indexOf(de), j = cles.indexOf(cible.dataset.cle);
-  if (i < 0 || j < 0 || i === j) return;
-  devMemoriser(); cles.splice(j, 0, cles.splice(i, 1)[0]); devOrdreCartes(cles); devToucher(true); show(VIEW);
-});
 document.addEventListener('pointerdown', e => {
-  const p = DEV_RANGER && e.target.closest && e.target.closest('#main [data-cle] > .dv-poignee'); if (!p) return;
-  e.preventDefault(); e.stopPropagation();
-  const el = p.parentNode, g = el.parentNode;
-  el.draggable = false;
-  devMemoriser(); devFigerCartes();
-  const m = devBrouillon().cfg.menu, k = el.dataset.cle, x0 = e.clientX, y0 = e.clientY, w0 = el.offsetWidth, h0 = el.offsetHeight, large = g.clientWidth;
-  devGrille60(g, true); [...g.children].forEach(x => { x.style.gridColumn = 'span ' + m.cartes[x.dataset.cle].l; });
+  const el = DEV_RANGER && devOn() && e.button === 0 && e.target.closest && e.target.closest('#main [data-cle]'); if (!el) return;
+  e.preventDefault();
+  const etire = !!e.target.closest('.dv-poignee'), g = el.parentNode, k = el.dataset.cle, x0 = e.clientX, y0 = e.clientY;
+  let r = null, depart = null;
   const bouge = ev => {
-    m.cartes[k].l = Math.min(60, Math.max(10, Math.round((w0 + ev.clientX - x0) / large * 12) * 5));
-    el.style.gridColumn = 'span ' + m.cartes[k].l;
-    if (Math.abs(ev.clientY - y0) > 15) { m.cartes[k].h = Math.max(120, Math.round((h0 + ev.clientY - y0) / 20) * 20); el.style.minHeight = m.cartes[k].h + 'px'; }
+    const dx = ev.clientX - x0, dy = ev.clientY - y0;
+    if (!r) {
+      if (Math.abs(dx) < 4 && Math.abs(dy) < 4) return;                   // simple clic : rien ne bouge
+      devMemoriser(); devLiberer(g); r = devBrouillon().cfg.menu.cartes[k]; depart = Object.assign({}, r);
+      el.classList.add('dv-enmain');
+    }
+    const large = g.clientWidth, cran = v => ev.altKey ? Math.round(v) : Math.round(v / 10) * 10;   // aimanté tous les 10 px (Alt : au pixel)
+    if (etire) {
+      r.w = +(Math.min(large - depart.x / 100 * large, Math.max(150, cran(depart.w / 100 * large + dx))) / large * 100).toFixed(2);
+      r.h = Math.max(110, cran(depart.h + dy));
+    } else {
+      r.x = +(Math.min(large - depart.w / 100 * large, Math.max(0, cran(depart.x / 100 * large + dx))) / large * 100).toFixed(2);
+      r.y = Math.max(0, cran(depart.y + dy));
+    }
+    devPlacer(el, r); devHauteurToile(g);
   };
-  const fin = () => { removeEventListener('pointermove', bouge); removeEventListener('pointerup', fin); devToucher(true); show(VIEW); };
+  const fin = () => {
+    removeEventListener('pointermove', bouge); removeEventListener('pointerup', fin);
+    if (!r) return;
+    el.classList.remove('dv-enmain');
+    const y = window.scrollY; devToucher(true); show(VIEW); window.scrollTo(0, y);
+  };
   addEventListener('pointermove', bouge); addEventListener('pointerup', fin);
 }, true);
+let DEV_T_TAILLE = 0, DEV_ETAIT_LARGE = devLarge();
+addEventListener('resize', () => { clearTimeout(DEV_T_TAILLE); DEV_T_TAILLE = setTimeout(() => {
+  if (devLarge() === DEV_ETAIT_LARGE) return;
+  DEV_ETAIT_LARGE = devLarge();
+  if (DEV_HUBS[VIEW] && sessionStorage.getItem('orx_auth') === '1') show(VIEW);
+}, 200); });
 
 function devRetoucher() {
   const vue = VIEW;
@@ -489,7 +523,7 @@ function devBandeau() {
   const n = devChangements().length;
   b.innerHTML = `<b>📝 BROUILLON</b><span class="sp">${DEV_SANS ? 'Personnalisation ignorée (?sansdev)' : 'Les autres ne voient rien'}</span>
     <button class="btn btn-sm" onclick="show('devmode')">🛠️ Éditeur</button>
-    ${DEV_HUBS[VIEW] ? `<button class="btn btn-sm${DEV_RANGER ? ' btn-gold' : ''}" onclick="devRanger()">✋ ${DEV_RANGER ? 'Terminer' : 'Déplacer les cartes'}</button>${DEV_RANGER ? '<button class="btn btn-sm" onclick="devCaseVide()">＋ Case vide</button><button class="btn btn-sm" onclick="devAnnuler();show(VIEW)">↶</button><button class="btn btn-sm" onclick="devCartesOrigine()">Origine</button>' : ''}` : ''}
+    ${DEV_HUBS[VIEW] ? `<button class="btn btn-sm${DEV_RANGER ? ' btn-gold' : ''}" onclick="devRanger()">✋ ${DEV_RANGER ? 'Terminer' : 'Déplacer les cartes'}</button>${DEV_RANGER ? '<button class="btn btn-sm" onclick="devAnnuler();show(VIEW)">↶</button><button class="btn btn-sm" onclick="devCartesOrigine()">Origine</button>' : ''}` : ''}
     ${VIEW !== 'devmode' && !String(VIEW).startsWith('x_') ? `<button class="btn btn-sm${DEV_PINCEAU ? ' btn-gold' : ''}" onclick="devPinceau()">✏️ ${DEV_PINCEAU ? 'Terminer les retouches' : 'Retoucher cette page'}</button>` : ''}
     <button class="btn btn-sm btn-gold" onclick="DEV_ONGLET='publier';show('devmode')">🚀 Mettre en ligne (${n})</button>
     <button class="btn btn-sm" onclick="devQuitter()">✕ Quitter</button>`;

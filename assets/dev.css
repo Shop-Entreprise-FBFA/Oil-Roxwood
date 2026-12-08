@@ -97,9 +97,8 @@ button.dv-puce{cursor:pointer}
 #main .dv-cartes{column-gap:0!important;row-gap:14px!important;margin-left:-7px;margin-right:-7px}
 #main .dv-cartes>*{margin-left:7px!important;margin-right:7px!important;min-width:0}
 .dv-case-vide{visibility:hidden;min-height:120px;position:relative}
-body.dv-ranger .dv-case-vide{visibility:visible;border:2px dashed rgba(255,255,255,.3);border-radius:12px}
-body.dv-ranger #main [data-cle]{cursor:grab;position:relative;transform:none!important;outline:2px dashed rgba(232,160,32,.55);outline-offset:2px;user-select:none}
+#main .dv-libre{position:relative}
+body.dv-ranger #main [data-cle]:not(.dv-case-vide){cursor:grab;transform:none!important;transition:none!important;outline:2px dashed rgba(232,160,32,.55);outline-offset:2px;user-select:none;touch-action:none}
 body.dv-ranger #main [data-cle]>.dv-poignee{opacity:1;right:2px;bottom:2px;width:22px;height:22px;z-index:5}
-body.dv-ranger #main [data-cle].dv-enmain{opacity:.4}
-.dv-oter{position:absolute;top:6px;right:6px;background:#3a1d1d;border:1px solid #d9534f;color:#fff;border-radius:6px;cursor:pointer;padding:2px 8px}
+body.dv-ranger #main [data-cle].dv-enmain{cursor:grabbing;z-index:20;box-shadow:0 18px 40px rgba(0,0,0,.6)}
 @media(max-width:800px){#main .dv-cartes>*{grid-column:1 / -1!important}}
