@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "0rv83cnu5g5",
- "_maj": 1796744266949,
- "_rev": "3yafo57kmav-mxev5ek5",
+ "_maj": 1796744278906,
+ "_rev": "np79676cakf-mxev5kxh",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -70967,9 +70967,9 @@
   "sheets": 1796725424249,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796742658219,
+  "journal": 1796744278906,
   "pending": 1796408983490,
-  "prodDer": 1796664675826,
+  "prodDer": 1796744278906,
   "runners": 1796661381076,
   "absences": 1796600944653,
   "imported": 1796408983490,
@@ -70981,7 +70981,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796744266949,
+  "_tables": 1796744278906,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71012,6 +71012,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796744281205,
+   "u": "Diego Herrera",
+   "a": "Produits dérivés : prix de « boite a musique de noel » → 18 000 $"
+  },
   {
    "t": 1796742660541,
    "u": "Diego Herrera",
@@ -72506,11 +72511,6 @@
    "t": 1795871821919,
    "u": "Stella Collins",
    "a": "Facture reçue archivée : paleto garage — 92 000 $"
-  },
-  {
-   "t": 1795871804217,
-   "u": "Stella Collins",
-   "a": "Facture reçue archivée : paleto garage — 92 000 $"
   }
  ],
  "prodDer": {
@@ -72575,7 +72575,7 @@
    },
    {
     "n": "boite a musique de noel",
-    "p": 15000
+    "p": 18000
    },
    {
     "n": "lots de noel",
@@ -73450,6 +73450,18 @@
     "date": "2026-12-04",
     "prix": 30000,
     "raison": "Baisse simulée"
+   },
+   {
+    "produit": "boite a musique de noel",
+    "date": "0000-00-00",
+    "prix": 15000,
+    "raison": "Prix de départ"
+   },
+   {
+    "produit": "boite a musique de noel",
+    "date": "2026-12-08",
+    "prix": 18000,
+    "raison": "Modification du prix"
    }
   ],
   "sem": {
@@ -73567,7 +73579,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T15:37:53.909Z",
+  "maj": "2026-12-08T15:38:02.165Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
