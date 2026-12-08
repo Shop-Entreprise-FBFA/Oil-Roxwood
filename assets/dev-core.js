@@ -224,12 +224,14 @@ function devAppliquerTheme() {
 /* ================== MENU & CARTES ==================
    Sur ce site on navigue par la barre du haut et par les CARTES de l'accueil et des pôles.
    Le menu du compte (en haut à droite) n'affiche que le groupe « Mon compte » (.nav-grp-vis). */
-const DEV_HUBS = { accueil: 'Accueil', rh: 'Ressources humaines', commercial: 'Commercial', comptable: 'Comptabilité' };
+const DEV_HUBS = { accueil: 'Accueil', rh: 'Ressources humaines', commercial: 'Commercial', comptable: 'Comptabilité', overview: 'Général', params: 'Paramètres' };
 const DEV_CARTES = {
   accueil: [['rh', '🗂️', 'Ressources humaines'], ['commercial', '🧾', 'Commercial'], ['comptable', '💸', 'Comptable'], ['overview', '📊', 'Général'], ['params', '⚙️', 'Paramètres']],
   rh: [['frh', '🗂️', 'Fiches RH'], ['effectif', '👥', 'Effectif'], ['avertissements', '⚖️', 'Avertissements'], ['evenements', '🎉', 'Événements'], ['integration', '🎓', 'Intégration']],
   commercial: [['factures', '🧾', 'Factures'], ['relances', '📞', 'Relances'], ['fventes', '🛒', 'Ventes de la semaine'], ['quotascom', '⚖️', 'Quotas & fer'], ['prodder', '🗡️', 'Produits dérivés'], ['stocks', '📦', 'Gestion des stocks'], ['contrats', '🏢', 'Contrats entreprises']],
-  comptable: [['ftablette', '🖥️', 'Tablette'], ['bilan', '🏦', 'Déclaration'], ['cloture', '🗓️', 'Clôture du lundi'], ['semaine', '💰', 'Semaine & Primes']]
+  comptable: [['ftablette', '🖥️', 'Tablette'], ['bilan', '🏦', 'Déclaration'], ['cloture', '🗓️', 'Clôture du lundi'], ['semaine', '💰', 'Semaine & Primes']],
+  overview: [['felig', '✅', 'Éligibilité'], ['historique', '📈', 'Historique'], ['agenda', '📅', 'Mon agenda'], ['affiches', '🖼️', 'Affiches'], ['quotashist', '📊', 'Quotas']],
+  params: [['p_eco', '💼', 'Économie'], ['p_apparence', '🖼️', 'Apparence'], ['p_acces', '🔐', 'Accès & permissions'], ['p_grades', '📐', 'Grades & barèmes'], ['p_donnees', '💾', 'Données & Discord'], ['dlogs', '📡', 'Logs en direct'], ['journal', '📜', 'Journal'], ['bot', '🤖', 'Gestion du bot'], ['maj', '🆕', 'Mises à jour']]
 };
 const devHubDe = p => DEV_HUBS[p.hub] ? p.hub : 'accueil';
 function devLien(i) { const l = (CFG().menu.liens || [])[i]; if (l && devUrl(l.url)) window.open(l.url, '_blank', 'noopener'); }
@@ -629,7 +631,7 @@ function devBandeau() {
   b.innerHTML = `<b>📝 BROUILLON</b><span class="sp">${DEV_SANS ? 'Personnalisation ignorée (?sansdev)' : 'Les autres ne voient rien'}</span>
     <button class="btn btn-sm" onclick="show('devmode')">🛠️ Éditeur</button>
     ${VIEW !== 'devmode' ? '<button class="btn btn-sm" onclick="devTexteLibre()">＋ Texte</button>' : ''}
-    ${DEV_HUBS[VIEW] ? `<button class="btn btn-sm${DEV_RANGER ? ' btn-gold' : ''}" onclick="devRanger()">✋ ${DEV_RANGER ? 'Terminer' : 'Déplacer les cartes'}</button>${DEV_RANGER ? '<button class="btn btn-sm" onclick="devAnnuler();show(VIEW)">↶</button><button class="btn btn-sm" onclick="devCartesOrigine()">Origine</button>' : ''}` : ''}
+    ${DEV_HUBS[VIEW] && (VIEW !== 'params' || PARAM_HUB) ? `<button class="btn btn-sm${DEV_RANGER ? ' btn-gold' : ''}" onclick="devRanger()">✋ ${DEV_RANGER ? 'Terminer' : 'Déplacer les cartes'}</button>${DEV_RANGER ? '<button class="btn btn-sm" onclick="devAnnuler();show(VIEW)">↶</button><button class="btn btn-sm" onclick="devCartesOrigine()">Origine</button>' : ''}` : ''}
     ${VIEW !== 'devmode' && !String(VIEW).startsWith('x_') ? `<button class="btn btn-sm${DEV_PINCEAU ? ' btn-gold' : ''}" onclick="devPinceau()">✏️ ${DEV_PINCEAU ? 'Terminer les retouches' : 'Retoucher cette page'}</button>` : ''}
     <button class="btn btn-sm btn-gold" onclick="DEV_ONGLET='publier';show('devmode')">🚀 Mettre en ligne (${n})</button>
     <button class="btn btn-sm" onclick="devQuitter()">✕ Quitter</button>`;

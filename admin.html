@@ -1428,7 +1428,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-161';
+const APP_VERSION='C-162';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5744,6 +5744,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-162',d:'08/12/2026',t:'Mode DEV : cartes de Général et Paramètres',items:[
+  ['✋','Général et Paramètres','Leurs cartes se déplacent, se redimensionnent et se personnalisent comme celles des autres pages.'],
+ ]},
  {v:'C-161',d:'08/12/2026',t:'Mode DEV : textes libres',items:[
    ['🔤','Texte libre','Un bouton « ＋ Texte » permet d’écrire sur n’importe quelle page, puis de poser le texte où l’on veut.'],
    ['👋','Mots automatiques','{utilisateur}, {date}, {heure} et d’autres se remplissent pour chaque personne.']]},
@@ -9389,7 +9392,7 @@ function paramsHub(){
   const R=[['eco','💼','Économie','Prix du pétrole, salaires, limites, objectifs'],['apparence','🖼️','Apparence','Thème et fonds d’écran par section'],
            ['acces','🔐','Accès & permissions','Qui voit quoi, rôles Discord, comptes'],['grades','📐','Grades & barèmes','Grades et primes'],
            ['donnees','💾','Données & Discord','Sauvegardes, webhooks, jeton d’écriture']];
-  if(al.includes('params')) R.forEach(([k,e,t,sub])=>cartes.push({emoji:e,titre:t,sub,view:'params',go:`paramGo('${k}')`,couleur:col}));
+  if(al.includes('params')) R.forEach(([k,e,t,sub])=>cartes.push({emoji:e,titre:t,sub,view:'params',cle:'p_'+k,go:`paramGo('${k}')`,couleur:col}));
   const S2={dlogs:['📡','Logs en direct','Ce qui se passe sur Discord, en direct'],journal:['📜','Journal','Historique des modifications du dashboard'],
             bot:['🤖','Gestion du bot','État, droits des commandes, messages, modération'],maj:['🆕','Mises à jour','Nouveautés de chaque version']};
   PARAM_SYS.forEach(([v])=>{ if(al.includes(v)&&S2[v]) cartes.push({emoji:S2[v][0],titre:S2[v][1],sub:S2[v][2],view:v,couleur:col}); });
@@ -9946,7 +9949,7 @@ document.addEventListener('click',e=>{ if(e.target&&e.target.id==='syncDot'){ e.
 </script>
 <!-- MODE DEV : chargé en dernier, il enveloppe des fonctions définies plus haut -->
 <script src="assets/dev-formules.js?v=2"></script>
-<script src="assets/dev-core.js?v=5"></script>
+<script src="assets/dev-core.js?v=6"></script>
 <script src="assets/dev-pages.js?v=2"></script>
 <script src="assets/dev-editeur.js?v=4"></script>
 </body>
