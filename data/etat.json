@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "d5yi3gvqbcr",
- "_maj": 1796738599026,
- "_rev": "34unt7opupl-mxerrw4t",
+ "_maj": 1796738608386,
+ "_rev": "h2opkbszino-mxers3b5",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -71005,7 +71005,7 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796738599026,
+  "devDraft": 1796738608386,
   "dev": 1796737829368,
   "devHist": 1796737829368
  },
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T14:03:24.653Z",
+  "maj": "2026-12-08T14:03:33.953Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88937,7 +88937,65 @@
      "masque": true
     }
    ],
-   "listes": [],
+   "listes": [
+    {
+     "id": "lstmxerry74sky7",
+     "nom": "Tâches",
+     "champs": [
+      {
+       "id": "cmxerry74bu6i43",
+       "nom": "Tâche",
+       "type": "texte",
+       "requis": true
+      },
+      {
+       "id": "cmxerry74i94e27",
+       "nom": "Responsable",
+       "type": "employe"
+      },
+      {
+       "id": "cmxerry74vmjn53",
+       "nom": "État",
+       "type": "choix",
+       "options": "À faire, En cours, Fini"
+      }
+     ],
+     "regles": []
+    },
+    {
+     "id": "lstmxers25y3u1f",
+     "nom": "Entrées",
+     "champs": [
+      {
+       "id": "cmxers25yz26u53",
+       "nom": "Client",
+       "type": "texte",
+       "requis": true
+      },
+      {
+       "id": "cmxers25yfghz36",
+       "nom": "Quantité",
+       "type": "nombre"
+      },
+      {
+       "id": "cmxers25y2prq53",
+       "nom": "Montant",
+       "type": "argent"
+      },
+      {
+       "id": "cmxers25ybws378",
+       "nom": "Employé",
+       "type": "employe"
+      },
+      {
+       "id": "cmxers25y8f7z92",
+       "nom": "Date",
+       "type": "date"
+      }
+     ],
+     "regles": []
+    }
+   ],
    "pages": [
     {
      "id": "x_pmxerl0ks69u7",
@@ -89096,6 +89154,65 @@
        "titre": "Effectif par grade"
       }
      ]
+    },
+    {
+     "id": "x_pmxerry747mxb",
+     "nom": "Suivi",
+     "ico": "📄",
+     "hub": "accueil",
+     "haut": false,
+     "roles": [],
+     "ecrire": [],
+     "blocs": [
+      {
+       "id": "bmxerry74tm5f123",
+       "type": "kanban",
+       "w": 12,
+       "titre": "Suivi",
+       "liste": "lstmxerry74sky7",
+       "groupe": "cmxerry74vmjn53"
+      }
+     ]
+    },
+    {
+     "id": "x_pmxers25y82hw",
+     "nom": "Registre",
+     "ico": "📄",
+     "hub": "accueil",
+     "haut": false,
+     "roles": [],
+     "ecrire": [],
+     "blocs": [
+      {
+       "id": "bmxers25y4tc4827",
+       "type": "chiffre",
+       "w": 4,
+       "titre": "Total",
+       "formule": "SOMME([Entrées.Montant])",
+       "format": "argent"
+      },
+      {
+       "id": "bmxers25yfkzd240",
+       "type": "chiffre",
+       "w": 4,
+       "titre": "Quantité",
+       "formule": "SOMME([Entrées.Quantité])"
+      },
+      {
+       "id": "bmxers25yh46s947",
+       "type": "chiffre",
+       "w": 4,
+       "titre": "Entrées",
+       "formule": "NB([Entrées.Client])"
+      },
+      {
+       "id": "bmxers25yz0nl638",
+       "type": "tableau",
+       "w": 12,
+       "titre": "Registre",
+       "liste": "lstmxers25y3u1f"
+      }
+     ]
     }
    ],
    "regles": {
@@ -89142,7 +89259,7 @@
    }
   },
   "essais": [],
-  "maj": 1796738596522,
+  "maj": 1796738611024,
   "par": "Diego Herrera"
  },
  "devHist": [
