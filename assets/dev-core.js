@@ -18,7 +18,7 @@ const dClone = o => JSON.parse(JSON.stringify(o === undefined ? null : o));
 const dUid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 function devVide() {
-  return { theme: {}, menu: { haut: {}, cartes: {}, liens: [], vides: [] }, textes: {}, retouches: [], listes: [], pages: [],
+  return { theme: {}, libres: [], menu: { haut: {}, cartes: {}, liens: [], vides: [] }, textes: {}, retouches: [], listes: [], pages: [],
     regles: { grades: {}, reglages: {}, salPoste: {}, fSalaire: '', fPrime: '' }, roles: [], autos: [], bot: { trolls: '', panneaux: [] }, public: { textes: {}, accent: '', annonce: '' } };
 }
 /* Complète SUR PLACE les rubriques manquantes : le brouillon doit rester le même objet d'un appel à l'autre. */
@@ -336,7 +336,7 @@ function devMiseEnPage() {
   if (!DEV_HUBS[VIEW]) return;
   const g = devGrilleCartes(); if (!g || g.children.length !== DEV_RENDUES.length) return;
   const m = CFG().menu, regles = DEV_RENDUES.map(c => (m.cartes || {})[devCleCarte(c)] || {});
-  const libre = regles.some(r => r.x !== undefined);
+  const libre = regles.some(r => r.x !== undefined && r.w > 0);
   const grille = !libre && DEV_RENDUES.some((c, i) => c.vide || regles[i].l || regles[i].h);
   [...g.children].forEach((el, i) => {
     const c = DEV_RENDUES[i];
@@ -348,11 +348,11 @@ function devMiseEnPage() {
   });
   if (libre) {
     g.classList.add('dv-libre');
-    let bas = Math.max(0, ...regles.map(r => r.x !== undefined ? r.y + r.h : 0)), colonne = 0;
+    let bas = Math.max(0, ...regles.map(r => r.w > 0 ? r.y + r.h : 0)), colonne = 0;
     [...g.children].forEach((el, i) => {
       if (DEV_RENDUES[i].vide) return;
       let r = regles[i];
-      if (r.x === undefined) { r = { x: colonne * 20, y: bas + 14, w: 19, h: 190 }; colonne = (colonne + 1) % 5; if (!colonne) bas += 204; }   // carte ajoutée depuis : en dessous
+      if (r.x === undefined || !(r.w > 0)) { r = { x: colonne * 20, y: bas + 14, w: 19, h: 190 }; colonne = (colonne + 1) % 5; if (!colonne) bas += 204; }   // carte ajoutée depuis : en dessous
       if (devLarge()) devPlacer(el, r);
       else { el.style.cssText = el.style.cssText.replace(/(position|left|top|width|height|margin|overflow|min-height)\s*:[^;]+;?/g, ''); devPoser(el, 'order', String(Math.round(r.y / 40) * 1000 + Math.round(r.x))); }
     });
@@ -380,7 +380,8 @@ function devLiberer(g) {
     el.style.gridColumn = '';
     if (el.classList.contains('dv-case-vide')) { el.classList.add('dv-masque'); return; }
     const k = el.dataset.cle, r = m.cartes[k] = m.cartes[k] || {};
-    if (r.x === undefined) Object.assign(r, { x: +(Math.max(0, b.left - o.left) / large * 100).toFixed(2), y: Math.max(0, Math.round(b.top - toile.top)), w: +(Math.min(large, b.width) / large * 100).toFixed(2), h: Math.round(b.height) });
+    if (!b.width) { ['x', 'y', 'w', 'h'].forEach(c => delete r[c]); return; }     // carte cachée : pas de place à mémoriser
+    if (r.x === undefined || !(r.w > 0)) Object.assign(r, { x: +(Math.max(0, b.left - o.left) / large * 100).toFixed(2), y: Math.max(0, Math.round(b.top - toile.top)), w: +(Math.min(large, b.width) / large * 100).toFixed(2), h: Math.round(b.height) });
     delete r.l; devPlacer(el, r);
   });
   devHauteurToile(g);
@@ -478,10 +479,114 @@ function devApresRendu() {
   const m = document.getElementById('main'); if (!m) return;
   if (!DEV_OBS) DEV_OBS = new MutationObserver(() => { clearTimeout(DEV_OBS_T); DEV_OBS_T = setTimeout(devApresRendu, 60); });
   DEV_OBS.disconnect();
-  try { if (VIEW !== 'devmode') { devMiseEnPage(); devRetoucher(); devTextes(m); } devTextes(document.getElementById('topbarApp')); }
+  try { if (VIEW !== 'devmode') { devMiseEnPage(); devRetoucher(); devTextes(m); devLibres(); } devTextes(document.getElementById('topbarApp')); }
   catch (e) { console.warn('[DEV] retouches', e); }
   DEV_OBS.observe(m, { childList: true, subtree: true });
 }
+
+/* ================== TEXTES LIBRES ==================
+   Un texte posé sur une page (existante ou créée). Il flotte à l'endroit choisi, ou pousse le contenu.
+   x en % de la largeur, y en pixels. Sur téléphone il se place toujours en haut de page. */
+const DEV_MOTS = [['utilisateur', 'le nom de la personne'], ['prénom', 'son prénom'], ['rôle', 'son rôle'], ['salut', 'Bonjour ou Bonsoir'], ['date', 'JJ/MM/AAAA'], ['jour', 'mardi 8 décembre'], ['heure', 'HH:MM'], ['semaine', 'numéro de semaine']];
+function devMots(t) {
+  const n = new Date(), o = x => Object.assign({ timeZone: 'Europe/Paris' }, x);
+  const nom = (currentUser() || {}).user || sessionStorage.getItem('orx_user') || '';
+  const heure = n.toLocaleTimeString('fr-FR', o({ hour: '2-digit', minute: '2-digit' }));
+  const v = {
+    'utilisateur': nom, 'prénom': nom.split(' ')[0], 'prenom': nom.split(' ')[0], 'rôle': ROLES[rolePerso()] || '', 'role': ROLES[rolePerso()] || '',
+    'salut': +heure.slice(0, 2) >= 18 || +heure.slice(0, 2) < 5 ? 'Bonsoir' : 'Bonjour',
+    'date': n.toLocaleDateString('fr-FR', o({ day: '2-digit', month: '2-digit', year: 'numeric' })),
+    'jour': n.toLocaleDateString('fr-FR', o({ weekday: 'long', day: 'numeric', month: 'long' })),
+    'heure': heure, 'semaine': String((S.settings && S.settings.semaine) || '')
+  };
+  return String(t || '').replace(/\{([^{}]+)\}/g, (tout, k) => { const c = k.trim().toLowerCase(); return c in v ? v[c] : tout; });
+}
+function devStyleLibre(el, t, flotte) {
+  let s = `font-size:${Math.min(120, Math.max(10, +t.taille || 28))}px;`;
+  if (devCoul(t.couleur)) s += `color:${t.couleur};`;
+  if (devCoul(t.fond)) s += `background:${t.fond};padding:10px 18px;border-radius:12px;`;
+  if (DEV_POLICES.includes(t.police)) s += `font-family:'${t.police}',system-ui,sans-serif;`;
+  s += `font-weight:${t.gras === false ? 400 : 800};`;
+  if (t.centre) s += 'text-align:center;';
+  if (flotte) s += `position:absolute;top:${+t.y || 0}px;` + (t.centre ? 'left:0;right:0;width:fit-content;margin:0 auto;' : `left:${+t.x || 0}%;`);
+  else s += t.centre ? 'margin:18px auto 6px;width:fit-content;' : 'margin:18px 0 6px;width:fit-content;';
+  el.style.cssText = s;
+}
+function devLibres() {
+  const m = document.getElementById('main'); if (!m) return;
+  const voulus = (CFG().libres || []).filter(t => t.vue === VIEW || t.vue === '*');
+  const sig = fpOf([voulus, devOn(), devLarge()]);
+  const la = [...m.querySelectorAll(':scope > .dv-txt')];
+  if (la.length === voulus.length && (!la.length || m.dataset.dvTxt === sig)) return;
+  la.forEach(x => x.remove()); m.dataset.dvTxt = sig;
+  if (!voulus.length) return;
+  if (getComputedStyle(m).position === 'static') m.style.position = 'relative';
+  const enHaut = [];
+  voulus.forEach(t => {
+    const el = document.createElement('div'); el.className = 'dv-txt' + (devOn() ? ' modifiable' : ''); el.dataset.id = t.id;
+    const flotte = !t.pousse && devLarge();
+    devStyleLibre(el, t, flotte);
+    el.textContent = devMots(t.texte);
+    if (flotte) m.appendChild(el); else enHaut.push(el);
+  });
+  enHaut.reverse().forEach(el => m.insertBefore(el, m.firstChild));
+}
+setInterval(() => {                                   // l'heure avance toute seule
+  if (sessionStorage.getItem('orx_auth') !== '1') return;
+  const l = CFG().libres || [];
+  document.querySelectorAll('#main > .dv-txt').forEach(el => { const t = l.find(x => x.id === el.dataset.id); if (!t) return; const v = devMots(t.texte); if (el.textContent !== v) el.textContent = v; });
+}, 5000);
+function devTexteLibre(id) {
+  if (!devOn()) return;
+  const t = (devBrouillon().cfg.libres || []).find(x => x.id === id) || { texte: '', taille: 28, couleur: '', centre: true, vue: VIEW };
+  const polices = [['', 'D’origine']].concat(DEV_POLICES.map(p => [p, p]));
+  openModal(`<h3>${id ? '✏️ Modifier le texte' : '＋ Texte libre'}</h3>
+    ${id ? '' : `<button class="btn btn-sm" onclick="document.getElementById('lbT').value='Bienvenue {utilisateur}\\n{date}, {heure}'">👋 Bienvenue + date et heure</button>`}
+    <div class="f-row"><textarea class="field" id="lbT" rows="3" placeholder="Écris ce que tu veux">${esc(t.texte)}</textarea></div>
+    <div class="dv-puces">${DEV_MOTS.map(([k, aide]) => `<button type="button" class="dv-puce" title="${esc(aide)}" data-mot="{${k}}" onclick="var z=document.getElementById('lbT');z.setRangeText(this.dataset.mot,z.selectionStart,z.selectionEnd,'end');z.focus()">{${k}}</button>`).join('')}</div>
+    <div class="dv-2c"><div class="f-row"><label class="f-lbl">Taille</label><input class="field" type="number" id="lbS" value="${+t.taille || 28}"></div>
+      <div class="f-row"><label class="f-lbl">Couleur (#ffffff)</label><input class="field" id="lbC" value="${esc(t.couleur || '')}" placeholder="d’origine"></div>
+      <div class="f-row"><label class="f-lbl">Fond (#101a28)</label><input class="field" id="lbF" value="${esc(t.fond || '')}" placeholder="aucun"></div>
+      <div class="f-row"><label class="f-lbl">Police</label><select class="field" id="lbP">${polices.map(([k, n]) => `<option value="${k}"${(t.police || '') === k ? ' selected' : ''}>${n}</option>`).join('')}</select></div></div>
+    <label class="dv-check"><input type="checkbox" id="lbG" ${t.gras === false ? '' : 'checked'}> <span>Gras</span></label>
+    <label class="dv-check"><input type="checkbox" id="lbM" ${t.centre ? 'checked' : ''}> <span>Centré sur la page (sinon : place libre)</span></label>
+    <label class="dv-check"><input type="checkbox" id="lbU" ${t.pousse ? 'checked' : ''}> <span>Pousser le contenu vers le bas (au lieu de flotter par-dessus)</span></label>
+    <label class="dv-check"><input type="checkbox" id="lbA" ${t.vue === '*' ? 'checked' : ''}> <span>Afficher sur toutes les pages</span></label>
+    <div style="display:flex;gap:8px"><button class="btn btn-gold" style="flex:1" onclick="devTexteLibreOk('${id || ''}')">Placer</button>${id ? `<button class="btn btn-red" onclick="devTexteLibreOter('${id}')">🗑️</button>` : ''}</div>`);
+}
+function devTexteLibreOk(id) {
+  const v = i => document.getElementById(i), texte = v('lbT').value.trim();
+  if (!texte) return toast('⚠️ Écris quelque chose');
+  devMemoriser();
+  const l = devBrouillon().cfg.libres, anc = l.find(x => x.id === id);
+  const t = anc || { id: dUid('tx'), x: 4, y: Math.round(window.scrollY) + 40 };
+  Object.assign(t, { texte, taille: +v('lbS').value || 28, couleur: v('lbC').value.trim(), fond: v('lbF').value.trim(), police: v('lbP').value,
+    gras: v('lbG').checked, centre: v('lbM').checked, pousse: v('lbU').checked, vue: v('lbA').checked ? '*' : (anc && anc.vue !== '*' ? anc.vue : VIEW) });
+  if (!anc) l.push(t);
+  closeModal(); devToucher(true); show(VIEW);
+}
+function devTexteLibreOter(id) { devMemoriser(); const c = devBrouillon().cfg; c.libres = c.libres.filter(x => x.id !== id); closeModal(); devToucher(true); show(VIEW); }
+/* en mode DEV : glisser pour déplacer, simple clic pour modifier */
+document.addEventListener('pointerdown', e => {
+  const el = devOn() && e.button === 0 && e.target.closest && e.target.closest('#main > .dv-txt'); if (!el) return;
+  e.preventDefault(); e.stopPropagation();
+  const t = devBrouillon().cfg.libres.find(x => x.id === el.dataset.id); if (!t) return;
+  const m = el.parentNode, x0 = e.clientX, y0 = e.clientY, g0 = el.offsetLeft, h0 = el.offsetTop, flotte = el.style.position === 'absolute';
+  let bouge = false;
+  const suivre = ev => {
+    const dx = ev.clientX - x0, dy = ev.clientY - y0;
+    if (!flotte || (!bouge && Math.abs(dx) < 4 && Math.abs(dy) < 4)) return;
+    if (!bouge) { devMemoriser(); bouge = true; }
+    const cran = v => ev.altKey ? Math.round(v) : Math.round(v / 10) * 10;
+    t.y = Math.max(0, cran(h0 + dy)); el.style.top = t.y + 'px';
+    if (!t.centre) { t.x = +(Math.min(m.clientWidth - el.offsetWidth, Math.max(0, cran(g0 + dx))) / m.clientWidth * 100).toFixed(2); el.style.left = t.x + '%'; }
+  };
+  const fin = () => {
+    removeEventListener('pointermove', suivre); removeEventListener('pointerup', fin);
+    if (bouge) { devToucher(true); m.dataset.dvTxt = ''; devApresRendu(); } else setTimeout(() => devTexteLibre(t.id), 0);
+  };
+  addEventListener('pointermove', suivre); addEventListener('pointerup', fin);
+}, true);
 
 /* ================== RÔLES & PERMISSIONS ================== */
 const DEV_ROLES_AJOUTES = new Set();
@@ -523,6 +628,7 @@ function devBandeau() {
   const n = devChangements().length;
   b.innerHTML = `<b>📝 BROUILLON</b><span class="sp">${DEV_SANS ? 'Personnalisation ignorée (?sansdev)' : 'Les autres ne voient rien'}</span>
     <button class="btn btn-sm" onclick="show('devmode')">🛠️ Éditeur</button>
+    ${VIEW !== 'devmode' ? '<button class="btn btn-sm" onclick="devTexteLibre()">＋ Texte</button>' : ''}
     ${DEV_HUBS[VIEW] ? `<button class="btn btn-sm${DEV_RANGER ? ' btn-gold' : ''}" onclick="devRanger()">✋ ${DEV_RANGER ? 'Terminer' : 'Déplacer les cartes'}</button>${DEV_RANGER ? '<button class="btn btn-sm" onclick="devAnnuler();show(VIEW)">↶</button><button class="btn btn-sm" onclick="devCartesOrigine()">Origine</button>' : ''}` : ''}
     ${VIEW !== 'devmode' && !String(VIEW).startsWith('x_') ? `<button class="btn btn-sm${DEV_PINCEAU ? ' btn-gold' : ''}" onclick="devPinceau()">✏️ ${DEV_PINCEAU ? 'Terminer les retouches' : 'Retoucher cette page'}</button>` : ''}
     <button class="btn btn-sm btn-gold" onclick="DEV_ONGLET='publier';show('devmode')">🚀 Mettre en ligne (${n})</button>

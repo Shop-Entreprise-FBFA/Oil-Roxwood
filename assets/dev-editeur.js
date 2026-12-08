@@ -117,10 +117,10 @@ function eMenu() {
     const v = b.dataset.view, ch = `menu.haut.${v}`;
     return `<tr class="${devLit(ch + '.masque') ? 'dv-eteint' : ''}">${fleches('haut', '', v)}<td>${eIn(ch + '.nom', devNomUsine(b))}</td><td>${eCase(ch + '.masque', 'Caché', false)}</td></tr>`;
   }).join('');
-  const cartes = hubs.map(([hub, nom]) => panneau(`Cartes · ${nom}`, `<div class="dv-defile"><table><thead><tr><th>Ordre</th><th>Icône</th><th>Nom</th><th>Couleur</th><th></th></tr></thead><tbody>${DEV_CARTES[hub]
+  const cartes = hubs.map(([hub, nom]) => panneau(`Cartes · ${nom}`, `<div class="dv-defile"><table><thead><tr><th>Ordre</th><th>Icône</th><th>Nom</th><th>Texte dessous</th><th>Couleur</th><th></th></tr></thead><tbody>${DEV_CARTES[hub]
     .map((c, i) => ({ c, o: (m.cartes[c[0]] || {}).ordre ?? i })).sort((a, b) => a.o - b.o).map(({ c }) => {
       const ch = `menu.cartes.${c[0]}`;
-      return `<tr class="${devLit(ch + '.masque') ? 'dv-eteint' : ''}">${fleches('cartes', hub, c[0])}<td style="width:70px">${eIn(ch + '.ico', c[1])}</td><td>${eIn(ch + '.nom', c[2])}</td><td>${eCoul(ch + '.couleur')}</td><td>${eCase(ch + '.masque', 'Cachée', false)}</td></tr>`;
+      return `<tr class="${devLit(ch + '.masque') ? 'dv-eteint' : ''}">${fleches('cartes', hub, c[0])}<td style="width:70px">${eIn(ch + '.ico', c[1])}</td><td>${eIn(ch + '.nom', c[2])}</td><td>${eIn(ch + '.sub', 'd’origine')}</td><td>${eCoul(ch + '.couleur')}</td><td>${eCase(ch + '.masque', 'Cachée', false)}</td></tr>`;
     }).join('')}</tbody></table></div>`)).join('');
   return `<div class="dv-2">${panneau('Barre du haut', `<table><tbody>${haut}</tbody></table>`)}
   ${panneau('Liens vers d’autres sites (en cartes)', `${m.liens.map((l, i) => `<div class="dv-rang">${eIn(`menu.liens.${i}.ico`, '🔗', '', 'style="width:60px"')}${eIn(`menu.liens.${i}.nom`, 'Nom')}${eIn(`menu.liens.${i}.url`, 'https://…')}${eSel(`menu.liens.${i}.hub`, hubs, 'accueil')}<button class="btn btn-sm" onclick="dRetirer('menu.liens',${i},'ce lien')">🗑️</button></div>`).join('')}
@@ -380,7 +380,9 @@ function devPublicTexte() { const a = $('#dvPa').value.trim(), b = $('#dvPb').va
 function devPublicRetire(i) { devMemoriser(); delete dc().public.textes[Object.keys(dc().public.textes)[i]]; devToucher(); }
 function eTextes() {
   const cfg = dc(), nomR = r => `${r.type === 'colonne' ? 'Colonne' : r.type === 'bloc' ? 'Bloc' : 'Texte'} « ${r.cle} » (${r.vue})`;
-  return `<div class="dv-2">${panneau('Remplacer un texte partout', `<div class="dv-rang"><input class="field" id="dvTa" placeholder="Texte exact actuel"><input class="field" id="dvTb" placeholder="Nouveau texte"><button class="btn btn-sm btn-gold" onclick="devTexteAjout()">＋</button></div>
+  const libres = panneau('Textes libres posés sur les pages', `${cfg.libres.map((t, i) => `<div class="dv-rang"><span style="flex:1">« ${esc(t.texte.slice(0, 70))} » · ${t.vue === '*' ? 'toutes les pages' : esc(t.vue)}</span><button class="btn btn-sm" onclick="dRetirer('libres',${i},'ce texte')">🗑️</button></div>`).join('') || '<p class="hint">Aucun.</p>'}
+    <p>Pour en ajouter : va sur la page voulue, puis <b>＋ Texte</b> dans la barre du bas.</p>`);
+  return `<div class="dv-2">${libres}${panneau('Remplacer un texte partout', `<div class="dv-rang"><input class="field" id="dvTa" placeholder="Texte exact actuel"><input class="field" id="dvTb" placeholder="Nouveau texte"><button class="btn btn-sm btn-gold" onclick="devTexteAjout()">＋</button></div>
       ${Object.entries(cfg.textes).map(([a, b], i) => `<div class="dv-rang"><span style="flex:1">${esc(a)} → <b>${esc(b)}</b></span><button class="btn btn-sm" onclick="devTexteRetire(${i})">🗑️</button></div>`).join('')}`)}
     ${panneau('Retouches de pages', `${cfg.retouches.map((r, i) => `<div class="dv-rang"><span style="flex:1">${esc(nomR(r))}${r.masque ? ' · caché' : ''}${r.texte ? ' · « ' + esc(r.texte) + ' »' : ''}</span><button class="btn btn-sm" onclick="dRetirer('retouches',${i})">🗑️</button></div>`).join('') || '<p class="hint">Aucune retouche.</p>'}
       <p>Pour retoucher : va sur la page voulue, puis clique sur <b>✏️ Retoucher cette page</b> dans la barre du bas et touche l’élément à changer.</p>`)}
@@ -392,7 +394,7 @@ function eTextes() {
 function devPinceau() { if (!DEV_PINCEAU && DEV_RANGER) devRanger(false); DEV_PINCEAU = !DEV_PINCEAU; document.body.classList.toggle('dv-pinceau', DEV_PINCEAU); devBandeau(); if (DEV_PINCEAU) toast('✏️ Clique sur un titre, une colonne, un bouton ou une carte', 5000); }
 let DEV_CIBLE = [];
 document.addEventListener('click', e => {
-  if (!DEV_PINCEAU || !devOn() || !e.target.closest('#main')) return;
+  if (!DEV_PINCEAU || !devOn() || !e.target.closest('#main') || e.target.closest('.dv-txt')) return;
   e.preventDefault(); e.stopPropagation();
   const t = e.target, choix = [], cle = el => el.dataset.dvCle || dCle(el);
   const th = t.closest('th'); if (th) choix.push({ type: 'colonne', cle: cle(th), nom: 'La colonne « ' + dTxt(th) + ' »' });
@@ -477,6 +479,7 @@ function devChangements() {
     av.forEach((x, id) => { if (!ap.has(id)) l.push(['🗑️', `${nom} supprimé(e) : ${x.nom || x.titre || ''}`, cle]); });
   };
   if (!eq(a.theme, b.theme)) l.push(['🎨', 'Apparence modifiée', 'theme']);
+  if (!eq(a.libres, b.libres)) l.push(['🔤', 'Textes libres', 'libres']);
   if (!eq(a.menu, b.menu)) l.push(['☰', 'Menu modifié', 'menu']);
   objets('pages', 'Page', '📄'); objets('listes', 'Liste', '🗃️');
   const r = b.regles;
@@ -543,7 +546,7 @@ function devImporter(input) {
   f.text().then(t => { const o = JSON.parse(t); if (!o || !Array.isArray(o.pages)) throw 0; devMemoriser(); devBrouillon().cfg = devNormer(o); devToucher(); toast('✅ Importé dans le brouillon'); }).catch(() => toast('⚠️ Fichier non reconnu'));
 }
 function ePublier() {
-  const l = devChangements(), onglet = { theme: 'theme', menu: 'menu', pages: 'pages', listes: 'donnees', regles: 'regles', roles: 'acces', textes: 'textes', retouches: 'textes', public: 'textes', bot: 'bot', autos: 'autos' };
+  const l = devChangements(), onglet = { theme: 'theme', menu: 'menu', pages: 'pages', listes: 'donnees', regles: 'regles', roles: 'acces', textes: 'textes', retouches: 'textes', libres: 'textes', public: 'textes', bot: 'bot', autos: 'autos' };
   return `<div class="dv-2">${panneau(`${l.length} changement(s) en attente`, `${l.map(([i, t, k]) => `<div class="dv-rang"><span>${i}</span><span style="flex:1">${esc(t)}</span><button class="btn btn-sm" onclick="DEV_ONGLET='${onglet[k]}';devEditeur()">👁 Voir</button></div>`).join('') || '<p class="hint">Le brouillon est identique au site en ligne.</p>'}
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-gold" onclick="devPublier()" ${l.length ? '' : 'disabled'}>🚀 Mettre en ligne pour tout le monde</button><button class="btn" onclick="devJeter()">🗑️ Jeter le brouillon</button></div>`)}
     ${panneau('🕘 Versions précédentes', `<p>En ligne : <b>version ${(S.dev && S.dev.v) || 0}</b>${S.dev ? ` · ${esc(S.dev.par || '')}` : ''}</p>${(S.devHist || []).map((h, i) => `<div class="dv-rang"><span style="flex:1">Version ${h.v} · ${new Date(h.maj).toLocaleString('fr-FR')} · ${esc(h.par)}</span><button class="btn btn-sm" onclick="devRevenir(${i})">Revenir</button></div>`).join('') || '<p class="hint">Aucune pour l’instant.</p>'}
