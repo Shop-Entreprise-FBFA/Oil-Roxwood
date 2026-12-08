@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "d5yi3gvqbcr",
- "_maj": 1796738630777,
- "_rev": "5jbq63jsbmp-mxerskus",
+ "_maj": 1796738635904,
+ "_rev": "rriho62mb2-mxersqff",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -71005,7 +71005,7 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796738630777,
+  "devDraft": 1796738635904,
   "dev": 1796737829368,
   "devHist": 1796737829368
  },
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T14:03:56.692Z",
+  "maj": "2026-12-08T14:04:03.915Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -89090,46 +89090,6 @@
      ]
     },
     {
-     "id": "x_pmxers25y82hw",
-     "nom": "Registre",
-     "ico": "📄",
-     "hub": "accueil",
-     "haut": false,
-     "roles": [],
-     "ecrire": [],
-     "blocs": [
-      {
-       "id": "bmxers25y4tc4827",
-       "type": "chiffre",
-       "w": 4,
-       "titre": "Total",
-       "formule": "SOMME([Entrées.Montant])",
-       "format": "argent"
-      },
-      {
-       "id": "bmxers25yfkzd240",
-       "type": "chiffre",
-       "w": 4,
-       "titre": "Quantité",
-       "formule": "SOMME([Entrées.Quantité])"
-      },
-      {
-       "id": "bmxers25yh46s947",
-       "type": "chiffre",
-       "w": 4,
-       "titre": "Entrées",
-       "formule": "NB([Entrées.Client])"
-      },
-      {
-       "id": "bmxers25yz0nl638",
-       "type": "tableau",
-       "w": 12,
-       "titre": "Registre",
-       "liste": "lstmxers25y3u1f"
-      }
-     ]
-    },
-    {
      "id": "x_pmxers4vj6oz1",
      "nom": "Nouvelle page",
      "ico": "📄",
@@ -89184,7 +89144,7 @@
    }
   },
   "essais": [],
-  "maj": 1796738633394,
+  "maj": 1796738642299,
   "par": "Diego Herrera"
  },
  "devHist": [
