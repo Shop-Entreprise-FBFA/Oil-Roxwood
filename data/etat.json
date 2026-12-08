@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "0rv83cnu5g5",
- "_maj": 1796742737701,
- "_rev": "zlxoqsmqng8-mxeu8myh",
+ "_maj": 1796742756958,
+ "_rev": "agnj1joypze-mxeu8z0g",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -70981,7 +70981,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796742737701,
+  "_tables": 1796742756958,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71005,7 +71005,7 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796742658219,
+  "devDraft": 1796742756958,
   "dev": 1796742658219,
   "devHist": 1796742658219
  },
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T15:12:25.145Z",
+  "maj": "2026-12-08T15:12:40.768Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88886,7 +88886,475 @@
   "g:2": 1796335647072,
   "g:4": 1796336061191
  },
- "devDraft": null,
+ "devDraft": {
+  "cfg": {
+   "theme": {
+    "police": "IBM Plex Mono",
+    "policeTitre": "IBM Plex Mono",
+    "taille": 100,
+    "arrondi": 15,
+    "ombres": true,
+    "particules": false,
+    "animations": true,
+    "hero": false,
+    "menuCote": false,
+    "image": "https://images.openai.com/static-rsc-4/9LkfE85IET_w-9NG1rvEIcQf_Xb-aO71nsI5czyvPgJB4HguU4q9jT_LKAlxkc5fsqjUVkaQ7iSB8vABBvxvGS8Xrq6ZiTsfI-ce6s2jHc10WmyNR_7G8O3LcUQoHAFsxonNYTsdavz0Zhbvy_k6W5Hm-uF5H5xTWxIox46VRxYPi27VQ6ORM5GpIic5QFai?purpose=fullsize",
+    "imageVisible": 10
+   },
+   "menu": {
+    "haut": {
+     "params": {
+      "masque": false
+     }
+    },
+    "cartes": {
+     "rh": {
+      "x": 0.55,
+      "y": 250,
+      "w": 32.45,
+      "h": 220
+     },
+     "commercial": {
+      "x": 34.1,
+      "y": 250,
+      "w": 31.9,
+      "h": 220
+     },
+     "comptable": {
+      "x": 67.11,
+      "y": 250,
+      "w": 32.45,
+      "h": 220
+     },
+     "overview": {
+      "x": 0.55,
+      "y": 490,
+      "w": 32.45,
+      "h": 220
+     },
+     "params": {
+      "x": 34.1,
+      "y": 490,
+      "w": 31.9,
+      "h": 220
+     },
+     "x_pmxerl0ks69u7": {
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 0
+     },
+     "devmode": {
+      "x": 67.11,
+      "y": 490,
+      "w": 32.45,
+      "h": 220
+     },
+     "vmxes6asp3g03": {
+      "l": 60,
+      "h": 120
+     },
+     "frh": {
+      "x": 7.15,
+      "y": 320,
+      "w": 28.6,
+      "h": 200
+     },
+     "effectif": {
+      "x": 22.55,
+      "y": 540,
+      "w": 28.6,
+      "h": 200
+     },
+     "avertissements": {
+      "x": 36.85,
+      "y": 320,
+      "w": 28.6,
+      "h": 200
+     },
+     "evenements": {
+      "x": 66.56,
+      "y": 320,
+      "w": 28.6,
+      "h": 200
+     },
+     "integration": {
+      "x": 52.26,
+      "y": 540,
+      "w": 28.6,
+      "h": 200
+     },
+     "factures": {
+      "x": 4.4,
+      "y": 270,
+      "w": 22,
+      "h": 200
+     },
+     "relances": {
+      "x": 39.05,
+      "y": 270,
+      "w": 22,
+      "h": 200
+     },
+     "fventes": {
+      "x": 71.51,
+      "y": 270,
+      "w": 22,
+      "h": 200
+     },
+     "quotascom": {
+      "x": 4.4,
+      "y": 530,
+      "w": 22,
+      "h": 200
+     },
+     "prodder": {
+      "x": 39.05,
+      "y": 530,
+      "w": 22,
+      "h": 200
+     },
+     "stocks": {
+      "x": 71.51,
+      "y": 530,
+      "w": 22,
+      "h": 200
+     },
+     "contrats": {},
+     "ftablette": {
+      "x": 26.95,
+      "y": 340,
+      "w": 22.55,
+      "h": 280
+     },
+     "bilan": {
+      "x": 2.2,
+      "y": 340,
+      "w": 22.55,
+      "h": 280
+     },
+     "cloture": {
+      "x": 51.71,
+      "y": 340,
+      "w": 22.55,
+      "h": 280
+     },
+     "semaine": {
+      "x": 76.46,
+      "y": 340,
+      "w": 22.55,
+      "h": 280
+     }
+    },
+    "liens": [],
+    "vides": []
+   },
+   "textes": {},
+   "retouches": [
+    {
+     "id": "rtmxer8qpmp635",
+     "vue": "accueil",
+     "type": "texte",
+     "cle": "Fabriquer le site sans code",
+     "masque": true
+    },
+    {
+     "id": "rtmxer9ju0vtoi",
+     "vue": "commercial",
+     "type": "bloc",
+     "cle": "Contrats entreprises",
+     "masque": true
+    },
+    {
+     "id": "rtmxerz0pob6gk",
+     "vue": "accueil",
+     "type": "texte",
+     "cle": "Notre énergie fait avancer le monde",
+     "taille": "1",
+     "largeur": "1"
+    },
+    {
+     "id": "rtmxes0vsw17sg",
+     "vue": "accueil",
+     "type": "bloc",
+     "cle": "Tableau de bord",
+     "masque": true
+    },
+    {
+     "id": "rtmxes66jy8k91",
+     "vue": "accueil",
+     "type": "bloc",
+     "cle": "Mode DEV",
+     "masque": true
+    }
+   ],
+   "listes": [
+    {
+     "id": "lstmxerry74sky7",
+     "nom": "Tâches",
+     "champs": [
+      {
+       "id": "cmxerry74bu6i43",
+       "nom": "Tâche",
+       "type": "texte",
+       "requis": true
+      },
+      {
+       "id": "cmxerry74i94e27",
+       "nom": "Responsable",
+       "type": "employe"
+      },
+      {
+       "id": "cmxerry74vmjn53",
+       "nom": "État",
+       "type": "choix",
+       "options": "À faire, En cours, Fini"
+      }
+     ],
+     "regles": []
+    },
+    {
+     "id": "lstmxers25y3u1f",
+     "nom": "Entrées",
+     "champs": [
+      {
+       "id": "cmxers25yz26u53",
+       "nom": "Client",
+       "type": "texte",
+       "requis": true
+      },
+      {
+       "id": "cmxers25yfghz36",
+       "nom": "Quantité",
+       "type": "nombre"
+      },
+      {
+       "id": "cmxers25y2prq53",
+       "nom": "Montant",
+       "type": "argent"
+      },
+      {
+       "id": "cmxers25ybws378",
+       "nom": "Employé",
+       "type": "employe"
+      },
+      {
+       "id": "cmxers25y8f7z92",
+       "nom": "Date",
+       "type": "date"
+      }
+     ],
+     "regles": []
+    }
+   ],
+   "pages": [
+    {
+     "id": "x_pmxerl0ks69u7",
+     "nom": "Tableau de bord",
+     "ico": "📄",
+     "hub": "accueil",
+     "haut": false,
+     "roles": [],
+     "ecrire": [],
+     "blocs": [
+      {
+       "id": "bmxerl0ksesi8929",
+       "type": "chiffre",
+       "w": 3,
+       "h": 0,
+       "titre": "Salaires",
+       "formule": "[Site.Salaires]",
+       "format": "argent",
+       "centre": true
+      },
+      {
+       "id": "bmxerl0ksrgx3164",
+       "type": "chiffre",
+       "w": 3,
+       "titre": "Primes",
+       "formule": "[Site.Primes]",
+       "format": "argent",
+       "centre": true
+      },
+      {
+       "id": "bmxerl0ks213w99",
+       "type": "chiffre",
+       "w": 3,
+       "h": 120,
+       "titre": "Effectif",
+       "formule": "[Site.Effectif]",
+       "centre": true
+      },
+      {
+       "id": "bmxerl0kstkjs16",
+       "type": "chiffre",
+       "w": 3,
+       "h": 0,
+       "titre": "Barils",
+       "formule": "[Site.Barils]",
+       "centre": true
+      },
+      {
+       "id": "bmxerl0kswa02511",
+       "type": "classement",
+       "w": 6,
+       "h": 180,
+       "titre": "Meilleurs runners",
+       "centre": true
+      },
+      {
+       "id": "bmxerl0kst3bt955",
+       "type": "effectif",
+       "w": 6,
+       "titre": "Effectif par grade",
+       "centre": true,
+       "sansCadre": false
+      },
+      {
+       "id": "bmxerooa1nbb4",
+       "type": "rebours",
+       "w": 12,
+       "titre": "Tirage de la Tombola ",
+       "h": 0,
+       "date": "2026-12-24T20:01",
+       "centre": true
+      }
+     ]
+    }
+   ],
+   "regles": {
+    "grades": {},
+    "reglages": {},
+    "salPoste": {},
+    "fSalaire": "",
+    "fPrime": ""
+   },
+   "roles": [],
+   "autos": [
+    {
+     "id": "aumxerdgxhnnot",
+     "nom": "Nouvelle automatisation",
+     "on": true,
+     "quand": {
+      "type": "ajout"
+     },
+     "alors": [
+      {
+       "type": "message",
+       "salon": "",
+       "texte": ""
+      }
+     ]
+    }
+   ],
+   "bot": {
+    "trolls": "",
+    "panneaux": [
+     {
+      "id": "pnmxereekdt7nu",
+      "titre": "Mon message",
+      "texte": "",
+      "salon": "",
+      "boutons": []
+     }
+    ]
+   },
+   "public": {
+    "textes": {},
+    "accent": "",
+    "annonce": ""
+   },
+   "libres": [
+    {
+     "id": "txmxetxr9r38hu",
+     "x": 4,
+     "y": 90,
+     "texte": "Bienvenue {utilisateur}\n{date}, {heure}",
+     "taille": 50,
+     "couleur": "",
+     "fond": "",
+     "police": "IBM Plex Mono",
+     "gras": true,
+     "centre": true,
+     "pousse": false,
+     "vue": "accueil"
+    },
+    {
+     "id": "txmxeu0cw8dijb",
+     "x": 4,
+     "y": 130,
+     "texte": "RESSOURCES HUMAINES\nGestion et suivi de vos collaborateurs",
+     "taille": 50,
+     "couleur": "",
+     "fond": "",
+     "police": "IBM Plex Mono",
+     "gras": true,
+     "centre": true,
+     "pousse": false,
+     "vue": "rh"
+    },
+    {
+     "id": "txmxeu1fq5bryt",
+     "x": 4,
+     "y": 140,
+     "texte": "ESPACE COMPTABILITÉ\nGestion financière, production et rémunérations",
+     "taille": 50,
+     "couleur": "",
+     "fond": "",
+     "police": "IBM Plex Mono",
+     "gras": true,
+     "centre": true,
+     "pousse": false,
+     "vue": "comptable"
+    },
+    {
+     "id": "txmxeu3v8gc2ca",
+     "x": 4,
+     "y": 80,
+     "texte": "ESPACE COMMERCIAL\nGestion des ventes, des clients et des marchandises",
+     "taille": 50,
+     "couleur": "",
+     "fond": "",
+     "police": "IBM Plex Mono",
+     "gras": true,
+     "centre": true,
+     "pousse": false,
+     "vue": "commercial"
+    },
+    {
+     "id": "txmxeu4czec69f",
+     "x": 6.81,
+     "y": 260,
+     "texte": "01 — VENTES & CLIENTS",
+     "taille": 15,
+     "couleur": "",
+     "fond": "",
+     "police": "IBM Plex Mono",
+     "gras": false,
+     "centre": false,
+     "pousse": false,
+     "vue": "commercial"
+    },
+    {
+     "id": "txmxeu64pn6tg6",
+     "x": 6.81,
+     "y": 520,
+     "texte": "02 — PRODUITS & STOCKS",
+     "taille": 15,
+     "couleur": "",
+     "fond": "",
+     "police": "",
+     "gras": false,
+     "centre": false,
+     "pousse": false,
+     "vue": "commercial"
+    }
+   ]
+  },
+  "essais": [],
+  "maj": 1796742756957,
+  "par": "Diego Herrera"
+ },
  "devHist": [
   {
    "v": 7,
