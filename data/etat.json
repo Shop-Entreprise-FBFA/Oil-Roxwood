@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "d5yi3gvqbcr",
- "_maj": 1796738707640,
- "_rev": "g0rs5asltp-mxeru80b",
+ "_maj": 1796738747497,
+ "_rev": "alb02kg9fmn-mxerv0d6",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -70967,7 +70967,7 @@
   "sheets": 1796725424249,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796737829368,
+  "journal": 1796738747497,
   "pending": 1796408983490,
   "prodDer": 1796664675826,
   "runners": 1796661381076,
@@ -70981,7 +70981,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796738707640,
+  "_tables": 1796738747497,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71005,13 +71005,18 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796738656339,
-  "dev": 1796737829368,
-  "devHist": 1796737829368
+  "devDraft": 1796738747497,
+  "dev": 1796738747497,
+  "devHist": 1796738747497
  },
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796738749084,
+   "u": "Diego Herrera",
+   "a": "Mode DEV · mise en ligne v2 : Apparence modifiée · Menu modifié · Page ajouté(e) : Tableau de bord · Liste ajouté(e) : Tâches · Liste ajouté(e) : Entrées · Messages à boutons · Automatisation ajouté(e) : Nouvelle automatisation"
+  },
   {
    "t": 1796737831675,
    "u": "Diego Herrera",
@@ -72506,11 +72511,6 @@
    "t": 1795871592604,
    "u": "Stella Collins",
    "a": "Facture reçue archivée : cayo garage — 6 500 $"
-  },
-  {
-   "t": 1795871577023,
-   "u": "Stella Collins",
-   "a": "Facture reçue archivée : cayo garage — 3 000 $"
   }
  ],
  "prodDer": {
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T14:05:13.355Z",
+  "maj": "2026-12-08T14:05:50.106Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88886,7 +88886,214 @@
   "g:2": 1796335647072,
   "g:4": 1796336061191
  },
- "devDraft": {
+ "devDraft": null,
+ "devHist": [
+  {
+   "v": 1,
+   "maj": 1796737829368,
+   "par": "Diego Herrera",
+   "cfg": {
+    "theme": {},
+    "menu": {
+     "haut": {},
+     "cartes": {},
+     "liens": []
+    },
+    "textes": {},
+    "retouches": [
+     {
+      "id": "rtmxer8qpmp635",
+      "vue": "accueil",
+      "type": "texte",
+      "cle": "Fabriquer le site sans code",
+      "masque": true
+     },
+     {
+      "id": "rtmxer9ju0vtoi",
+      "vue": "commercial",
+      "type": "bloc",
+      "cle": "Contrats entreprises",
+      "masque": true
+     },
+     {
+      "id": "rtmxer9ppn8tq8",
+      "vue": "accueil",
+      "type": "bloc",
+      "cle": "Mode DEV",
+      "masque": true
+     }
+    ],
+    "listes": [],
+    "pages": [],
+    "regles": {
+     "grades": {},
+     "reglages": {},
+     "salPoste": {},
+     "fSalaire": "",
+     "fPrime": ""
+    },
+    "roles": [],
+    "autos": [],
+    "bot": {
+     "trolls": "",
+     "panneaux": []
+    },
+    "public": {
+     "textes": {},
+     "accent": "",
+     "annonce": ""
+    }
+   },
+   "reglages": {
+    "grades": null,
+    "salPoste": {
+     "RH": 0,
+     "Patron": 100000,
+     "Co Patron": 100000,
+     "Comptable": 0,
+     "Graphiste": 0,
+     "Commercial": 0,
+     "Responsable Commercial": 20000,
+     "Assistant de Direction": 0,
+     "Responsable Runner": 0,
+     "DRH": 0
+    },
+    "rolesDiscord": [
+     {
+      "id": "1245400912835510286",
+      "role": "direction"
+     },
+     {
+      "id": "1468694481153818674",
+      "role": "direction"
+     },
+     {
+      "id": "1549212191432118384",
+      "role": "assistdir"
+     },
+     {
+      "id": "1246581064219230250",
+      "role": "rh"
+     },
+     {
+      "id": "1472927781192208518",
+      "role": "comptable"
+     },
+     {
+      "id": "1498757191044305086",
+      "role": "respcom"
+     },
+     {
+      "id": "1246586673140203601",
+      "role": "commercial"
+     },
+     {
+      "id": "1574891946634248373",
+      "role": "resprunner"
+     }
+    ],
+    "prix": 5,
+    "primeBase": 5000,
+    "prixRecrue": 4000,
+    "prixBidonCom": 50,
+    "limite": 24000,
+    "objectif": 375000,
+    "capBidons": 50
+   }
+  },
+  {
+   "v": 0,
+   "maj": 1796737829368,
+   "par": "—",
+   "cfg": {
+    "theme": {},
+    "menu": {
+     "haut": {},
+     "cartes": {},
+     "liens": []
+    },
+    "textes": {},
+    "retouches": [],
+    "listes": [],
+    "pages": [],
+    "regles": {
+     "grades": {},
+     "reglages": {},
+     "salPoste": {},
+     "fSalaire": "",
+     "fPrime": ""
+    },
+    "roles": [],
+    "autos": [],
+    "bot": {
+     "trolls": "",
+     "panneaux": []
+    },
+    "public": {
+     "textes": {},
+     "accent": "",
+     "annonce": ""
+    }
+   },
+   "reglages": {
+    "grades": null,
+    "salPoste": {
+     "RH": 0,
+     "Patron": 100000,
+     "Co Patron": 100000,
+     "Comptable": 0,
+     "Graphiste": 0,
+     "Commercial": 0,
+     "Responsable Commercial": 20000,
+     "Assistant de Direction": 0,
+     "Responsable Runner": 0,
+     "DRH": 0
+    },
+    "rolesDiscord": [
+     {
+      "id": "1245400912835510286",
+      "role": "direction"
+     },
+     {
+      "id": "1468694481153818674",
+      "role": "direction"
+     },
+     {
+      "id": "1549212191432118384",
+      "role": "assistdir"
+     },
+     {
+      "id": "1246581064219230250",
+      "role": "rh"
+     },
+     {
+      "id": "1472927781192208518",
+      "role": "comptable"
+     },
+     {
+      "id": "1498757191044305086",
+      "role": "respcom"
+     },
+     {
+      "id": "1246586673140203601",
+      "role": "commercial"
+     },
+     {
+      "id": "1574891946634248373",
+      "role": "resprunner"
+     }
+    ],
+    "prix": 5,
+    "primeBase": 5000,
+    "prixRecrue": 4000,
+    "prixBidonCom": 50,
+    "limite": 24000,
+    "objectif": 375000,
+    "capBidons": 50
+   }
+  }
+ ],
+ "dev": {
   "cfg": {
    "theme": {
     "accent": "#9b6dd6",
@@ -89114,158 +89321,8 @@
     "annonce": ""
    }
   },
-  "essais": [],
-  "maj": 1796738653835,
-  "par": "Diego Herrera"
- },
- "devHist": [
-  {
-   "v": 0,
-   "maj": 1796737829368,
-   "par": "—",
-   "cfg": {
-    "theme": {},
-    "menu": {
-     "haut": {},
-     "cartes": {},
-     "liens": []
-    },
-    "textes": {},
-    "retouches": [],
-    "listes": [],
-    "pages": [],
-    "regles": {
-     "grades": {},
-     "reglages": {},
-     "salPoste": {},
-     "fSalaire": "",
-     "fPrime": ""
-    },
-    "roles": [],
-    "autos": [],
-    "bot": {
-     "trolls": "",
-     "panneaux": []
-    },
-    "public": {
-     "textes": {},
-     "accent": "",
-     "annonce": ""
-    }
-   },
-   "reglages": {
-    "grades": null,
-    "salPoste": {
-     "RH": 0,
-     "Patron": 100000,
-     "Co Patron": 100000,
-     "Comptable": 0,
-     "Graphiste": 0,
-     "Commercial": 0,
-     "Responsable Commercial": 20000,
-     "Assistant de Direction": 0,
-     "Responsable Runner": 0,
-     "DRH": 0
-    },
-    "rolesDiscord": [
-     {
-      "id": "1245400912835510286",
-      "role": "direction"
-     },
-     {
-      "id": "1468694481153818674",
-      "role": "direction"
-     },
-     {
-      "id": "1549212191432118384",
-      "role": "assistdir"
-     },
-     {
-      "id": "1246581064219230250",
-      "role": "rh"
-     },
-     {
-      "id": "1472927781192208518",
-      "role": "comptable"
-     },
-     {
-      "id": "1498757191044305086",
-      "role": "respcom"
-     },
-     {
-      "id": "1246586673140203601",
-      "role": "commercial"
-     },
-     {
-      "id": "1574891946634248373",
-      "role": "resprunner"
-     }
-    ],
-    "prix": 5,
-    "primeBase": 5000,
-    "prixRecrue": 4000,
-    "prixBidonCom": 50,
-    "limite": 24000,
-    "objectif": 375000,
-    "capBidons": 50
-   }
-  }
- ],
- "dev": {
-  "cfg": {
-   "theme": {},
-   "menu": {
-    "haut": {},
-    "cartes": {},
-    "liens": []
-   },
-   "textes": {},
-   "retouches": [
-    {
-     "id": "rtmxer8qpmp635",
-     "vue": "accueil",
-     "type": "texte",
-     "cle": "Fabriquer le site sans code",
-     "masque": true
-    },
-    {
-     "id": "rtmxer9ju0vtoi",
-     "vue": "commercial",
-     "type": "bloc",
-     "cle": "Contrats entreprises",
-     "masque": true
-    },
-    {
-     "id": "rtmxer9ppn8tq8",
-     "vue": "accueil",
-     "type": "bloc",
-     "cle": "Mode DEV",
-     "masque": true
-    }
-   ],
-   "listes": [],
-   "pages": [],
-   "regles": {
-    "grades": {},
-    "reglages": {},
-    "salPoste": {},
-    "fSalaire": "",
-    "fPrime": ""
-   },
-   "roles": [],
-   "autos": [],
-   "bot": {
-    "trolls": "",
-    "panneaux": []
-   },
-   "public": {
-    "textes": {},
-    "accent": "",
-    "annonce": ""
-   }
-  },
-  "v": 1,
-  "maj": 1796737829368,
+  "v": 2,
+  "maj": 1796738747497,
   "par": "Diego Herrera"
  },
  "_app": "C-158"
