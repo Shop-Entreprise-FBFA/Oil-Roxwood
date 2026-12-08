@@ -18,7 +18,7 @@ const dClone = o => JSON.parse(JSON.stringify(o === undefined ? null : o));
 const dUid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 function devVide() {
-  return { theme: {}, menu: { haut: {}, cartes: {}, liens: [] }, textes: {}, retouches: [], listes: [], pages: [],
+  return { theme: {}, menu: { haut: {}, cartes: {}, liens: [], vides: [] }, textes: {}, retouches: [], listes: [], pages: [],
     regles: { grades: {}, reglages: {}, salPoste: {}, fSalaire: '', fPrime: '' }, roles: [], autos: [], bot: { trolls: '', panneaux: [] }, public: { textes: {}, accent: '', annonce: '' } };
 }
 /* Complète SUR PLACE les rubriques manquantes : le brouillon doit rester le même objet d'un appel à l'autre. */
@@ -237,6 +237,7 @@ function devCartes(hub, base) {
   const m = CFG().menu, l = base.slice();
   devPagesVisibles().filter(p => devHubDe(p) === hub).forEach(p => l.push({ emoji: p.ico || '📄', titre: p.nom, sub: p.sous || '', view: p.id, couleur: devCoul(p.couleur) || '#E8A020' }));
   (m.liens || []).forEach((x, i) => { if (devUrl(x.url) && devHubDe(x) === hub) l.push({ emoji: x.ico || '🔗', titre: x.nom, sub: 'Lien externe', view: 'accueil', couleur: '#8A97AB', go: `devLien(${i})`, cle: x.id }); });
+  (m.vides || []).filter(x => x.hub === hub).forEach(x => l.push({ emoji: '', titre: '', sub: '', view: 'accueil', couleur: '', cle: x.id, vide: true }));
   if (hub === 'accueil' && devPeut()) l.push({ emoji: '🛠️', titre: 'Mode DEV', sub: 'Fabriquer le site sans code', view: 'devmode', couleur: '#E8A020' });
   return l.map((c, i) => {
     const r = (m.cartes || {})[c.cle || c.view] || {};
@@ -245,7 +246,12 @@ function devCartes(hub, base) {
   }).filter(x => !x.cache).sort((a, b) => a.o - b.o).map(x => x.c);
 }
 const cartesHTMLUsine = cartesHTML;
-cartesHTML = function (cartes) { return cartesHTMLUsine(DEV_HUBS[VIEW] ? devCartes(VIEW, cartes) : cartes); };
+let DEV_RENDUES = [];                       // les cartes affichées, dans l'ordre : sert à les placer et à les déplacer
+cartesHTML = function (cartes) {
+  if (!DEV_HUBS[VIEW]) { DEV_RENDUES = []; return cartesHTMLUsine(cartes); }
+  DEV_RENDUES = devCartes(VIEW, cartes);
+  return cartesHTMLUsine(DEV_RENDUES);
+};
 
 let DEV_NAV_USINE = null;
 function devPagesVisibles() {
@@ -309,12 +315,108 @@ function devStyleRetouche(el, r) {
   if (+r.taille && +r.taille !== 100) el.style.zoom = Math.min(250, Math.max(40, +r.taille)) / 100;
   if (+r.largeur) { el.style.width = r.largeur + '%'; el.style.gridColumn = r.largeur >= 100 ? '1 / -1' : ''; }
 }
+/* ---------- placer, déplacer, étirer les cartes ----------
+   Tant qu'aucune carte d'un pôle n'a de taille ni de case vide, l'affichage d'origine ne change pas.
+   Sinon : grille de 60 colonnes (on peut en mettre 2, 3, 4, 5 ou 6 par ligne). Sur téléphone, tout s'empile. */
+let DEV_RANGER = false, DEV_GLISSE = null;
+const devCleCarte = c => c.cle || c.view;
+function devGrilleCartes() { const c = document.querySelector('#main .pole-carte, #main .dv-case-vide'); return c ? c.parentNode : null; }
+function devMiseEnPage() {
+  if (!DEV_HUBS[VIEW]) return;
+  const g = devGrilleCartes(); if (!g || g.children.length !== DEV_RENDUES.length) return;
+  const m = CFG().menu, perso = DEV_RENDUES.some(c => c.vide || ((m.cartes || {})[devCleCarte(c)] || {}).l || ((m.cartes || {})[devCleCarte(c)] || {}).h);
+  devGrille60(g, perso);
+  [...g.children].forEach((el, i) => {
+    const c = DEV_RENDUES[i], r = (m.cartes || {})[devCleCarte(c)] || {};
+    el.dataset.cle = devCleCarte(c);
+    if (c.vide && !el.classList.contains('dv-case-vide')) {
+      el.className = 'dv-case-vide'; el.removeAttribute('onclick'); el.removeAttribute('tabindex'); el.removeAttribute('role'); el.removeAttribute('title'); el.innerHTML = '';
+    }
+    if (perso) { el.style.gridColumn = 'span ' + Math.min(60, Math.max(10, +r.l || 20)); el.style.minHeight = +r.h ? r.h + 'px' : ''; }
+    if (!DEV_RANGER) return;
+    el.draggable = true;
+    if (!el.querySelector(':scope > .dv-poignee')) {
+      el.insertAdjacentHTML('beforeend', `<i class="dv-poignee" title="Étirer"></i>${c.vide ? '<button type="button" class="dv-oter" title="Retirer la case vide">✕</button>' : ''}`);
+    }
+  });
+}
+/* En « style en ligne important » : le site impose ses propres colonnes (ex. 3 quand il y a 6 cartes). */
+function devGrille60(g, oui) {
+  if (!oui) return;
+  g.classList.add('dv-cartes');
+  g.style.setProperty('grid-template-columns', 'repeat(60,minmax(0,1fr))', 'important');
+}
+/* Fige les largeurs actuelles avant le premier changement, pour que rien d'autre ne bouge. */
+function devFigerCartes() {
+  const g = devGrilleCartes(), m = devBrouillon().cfg.menu; if (!g) return;
+  const large = g.clientWidth;
+  [...g.children].forEach(el => {
+    const k = el.dataset.cle; m.cartes[k] = m.cartes[k] || {};
+    if (!m.cartes[k].l) m.cartes[k].l = Math.min(60, Math.max(10, Math.round(el.offsetWidth / large * 12) * 5));
+  });
+}
+function devOrdreCartes(cles) { const m = devBrouillon().cfg.menu; cles.forEach((k, n) => { m.cartes[k] = m.cartes[k] || {}; m.cartes[k].ordre = n; }); }
+function devRanger(oui) {
+  DEV_RANGER = oui === undefined ? !DEV_RANGER : oui;
+  if (DEV_RANGER && DEV_PINCEAU) devPinceau();
+  document.body.classList.toggle('dv-ranger', DEV_RANGER);
+  if (DEV_HUBS[VIEW]) show(VIEW); else devBandeau();
+  if (DEV_RANGER) toast('✋ Attrape une carte pour la déplacer, tire son coin pour l’agrandir', 6000);
+}
+function devCaseVide() { devMemoriser(); devFigerCartes(); devBrouillon().cfg.menu.vides.push({ id: dUid('v'), hub: VIEW }); devToucher(true); show(VIEW); }
+function devCartesOrigine() {
+  if (!confirm('Remettre les cartes de cette page comme à l’origine ?')) return;
+  devMemoriser();
+  const m = devBrouillon().cfg.menu;
+  DEV_RENDUES.forEach(c => { const r = m.cartes[devCleCarte(c)]; if (r) { delete r.l; delete r.h; delete r.ordre; } });
+  m.vides = m.vides.filter(x => x.hub !== VIEW);
+  devToucher(true); show(VIEW);
+}
+['click', 'keydown'].forEach(type => document.addEventListener(type, e => {      // en rangement, un clic n'ouvre pas la carte
+  if (!DEV_RANGER || !devOn() || !e.target.closest || !e.target.closest('#main [data-cle]')) return;
+  if (type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+  e.preventDefault(); e.stopPropagation();
+  const x = e.target.closest('.dv-oter');
+  if (x) { devMemoriser(); const m = devBrouillon().cfg.menu, k = x.parentNode.dataset.cle; m.vides = m.vides.filter(v => v.id !== k); delete m.cartes[k]; devToucher(true); show(VIEW); }
+}, true));
+document.addEventListener('dragstart', e => {
+  const c = DEV_RANGER && e.target.closest && e.target.closest('#main [data-cle]'); if (!c) return;
+  DEV_GLISSE = c.dataset.cle; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text', DEV_GLISSE); c.classList.add('dv-enmain');
+});
+document.addEventListener('dragover', e => { if (DEV_GLISSE && e.target.closest && e.target.closest('#main [data-cle]')) e.preventDefault(); });
+document.addEventListener('dragend', () => { DEV_GLISSE = null; document.querySelectorAll('.dv-enmain').forEach(x => x.classList.remove('dv-enmain')); });
+document.addEventListener('drop', e => {
+  const cible = DEV_GLISSE && e.target.closest && e.target.closest('#main [data-cle]'); if (!cible) return;
+  e.preventDefault();
+  const de = DEV_GLISSE; DEV_GLISSE = null;
+  const cles = [...cible.parentNode.children].map(x => x.dataset.cle), i = cles.indexOf(de), j = cles.indexOf(cible.dataset.cle);
+  if (i < 0 || j < 0 || i === j) return;
+  devMemoriser(); cles.splice(j, 0, cles.splice(i, 1)[0]); devOrdreCartes(cles); devToucher(true); show(VIEW);
+});
+document.addEventListener('pointerdown', e => {
+  const p = DEV_RANGER && e.target.closest && e.target.closest('#main [data-cle] > .dv-poignee'); if (!p) return;
+  e.preventDefault(); e.stopPropagation();
+  const el = p.parentNode, g = el.parentNode;
+  el.draggable = false;
+  devMemoriser(); devFigerCartes();
+  const m = devBrouillon().cfg.menu, k = el.dataset.cle, x0 = e.clientX, y0 = e.clientY, w0 = el.offsetWidth, h0 = el.offsetHeight, large = g.clientWidth;
+  devGrille60(g, true); [...g.children].forEach(x => { x.style.gridColumn = 'span ' + m.cartes[x.dataset.cle].l; });
+  const bouge = ev => {
+    m.cartes[k].l = Math.min(60, Math.max(10, Math.round((w0 + ev.clientX - x0) / large * 12) * 5));
+    el.style.gridColumn = 'span ' + m.cartes[k].l;
+    if (Math.abs(ev.clientY - y0) > 15) { m.cartes[k].h = Math.max(120, Math.round((h0 + ev.clientY - y0) / 20) * 20); el.style.minHeight = m.cartes[k].h + 'px'; }
+  };
+  const fin = () => { removeEventListener('pointermove', bouge); removeEventListener('pointerup', fin); devToucher(true); show(VIEW); };
+  addEventListener('pointermove', bouge); addEventListener('pointerup', fin);
+}, true);
+
 function devRetoucher() {
   const vue = VIEW;
   (CFG().retouches || []).filter(r => r.vue === vue || r.vue === '*').forEach(r => {
     devCibles(r.type).forEach(({ el, titre }) => {
       const cle = el.dataset.dvCle || dCle(titre);
       if (cle !== r.cle) return;
+      if (r.masque && (el.dataset.cle === 'devmode' || (el.closest('.pole-carte') || {}).dataset?.cle === 'devmode')) return;   // la porte du mode DEV reste visible
       el.dataset.dvCle = cle;
       if (r.type === 'colonne') {
         const tab = el.closest('table'), i = [...el.parentNode.children].indexOf(el);
@@ -342,7 +444,7 @@ function devApresRendu() {
   const m = document.getElementById('main'); if (!m) return;
   if (!DEV_OBS) DEV_OBS = new MutationObserver(() => { clearTimeout(DEV_OBS_T); DEV_OBS_T = setTimeout(devApresRendu, 60); });
   DEV_OBS.disconnect();
-  try { if (VIEW !== 'devmode') { devRetoucher(); devTextes(m); } devTextes(document.getElementById('topbarApp')); }
+  try { if (VIEW !== 'devmode') { devMiseEnPage(); devRetoucher(); devTextes(m); } devTextes(document.getElementById('topbarApp')); }
   catch (e) { console.warn('[DEV] retouches', e); }
   DEV_OBS.observe(m, { childList: true, subtree: true });
 }
@@ -387,12 +489,13 @@ function devBandeau() {
   const n = devChangements().length;
   b.innerHTML = `<b>📝 BROUILLON</b><span class="sp">${DEV_SANS ? 'Personnalisation ignorée (?sansdev)' : 'Les autres ne voient rien'}</span>
     <button class="btn btn-sm" onclick="show('devmode')">🛠️ Éditeur</button>
+    ${DEV_HUBS[VIEW] ? `<button class="btn btn-sm${DEV_RANGER ? ' btn-gold' : ''}" onclick="devRanger()">✋ ${DEV_RANGER ? 'Terminer' : 'Déplacer les cartes'}</button>${DEV_RANGER ? '<button class="btn btn-sm" onclick="devCaseVide()">＋ Case vide</button><button class="btn btn-sm" onclick="devAnnuler();show(VIEW)">↶</button><button class="btn btn-sm" onclick="devCartesOrigine()">Origine</button>' : ''}` : ''}
     ${VIEW !== 'devmode' && !String(VIEW).startsWith('x_') ? `<button class="btn btn-sm${DEV_PINCEAU ? ' btn-gold' : ''}" onclick="devPinceau()">✏️ ${DEV_PINCEAU ? 'Terminer les retouches' : 'Retoucher cette page'}</button>` : ''}
     <button class="btn btn-sm btn-gold" onclick="DEV_ONGLET='publier';show('devmode')">🚀 Mettre en ligne (${n})</button>
     <button class="btn btn-sm" onclick="devQuitter()">✕ Quitter</button>`;
 }
 function devEntrer() { if (!devPeut()) return; sessionStorage.setItem('orx_dev', '1'); devBrouillon(); devEnregistrer(); devAppliquerTout(); show('devmode'); }
-function devQuitter() { DEV_PINCEAU = false; document.body.classList.remove('dv-pinceau'); sessionStorage.removeItem('orx_dev'); devAppliquerTout(); show('accueil'); toast('Tu vois maintenant le site comme tout le monde'); }
+function devQuitter() { DEV_PINCEAU = false; DEV_RANGER = false; document.body.classList.remove('dv-pinceau', 'dv-ranger'); sessionStorage.removeItem('orx_dev'); devAppliquerTout(); show('accueil'); toast('Tu vois maintenant le site comme tout le monde'); }
 function devAppliquerTout() {
   try { devRoles(); devAppliquerTheme(); if (sessionStorage.getItem('orx_auth') === '1') devMenu(); } catch (e) { console.warn('[DEV]', e); }
 }

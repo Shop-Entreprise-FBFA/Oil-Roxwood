@@ -389,7 +389,7 @@ function eTextes() {
       ${Object.entries(cfg.public.textes).map(([a, b], i) => `<div class="dv-rang"><span style="flex:1">${esc(a)} → <b>${esc(b)}</b></span><button class="btn btn-sm" onclick="devPublicRetire(${i})">🗑️</button></div>`).join('')}
       <p class="hint">Visible sur les pages publiques après la mise en ligne.</p>`)}</div>`;
 }
-function devPinceau() { DEV_PINCEAU = !DEV_PINCEAU; document.body.classList.toggle('dv-pinceau', DEV_PINCEAU); devBandeau(); if (DEV_PINCEAU) toast('✏️ Clique sur un titre, une colonne, un bouton ou une carte', 5000); }
+function devPinceau() { if (!DEV_PINCEAU && DEV_RANGER) devRanger(false); DEV_PINCEAU = !DEV_PINCEAU; document.body.classList.toggle('dv-pinceau', DEV_PINCEAU); devBandeau(); if (DEV_PINCEAU) toast('✏️ Clique sur un titre, une colonne, un bouton ou une carte', 5000); }
 let DEV_CIBLE = [];
 document.addEventListener('click', e => {
   if (!DEV_PINCEAU || !devOn() || !e.target.closest('#main')) return;
@@ -510,7 +510,7 @@ async function devPublier() {
   S.dev = { cfg, v: ((S.dev && S.dev.v) || 0) + 1, maj: nowSrv(), par: devQui() };
   S.devDraft = null; DEV_ANNULE.length = 0;
   jlog(`Mode DEV · mise en ligne v${S.dev.v} : ${l.map(x => x[1]).join(' · ').slice(0, 300)}`);
-  sessionStorage.removeItem('orx_dev'); DEV_PINCEAU = false; document.body.classList.remove('dv-pinceau');
+  sessionStorage.removeItem('orx_dev'); DEV_PINCEAU = false; DEV_RANGER = false; document.body.classList.remove('dv-pinceau', 'dv-ranger');
   save(); await sbPushNow(true); devAppliquerTout(); show('devmode');
   toast(`🚀 Version ${S.dev.v} en ligne`, 6000);
 }
