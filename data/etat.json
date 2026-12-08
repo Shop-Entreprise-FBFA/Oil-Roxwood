@@ -71165,8 +71165,8 @@
   }
  },
  "_cid": "mf2eg7ociqf",
- "_maj": 1796764544200,
- "_rev": "fkvqopvqab7-mxf77yq3",
+ "_maj": 1796764563588,
+ "_rev": "jw814b0swmq-mxf78b3p",
  "_majSec": {
   "fer": 1796756877969,
   "fact": 1796752902502,
@@ -71175,9 +71175,9 @@
   "sheets": 1796759010859,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796764520351,
+  "journal": 1796764563588,
   "pending": 1796408983490,
-  "prodDer": 1796764544200,
+  "prodDer": 1796764563588,
   "runners": 1796661381076,
   "absences": 1796764520351,
   "imported": 1796408983490,
@@ -71220,6 +71220,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796764564291,
+   "u": "William Rodriguez-Collins",
+   "a": "Produits dérivés : vente déclarée 1 × lots de noel à 30 000 $"
+  },
   {
    "t": 1796764521054,
    "u": "William Rodriguez-Collins",
@@ -72714,11 +72719,6 @@
    "t": 1795877113012,
    "u": "Diego Herrera",
    "a": "Facture reçue archivée : SafeGuard — 80 000 $"
-  },
-  {
-   "t": 1795877098461,
-   "u": "Diego Herrera",
-   "a": "Facture reçue archivée : SafeGuard — 80 000 $"
   }
  ],
  "prodDer": {
@@ -73523,6 +73523,22 @@
     "date": "2026-12-08",
     "qui": "William Rodriguez-Collins",
     "q": {}
+   },
+   {
+    "date": "2026-12-08",
+    "qui": "William Rodriguez-Collins",
+    "q": {
+     "lots de noel": 1
+    },
+    "pr": {
+     "lots de noel": 30000
+    },
+    "cat": {
+     "lots de noel": 30000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -73864,7 +73880,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T21:15:48.747Z",
+  "maj": "2026-12-08T21:16:04.789Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
