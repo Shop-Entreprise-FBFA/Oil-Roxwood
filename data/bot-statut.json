@@ -1,9 +1,9 @@
 {
- "t": "2026-12-08T13:30:45+00:00",
+ "t": "2026-12-08T13:32:56+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 110,
- "uptime_s": 26182,
+ "latence_ms": 104,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1685,
  "cogs": [
@@ -26,6 +26,7 @@
   "ContratCog",
   "ContratTravailCog",
   "DepartDiscordCog",
+  "DevSiteCog",
   "EntreprisesCog",
   "FactureCog",
   "GazetteCog",
@@ -59,17 +60,8 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 2,
- "top_cmds": [
-  [
-   "add",
-   1
-  ],
-  [
-   "cloture-commande",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -2113,6 +2105,12 @@
    "type": "texte"
   },
   {
+   "id": "1579793158710108260",
+   "nom": "nelson-schmitt",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1579275638282657823",
    "nom": "yanis-hamadi",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
@@ -2344,12 +2342,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・klan-ozumiya",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1579793158710108260",
-   "nom": "nelson-schmitt",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   }
  ],
