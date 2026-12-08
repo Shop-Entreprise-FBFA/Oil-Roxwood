@@ -1,0 +1,471 @@
+/* ================== MODE DEV · moteur ==================
+   Tout ce que la direction fabrique sans code vit dans trois rubriques de S :
+     S.dev       { cfg, v, maj, par }   la version EN LIGNE, vue par tout le monde
+     S.devDraft  { cfg, essais, maj, par }  le brouillon, partagé entre les comptes Direction
+     S.devHist   [ … ]                  les versions précédentes, pour revenir en arrière
+   Les lignes saisies dans les listes sont dans S._tables.oilroxwood_dev_data (fusion ligne par ligne).
+
+   Ce fichier ne réécrit pas admin.html : il enveloppe quelques fonctions globales
+   (show, allowedViews, salaireDe, primeProj). Sans configuration, rien ne change.
+   Issue de secours : ouvrir admin.html?sansdev ignore toute la personnalisation. */
+
+const DEV_SANS = /[?&]sansdev/.test(location.search);
+const DEV_TABLE = 'oilroxwood_dev_data';
+SEC_KEYS.push('dev', 'devDraft', 'devHist');
+TABLES_LIGNE[DEV_TABLE] = 'id';
+
+const dClone = o => JSON.parse(JSON.stringify(o === undefined ? null : o));
+const dUid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+function devVide() {
+  return { theme: {}, menu: { items: {}, haut: {}, groupes: [], liens: [] }, textes: {}, retouches: [], listes: [], pages: [],
+    regles: { grades: {}, reglages: {}, salPoste: {}, fSalaire: '', fPrime: '' }, roles: [], autos: [], bot: { trolls: '', panneaux: [] }, public: { textes: {}, accent: '', annonce: '' } };
+}
+/* Complète SUR PLACE les rubriques manquantes : le brouillon doit rester le même objet d'un appel à l'autre. */
+function devCompleter(o) {
+  const v = devVide();
+  Object.keys(v).forEach(k => {
+    if (o[k] == null) o[k] = v[k];
+    else if (['menu', 'regles', 'bot', 'public'].includes(k)) Object.keys(v[k]).forEach(x => { if (o[k][x] == null) o[k][x] = v[k][x]; });
+  });
+  return o;
+}
+function devNormer(c) { return devCompleter(Object.assign({}, c || {})); }
+function devPeut() {
+  if (sessionStorage.getItem('orx_auth') !== '1') return false;
+  if (sessionStorage.getItem('orx_user') === 'SECOURS') return true;
+  const cu = currentUser();
+  return !!cu && (cu.role === 'direction' || estDev(cu.did));
+}
+function devOn() { return sessionStorage.getItem('orx_dev') === '1' && devPeut(); }
+function devLive() { return devNormer(S.dev && S.dev.cfg); }
+function devBrouillon() {
+  if (!S.devDraft || !S.devDraft.cfg) S.devDraft = { cfg: dClone(devLive()), essais: [], maj: nowSrv(), par: devQui() };
+  devCompleter(S.devDraft.cfg);
+  return S.devDraft;
+}
+/* La configuration à AFFICHER : le brouillon pour qui est en mode DEV, la version en ligne pour les autres. */
+function CFG() {
+  if (DEV_SANS) return devVide();
+  return devOn() && S.devDraft && S.devDraft.cfg ? devCompleter(S.devDraft.cfg) : devLive();
+}
+function devQui() { return (currentUser() || {}).user || sessionStorage.getItem('orx_user') || '?'; }
+
+/* ---------- données des listes ---------- */
+function devLignes(listeId) {
+  const live = ((S._tables && S._tables[DEV_TABLE]) || []).filter(r => r && r.liste === listeId);
+  const supp = new Set(S._tablesSupp || []);
+  const vives = live.filter(r => !supp.has(DEV_TABLE + ':' + r.id));
+  if (!devOn()) return vives;
+  const essais = ((S.devDraft && S.devDraft.essais) || []);
+  const caches = new Set(essais.filter(r => r.supprime).map(r => r.id)), modifs = new Map(essais.filter(r => !r.supprime).map(r => [r.id, r]));
+  const base = vives.filter(r => !caches.has(r.id)).map(r => modifs.get(r.id) || r);
+  const ids = new Set(vives.map(r => r.id));
+  return base.concat(essais.filter(r => !r.supprime && !ids.has(r.id) && r.liste === listeId));
+}
+function devEcrireLigne(row) {
+  if (devOn()) {                                              // en brouillon : des essais, jamais les vraies données
+    const d = devBrouillon(); d.essais = (d.essais || []).filter(r => r.id !== row.id); d.essais.push(row);
+  } else {
+    S._tables = S._tables || {}; const t = (S._tables[DEV_TABLE] = (S._tables[DEV_TABLE] || []).slice());
+    const i = t.findIndex(r => r.id === row.id); if (i < 0) t.push(row); else t[i] = row;
+  }
+}
+function devSupprimerLigne(id) {
+  if (devOn()) {
+    const d = devBrouillon(); d.essais = (d.essais || []).filter(r => r.id !== id); d.essais.push({ id, supprime: true });
+  } else {
+    tombeLigne(DEV_TABLE, id);
+    if (S._tables && S._tables[DEV_TABLE]) S._tables[DEV_TABLE] = S._tables[DEV_TABLE].filter(r => r.id !== id);
+  }
+}
+function devPeutEcrireListe() { return RoxwoodGH.peutEcrire() || devOn(); }
+function devEnregistrer() { save(); sbPushNow(true); }
+
+/* ---------- les noms utilisables dans les formules ---------- */
+const devListe = (cfg, id) => (cfg.listes || []).find(l => l.id === id);
+const devListeNom = (cfg, nom) => (cfg.listes || []).find(l => l.nom.trim().toLowerCase() === String(nom).trim().toLowerCase());
+const devChampNom = (liste, nom) => (liste.champs || []).find(c => c.nom.trim().toLowerCase() === String(nom).trim().toLowerCase());
+
+function devSite() {
+  const r = S.runners || [];
+  const som = f => r.reduce((s, x) => { try { return s + (+f(x) || 0); } catch (e) { return s; } }, 0);
+  return {
+    'effectif': () => r.length, 'barils': () => som(x => x.barils), 'salaires': () => som(salaireDe), 'primes': () => som(primeProj),
+    'semaine': () => +S.settings.semaine || 0, 'prix du baril': () => +S.settings.prix || 0,
+    'quotas atteints': () => r.filter(x => { try { return quotaOK(x); } catch (e) { return false; } }).length
+  };
+}
+function devValeur(cfg, liste, row, champ, pile) {
+  if (champ.type !== 'calcul') {
+    const v = row.v ? row.v[champ.id] : undefined;
+    if (champ.type === 'nombre' || champ.type === 'argent') return DevFormules.nombre(v);
+    if (champ.type === 'case') return !!v;
+    return v == null ? '' : v;
+  }
+  pile = pile || new Set();
+  if (pile.has(champ.id)) throw new Error('Le calcul « ' + champ.nom + ' » dépend de lui-même');
+  pile.add(champ.id);
+  const res = DevFormules.calculer(champ.formule, devRef(cfg, liste, row, pile));
+  pile.delete(champ.id);
+  if (!res.ok) throw new Error(res.err);
+  return res.v;
+}
+function devRef(cfg, liste, row, pile) {
+  return nom => {
+    const p = nom.indexOf('.');
+    if (p > 0) {
+      const a = nom.slice(0, p).trim(), b = nom.slice(p + 1).trim();
+      if (a.toLowerCase() === 'site') { const f = devSite()[b.toLowerCase()]; if (f) return f(); throw new Error('Donnée du site inconnue : ' + b); }
+      const l = devListeNom(cfg, a); if (!l) throw new Error('Liste inconnue : ' + a);
+      const c = devChampNom(l, b); if (!c) throw new Error('« ' + a + ' » n’a pas de colonne « ' + b + ' »');
+      return devLignes(l.id).map(r => devValeur(cfg, l, r, c, pile));
+    }
+    if (liste && row) { const c = devChampNom(liste, nom); if (c) return devValeur(cfg, liste, row, c, pile); }
+    throw new Error('Donnée inconnue : [' + nom + ']');
+  };
+}
+function devFormat(v, f) {
+  if (typeof v === 'boolean') return v ? 'Oui' : 'Non';
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.map(x => devFormat(x, f)).join(', ');
+  const n = Math.round((+v || 0) * 100) / 100;
+  if (f === 'argent') return money(n);
+  if (f === 'pourcent') return (Math.round(n * 1000) / 10).toLocaleString('fr-FR') + ' %';
+  return n.toLocaleString('fr-FR');
+}
+
+/* ---------- employés ---------- */
+function devEmployes() {
+  const m = new Map();
+  [...((S.sheets && S.sheets.rh) || []), ...(S.runners || [])].forEach(x => { const n = String((x && x.nom) || '').trim(); if (n) m.set(n.toLowerCase(), n); });
+  return [...m.values()].sort((a, b) => a.localeCompare(b));
+}
+function devDiscordDe(nom) {
+  const r = rhRowOf(nom); let d = String((r && r.discord) || '').replace(/\D/g, '');
+  if (d.length < 15) { const u = (S.users || []).find(x => String(x.user || '').toLowerCase() === String(nom || '').toLowerCase()); d = String((u && u.did) || ''); }
+  return d.length >= 15 ? d : '';
+}
+
+/* ================== PAIE : formules personnelles (toujours la version EN LIGNE) ================== */
+const salaireDeUsine = salaireDe, primeProjUsine = primeProj;
+function devVarsPaie(r, salaire, prime) {
+  const g = grade(r);
+  const v = {
+    'salaire actuel': salaire, 'prime actuelle': prime, 'barils': +r.barils || 0, 'quota': g.quota || 0, 'coefficient': g.mult || 0,
+    'grade': g.nom, 'poste': r.poste || '', 'nom': r.nom || '', 'quota atteint': (+r.barils || 0) >= (g.quota || 0),
+    'salaire fixe': salFixeDe(r.poste || ''), 'recrues': r.poste ? recruesAuto(r.nom) : 0
+  };
+  return nom => { const k = nom.toLowerCase(); if (k in v) return v[k]; throw new Error('Donnée inconnue : [' + nom + ']'); };
+}
+const DEV_VARS_PAIE = ['Salaire actuel', 'Prime actuelle', 'Barils', 'Quota', 'Coefficient', 'Grade', 'Poste', 'Nom', 'Quota atteint', 'Salaire fixe', 'Recrues'];
+function devPaie(formule, r, defaut, salaire, prime) {
+  if (!formule || DEV_SANS) return defaut;
+  const res = DevFormules.calculer(formule, devVarsPaie(r, salaire, prime));
+  if (!res.ok) { console.warn('[DEV] formule de paie ignorée :', res.err); return defaut; }   // une formule cassée ne casse jamais la paie
+  return Math.max(0, Math.round(DevFormules.nombre(res.v)));
+}
+salaireDe = function (r) {
+  const base = salaireDeUsine(r), f = S.dev && S.dev.cfg && S.dev.cfg.regles && S.dev.cfg.regles.fSalaire;
+  if (!f || r.absent || absDe(r.nom)) return base;
+  return devPaie(f, r, base, base, primeProjUsine(r));
+};
+primeProj = function (r) {
+  const base = primeProjUsine(r), f = S.dev && S.dev.cfg && S.dev.cfg.regles && S.dev.cfg.regles.fPrime;
+  if (!f || PRIMES_OFF) return base;
+  return devPaie(f, r, base, salaireDeUsine(r), base);
+};
+
+/* ================== APPARENCE ================== */
+const DEV_POLICES = ['Archivo', 'Big Shoulders Display', 'IBM Plex Mono', 'Segoe UI', 'Roboto', 'Poppins', 'Montserrat', 'Oswald', 'Bebas Neue', 'Inter', 'Rajdhani', 'Orbitron', 'Playfair Display', 'Comic Neue'];
+const DEV_WEB = ['Roboto', 'Poppins', 'Montserrat', 'Oswald', 'Bebas Neue', 'Inter', 'Rajdhani', 'Orbitron', 'Playfair Display', 'Comic Neue'];
+const devCoul = v => /^#[0-9a-f]{3,8}$/i.test(String(v || '').trim()) ? v.trim() : '';
+const devUrl = v => /^(https?:\/\/|assets\/)[^\s"'()<>\\]+$/i.test(String(v || '').trim()) ? v.trim() : '';
+function devCssTheme(t) {
+  t = t || {}; let css = '';
+  const a = devCoul(t.accent), f = devCoul(t.fond), p = devCoul(t.panneau), x = devCoul(t.texte), h = devCoul(t.barre), ti = devCoul(t.titres);
+  if (a) css += `:root,html{--accent:${a};--accent-2:${a};--ambre:${a};--ambre-clair:${a};--or1:${a};--or2:${a};--neon-p:${a};--neon-c:${a}}
+#navTop .nav-item.active,#navMore .nav-item.active{color:${a};box-shadow:inset 0 -3px ${a};background:${a}22}
+#main .btn-gold,.btn-gold{background:${a};border-color:${a}}#main .gold{color:${a}}#topbarApp::after{background:linear-gradient(90deg,transparent,${a},transparent)}
+#topbarApp .brand b{color:${a}}#main .panel h3{color:${a}}`;
+  if (f) css += `body,#app{background:${f}!important}:root{--bg:${f};--fond:${f}}`;
+  if (p) css += `#main .panel,.modal,#navMore{background:${p}!important}:root{--panel:${p};--plaque:${p}}`;
+  if (x) css += `#main,#main td,#main .panel,.modal{color:${x}}:root{--ink:${x};--vapeur:${x}}`;
+  if (h) css += `#topbarApp{background:${h}!important}`;
+  if (ti) css += `#main h2,#main h3,#main .panel h3,#main .topbar h2{color:${ti}!important}`;
+  const img = devUrl(t.image);
+  if (img) css += `#app{background:linear-gradient(rgba(5,10,18,${(100 - (t.imageVisible == null ? 30 : +t.imageVisible)) / 100}),rgba(5,10,18,${(100 - (t.imageVisible == null ? 30 : +t.imageVisible)) / 100})),url("${img}") center/cover fixed!important}`;
+  if (DEV_POLICES.includes(t.police)) css += `body,#main,#main td,#main .field,.modal{font-family:"${t.police}",system-ui,sans-serif!important}`;
+  if (DEV_POLICES.includes(t.policeTitre)) css += `#main h1,#main h2,#main h3,#navTop .nav-item,#topbarApp .brand{font-family:"${t.policeTitre}",system-ui,sans-serif!important}`;
+  if (+t.taille && +t.taille !== 100) css += `#main{zoom:${Math.min(160, Math.max(70, +t.taille)) / 100}}`;
+  if (t.arrondi !== undefined && t.arrondi !== '') css += `#main .panel,#main .btn,#main .field,#main input,#main select,#main textarea,.modal,.dv-bloc{border-radius:${Math.min(30, Math.max(0, +t.arrondi))}px!important}`;
+  if (t.ombres === false) css += `#main .panel{box-shadow:none!important}`;
+  if (t.bordure && devCoul(t.bordure)) css += `#main .panel{border-color:${t.bordure}!important}`;
+  if (t.particules === false) css += `#bgCanvas{display:none!important}`;
+  if (t.animations === false) css += `#main *,#main *::before,#main *::after{animation:none!important;transition:none!important}`;
+  if (t.hero === false) css += `#main .hero-sec{display:none!important}`;
+  if (t.menuCote) css += `@media(min-width:1000px){#navTop{position:fixed;left:0;top:var(--refonte-h);bottom:0;width:190px;flex-direction:column;align-items:stretch;margin:0;padding:14px 8px;background:rgba(8,15,25,.96);border-right:1px solid rgba(255,255,255,.1);z-index:40}#navTop .nav-item{text-align:left}#main{margin-left:190px}#topbarApp .brand{flex:1}}`;
+  if (t.css) css += '\n' + String(t.css).replace(/<\/?style/gi, '').replace(/@import[^;]*;?/gi, '');
+  return css;
+}
+function devAppliquerTheme() {
+  const t = CFG().theme || {};
+  let st = document.getElementById('devStyle');
+  if (!st) { st = document.createElement('style'); st.id = 'devStyle'; document.head.appendChild(st); }
+  const css = devCssTheme(t); if (st.textContent !== css) st.textContent = css;
+  [t.police, t.policeTitre].filter(p => DEV_WEB.includes(p)).forEach(p => {
+    const id = 'devPolice-' + p.replace(/\W/g, '');
+    if (!document.getElementById(id)) { const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(p).replace(/%20/g, '+') + '&display=swap'; document.head.appendChild(l); }
+  });
+  const logo = devUrl(t.logo), lg = document.getElementById('brandLogo');
+  if (lg) { if (!lg.dataset.usine) lg.dataset.usine = lg.getAttribute('src'); const voulu = logo || lg.dataset.usine; if (lg.getAttribute('src') !== voulu && (logo || lg.dataset.perso)) { lg.setAttribute('src', voulu); lg.dataset.perso = logo ? '1' : ''; } }
+}
+
+/* ================== MENU ================== */
+let DEV_NAV_USINE = null;
+function devPagesVisibles() {
+  const cfg = CFG(), role = rolePerso(), tout = devPeut() || sessionStorage.getItem('orx_user') === 'SECOURS';
+  return (cfg.pages || []).filter(p => tout || (p.roles || []).includes(role));
+}
+function devMenu() {
+  const top = document.getElementById('navTop'), plus = document.getElementById('navMore');
+  if (!top || !plus) return;
+  if (!DEV_NAV_USINE) DEV_NAV_USINE = { top: [...top.children], plus: [...plus.children].map(n => ({ n, enfants: n.classList.contains('nav-grp') ? [...n.children] : null })) };
+  /* retour à l'origine, puis on applique */
+  top.textContent = ''; DEV_NAV_USINE.top.forEach(n => { top.appendChild(n); devRestaurerBouton(n); });
+  plus.textContent = ''; DEV_NAV_USINE.plus.forEach(g => { plus.appendChild(g.n); if (g.enfants) { g.n.textContent = ''; g.enfants.forEach(e => { g.n.appendChild(e); devRestaurerBouton(e); }); } });
+  const m = CFG().menu, cfg = CFG();
+  const groupes = {};
+  plus.querySelectorAll(':scope > .nav-grp').forEach(g => { const s = g.querySelector('.nav-sec'); if (s) groupes[s.dataset.sec] = g; });
+  (m.groupes || []).forEach(g => {
+    if (!groupes[g.id]) {
+      const d = document.createElement('div'); d.className = 'nav-grp dv-ajout';
+      d.innerHTML = `<div class="nav-sec" data-sec="${esc(g.id)}">${esc(g.nom)}</div>`;
+      plus.insertBefore(d, plus.querySelector(':scope > .spacer')); groupes[g.id] = d;
+    } else groupes[g.id].querySelector('.nav-sec').textContent = g.nom;
+  });
+  const bouton = (vue, ico, nom) => {
+    const b = document.createElement('button'); b.className = 'nav-item dv-ajout'; b.dataset.view = vue;
+    b.innerHTML = `${esc(ico || '📄')} <span class="txt">${esc(nom)}</span>`; b.onclick = () => show(vue); return b;
+  };
+  devPagesVisibles().forEach(p => {
+    if (p.haut) top.insertBefore(bouton(p.id, '', p.nom), top.querySelector('[data-view="params"]'));
+    (groupes[p.groupe] || groupes.perso).appendChild(bouton(p.id, p.ico, p.nom));
+  });
+  (m.liens || []).forEach(l => {
+    const url = devUrl(l.url); if (!url) return;
+    const b = document.createElement('button'); b.className = 'nav-item dv-ajout'; b.innerHTML = `${esc(l.ico || '🔗')} <span class="txt">${esc(l.nom)}</span>`;
+    b.onclick = () => window.open(url, '_blank', 'noopener'); (groupes[l.groupe] || groupes.perso).appendChild(b);
+  });
+  if (devPeut()) { const b = bouton('devmode', '🛠️', 'Mode DEV'); (groupes.systeme || plus).appendChild(b); }
+  /* renommer, changer l'icône, déplacer, masquer */
+  const items = m.items || {};
+  plus.querySelectorAll('.nav-item[data-view]').forEach(b => {
+    const r = items[b.dataset.view]; if (!r || b.dataset.view === 'devmode') return;
+    if (r.groupe && groupes[r.groupe] && b.parentNode !== groupes[r.groupe]) groupes[r.groupe].appendChild(b);
+    const txt = b.querySelector('.txt'); if (r.nom && txt) txt.textContent = r.nom;
+    if (r.ico) { [...b.childNodes].forEach(n => { if (n !== txt) n.remove(); }); b.insertBefore(document.createTextNode(r.ico + ' '), txt); }
+    if (r.masque) b.classList.add('dv-masque');
+  });
+  Object.values(groupes).forEach(g => {
+    const l = [...g.querySelectorAll(':scope > .nav-item')];
+    l.map((b, i) => ({ b, o: (items[b.dataset.view] || {}).ordre ?? i })).sort((a, b) => a.o - b.o).forEach(x => g.appendChild(x.b));
+  });
+  [...top.querySelectorAll('.nav-item')].map((b, i) => ({ b, r: (m.haut || {})[b.dataset.view] || {}, i }))
+    .sort((a, b) => (a.r.ordre ?? a.i) - (b.r.ordre ?? b.i)).forEach(x => {
+      const txt = x.b.querySelector('.txt') || x.b; if (x.r.nom) txt.textContent = x.r.nom;
+      if (x.r.masque) x.b.classList.add('dv-masque');
+      top.appendChild(x.b);
+    });
+  applyPerms();
+  document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === VIEW));
+}
+function devRestaurerBouton(n) {
+  if (!n || !n.classList || !n.classList.contains('nav-item')) { if (n && n.classList && n.classList.contains('nav-sec')) { if (n.dataset.usine === undefined) n.dataset.usine = n.textContent; else n.textContent = n.dataset.usine; } return; }
+  if (n.dataset.usine === undefined) n.dataset.usine = n.innerHTML; else { n.innerHTML = n.dataset.usine; n.classList.remove('dv-masque'); }
+}
+
+/* ================== TEXTES & RETOUCHES des pages existantes ================== */
+const dTxt = el => String((el && el.textContent) || '').replace(/\s+/g, ' ').trim();
+/* La « clé » d'un titre : sans les chiffres, pour que « Détail par employé (6) » reste reconnu à 7. */
+const dCle = el => dTxt(el).replace(/[0-9]+/g, '#').slice(0, 80);
+function devTextes(racine) {
+  const t = CFG().textes || {}; if (!Object.keys(t).length || !racine) return;
+  const w = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
+  const noeuds = []; while (w.nextNode()) noeuds.push(w.currentNode);
+  noeuds.forEach(n => {
+    if (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) return;
+    if (n.parentNode && n.parentNode.closest && n.parentNode.closest('.dv-editeur')) return;
+    const k = n.nodeValue.trim(); if (k && t[k] !== undefined && t[k] !== k) n.nodeValue = n.nodeValue.replace(k, t[k]);
+  });
+}
+function devCibles(type) {
+  const m = document.getElementById('main'); if (!m) return [];
+  if (type === 'bloc') return [...m.querySelectorAll('.panel')].map(el => ({ el, titre: el.querySelector('h3,h2,.lbl,.pole-titre') })).filter(x => x.titre);
+  if (type === 'colonne') return [...m.querySelectorAll('th')].map(el => ({ el, titre: el }));
+  return [...m.querySelectorAll('button,h2,h3,.lbl,label,.hint,.sub,.pole-sub')].map(el => ({ el, titre: el }));
+}
+function devStyleRetouche(el, r) {
+  if (r.couleur && devCoul(r.couleur)) el.style.setProperty('color', r.couleur, 'important');
+  if (r.fond && devCoul(r.fond)) el.style.setProperty('background', r.fond, 'important');
+  if (+r.taille && +r.taille !== 100) el.style.zoom = Math.min(250, Math.max(40, +r.taille)) / 100;
+  if (+r.largeur) { el.style.width = r.largeur + '%'; el.style.gridColumn = r.largeur >= 100 ? '1 / -1' : ''; }
+}
+function devRetoucher() {
+  const vue = VIEW;
+  (CFG().retouches || []).filter(r => r.vue === vue || r.vue === '*').forEach(r => {
+    devCibles(r.type).forEach(({ el, titre }) => {
+      const cle = el.dataset.dvCle || dCle(titre);
+      if (cle !== r.cle) return;
+      el.dataset.dvCle = cle;
+      if (r.type === 'colonne') {
+        const tab = el.closest('table'), i = [...el.parentNode.children].indexOf(el);
+        if (!tab) return;
+        if (r.masque) tab.querySelectorAll('tr').forEach(tr => { const c = tr.children[i]; if (c) c.classList.add('dv-masque'); });
+        if (r.texte && el.textContent !== r.texte) el.textContent = r.texte;
+        devStyleRetouche(el, r); return;
+      }
+      if (r.masque) el.classList.add('dv-masque');
+      if (r.texte) {
+        const cible = r.type === 'bloc' ? titre : el;
+        const n = [...cible.childNodes].find(x => x.nodeType === 3 && x.nodeValue.trim());
+        if (n) n.nodeValue = r.texte; else if (!cible.children.length) cible.textContent = r.texte;
+      }
+      devStyleRetouche(el, r);
+      if (r.ordre && el.parentNode && !el.dataset.dvPlace) {
+        el.dataset.dvPlace = '1';
+        if (r.ordre === 'debut') el.parentNode.insertBefore(el, el.parentNode.firstChild); else el.parentNode.appendChild(el);
+      }
+    });
+  });
+}
+let DEV_OBS = null, DEV_OBS_T = 0;
+function devApresRendu() {
+  const m = document.getElementById('main'); if (!m) return;
+  if (!DEV_OBS) DEV_OBS = new MutationObserver(() => { clearTimeout(DEV_OBS_T); DEV_OBS_T = setTimeout(devApresRendu, 60); });
+  DEV_OBS.disconnect();
+  try { if (VIEW !== 'devmode') { devRetoucher(); devTextes(m); } devTextes(document.getElementById('topbarApp')); }
+  catch (e) { console.warn('[DEV] retouches', e); }
+  DEV_OBS.observe(m, { childList: true, subtree: true });
+}
+
+/* ================== RÔLES & PERMISSIONS ================== */
+const DEV_ROLES_AJOUTES = new Set();
+function devRoles() {
+  DEV_ROLES_AJOUTES.forEach(id => { delete ROLES[id]; delete PERMS[id]; }); DEV_ROLES_AJOUTES.clear();
+  (devLive().roles || []).forEach(r => {
+    if (!r.id || !r.nom || ROLES[r.id]) return;
+    ROLES[r.id] = r.nom; PERMS[r.id] = (r.vues && r.vues.length ? r.vues : PERMS.membre).filter(v => !['params', 'bot', 'cloture'].includes(v));
+    DEV_ROLES_AJOUTES.add(r.id);
+  });
+}
+const allowedViewsUsine = allowedViews;
+allowedViews = function () {
+  const l = allowedViewsUsine().slice();
+  devPagesVisibles().forEach(p => { if (!l.includes(p.id)) l.push(p.id); });
+  if (devPeut()) l.push('devmode');
+  return l;
+};
+
+/* ================== AFFICHAGE ================== */
+const showUsine = show;
+show = function (v) {
+  const perso = v === 'devmode' || (typeof v === 'string' && v.startsWith('x_'));
+  if (!perso) { showUsine(v); devApresRendu(); devBandeau(); return; }
+  if (!allowedViews().includes(v)) return showUsine('accueil');
+  const meme = v === VIEW, y = window.scrollY;
+  majFini(); VIEW = v; destroyCharts();
+  delete $('#main').dataset.ptab;
+  document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === v));
+  if (v === 'devmode') devEditeur(); else devPage(v);
+  applyRO(); window.scrollTo(0, meme ? y : 0);
+  devApresRendu(); devBandeau();
+};
+function devBandeau() {
+  let b = document.getElementById('devBandeau');
+  if (!devOn()) { if (b) b.remove(); document.body.classList.remove('dv-mode'); return; }
+  if (!b) { b = document.createElement('div'); b.id = 'devBandeau'; b.className = 'dv-editeur'; document.body.appendChild(b); }
+  document.body.classList.add('dv-mode');
+  const n = devChangements().length;
+  b.innerHTML = `<b>📝 BROUILLON</b><span class="sp">${DEV_SANS ? 'Personnalisation ignorée (?sansdev)' : 'Les autres ne voient rien'}</span>
+    <button class="btn btn-sm" onclick="show('devmode')">🛠️ Éditeur</button>
+    ${VIEW !== 'devmode' && !String(VIEW).startsWith('x_') ? `<button class="btn btn-sm${DEV_PINCEAU ? ' btn-gold' : ''}" onclick="devPinceau()">✏️ ${DEV_PINCEAU ? 'Terminer les retouches' : 'Retoucher cette page'}</button>` : ''}
+    <button class="btn btn-sm btn-gold" onclick="DEV_ONGLET='publier';show('devmode')">🚀 Mettre en ligne (${n})</button>
+    <button class="btn btn-sm" onclick="devQuitter()">✕ Quitter</button>`;
+}
+function devEntrer() { if (!devPeut()) return; sessionStorage.setItem('orx_dev', '1'); devBrouillon(); devEnregistrer(); devAppliquerTout(); show('devmode'); }
+function devQuitter() { DEV_PINCEAU = false; document.body.classList.remove('dv-pinceau'); sessionStorage.removeItem('orx_dev'); devAppliquerTout(); show('accueil'); toast('Tu vois maintenant le site comme tout le monde'); }
+function devAppliquerTout() {
+  try { devRoles(); devAppliquerTheme(); if (sessionStorage.getItem('orx_auth') === '1') devMenu(); } catch (e) { console.warn('[DEV]', e); }
+}
+
+/* ================== AUTOMATISATIONS (côté site) ================== */
+async function devOrdre(payload) {
+  if (devOn()) { toast('🧪 Brouillon : l’action Discord serait envoyée (' + payload.kind + ')'); return; }
+  if (!SYNC.cli) return;
+  const { error } = await SYNC.cli.from('oilroxwood_bot_ordres').insert({ type: 'dev_action', payload: Object.assign({ par: devQui() }, payload) });
+  if (error) toast('⚠️ Ordre au bot impossible : ' + error.message);
+}
+function devModele(txt, liste, row) {
+  const cfg = CFG();
+  return String(txt || '').replace(/\{([^{}]+)\}/g, (tout, nom) => {
+    const k = nom.trim().toLowerCase();
+    if (k === 'date') return new Date().toLocaleDateString('fr-FR');
+    if (k === 'semaine') return S.settings.semaine;
+    if (k === 'par') return devQui();
+    const c = liste && row && devChampNom(liste, nom);
+    if (c) { try { return devFormat(devValeur(cfg, liste, row, c), c.type === 'argent' ? 'argent' : ''); } catch (e) { return '?'; } }
+    return tout;
+  });
+}
+async function devExecuter(auto, liste, row) {
+  const cfg = CFG();
+  for (const a of auto.alors || []) {
+    const nom = (() => { const c = liste && row && a.champ && devChampNom(liste, a.champ); return c ? String(row.v[c.id] || '') : devModele(a.champ || '', liste, row); })();
+    if (a.type === 'message' && a.salon) await devOrdre({ kind: 'message', salon: String(a.salon).replace(/\D/g, ''), texte: devModele(a.texte, liste, row) });
+    else if ((a.type === 'role_ajouter' || a.type === 'role_retirer') && a.roleId) {
+      const did = devDiscordDe(nom);
+      if (!did) { toast('⚠️ Automatisation : pas d’identifiant Discord pour ' + (nom || '?')); continue; }
+      await devOrdre({ kind: a.type, did, role: String(a.roleId).replace(/\D/g, '') });
+    } else if (a.type === 'prime' && nom) {
+      const res = DevFormules.calculer(a.montant || '0', devRef(cfg, liste, row));
+      const m = res.ok ? Math.round(DevFormules.nombre(res.v)) : 0;
+      if (m <= 0) continue;
+      if (devOn()) { toast(`🧪 Brouillon : ${nom} recevrait une prime de ${money(m)}`); continue; }
+      (S.primesExtra = S.primesExtra || []).push({ id: Date.now() + Math.floor(Math.random() * 1000), nom, montant: m, motif: auto.nom });
+      jlog(`Prime automatique « ${auto.nom} » : ${nom} +${money(m)}`);
+    } else if (a.type === 'alerte') toast('🔔 ' + devModele(a.texte, liste, row), 7000);
+  }
+}
+async function devDeclencher(type, opts) {
+  const cfg = CFG(); opts = opts || {};
+  for (const a of cfg.autos || []) {
+    if (a.on === false || !a.quand) continue;
+    const q = a.quand;
+    if (type === 'ajout' && q.type === 'ajout' && q.liste === opts.liste.id) {
+      if (q.formule) { const r = DevFormules.calculer(q.formule, devRef(cfg, opts.liste, opts.row)); if (!r.ok || !DevFormules.nombre(r.v)) continue; }
+      await devExecuter(a, opts.liste, opts.row);
+    }
+    if (type === 'ajout' && q.type === 'seuil' && q.formule) {            // « quand un total est atteint » : une fois par semaine
+      const marque = 'auto_' + a.id + '_' + S.settings.semaine;
+      if (devLignes('_auto').some(r => r.id === marque)) continue;
+      const r = DevFormules.calculer(q.formule, devRef(cfg));
+      if (!r.ok || !DevFormules.nombre(r.v)) continue;
+      devEcrireLigne({ id: marque, liste: '_auto', t: Date.now(), v: {} });
+      await devExecuter(a);
+    }
+    if (type === 'bouton' && q.type === 'bouton' && a.id === opts.id) { await devExecuter(a); toast('✅ ' + a.nom); }
+  }
+  devEnregistrer();
+}
+
+/* ================== DÉMARRAGE ================== */
+function devDemarrer() { devAppliquerTout(); }
+const applyPermsUsine = applyPerms;
+let DEV_EMPREINTE = '';
+applyPerms = function () {
+  applyPermsUsine();
+  /* après une synchro, la configuration a pu changer : on reconstruit le menu une seule fois par changement */
+  const e = fpOf([S.dev, devOn() ? S.devDraft : null, sessionStorage.getItem('orx_user'), devPeut(), rolePerso()]);
+  if (e !== DEV_EMPREINTE) { DEV_EMPREINTE = e; devRoles(); devAppliquerTheme(); devMenu(); }
+};

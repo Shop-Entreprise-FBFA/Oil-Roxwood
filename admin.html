@@ -35,6 +35,7 @@ window.ROXWOOD_CFG = {
 <link rel="stylesheet" href="assets/roxwood-refonte.css?v=R-21">
 <link rel="stylesheet" href="assets/roxwood-portail.css?v=1">
 <link rel="stylesheet" href="assets/roxwood-vues.css?v=3">
+<link rel="stylesheet" href="assets/dev.css?v=1">
 </head>
 <body>
 <script src="assets/roxwood-portail.js?v=1"></script>
@@ -368,6 +369,7 @@ function save(){
   S._maj=nowSrv();
   S._majSec=S._majSec||{}; S._fp=S._fp||{};
   SEC_KEYS.forEach(k=>{
+    if(S[k]===undefined&&S._fp[k]===undefined) return; // jamais eue ici : ne pas la dater, sinon elle écraserait celle en ligne
     const fp=fpOf(S[k]);
     if(S._fp[k]!==fp){ S._fp[k]=fp; S._majSec[k]=S._maj; } // seule la section réellement modifiée est re-datée
   });
@@ -438,7 +440,7 @@ function mergeRemote(rem){
     if(rt>lim) rt=nowSrv();
     if(lt>lim){ lt=nowSrv(); S._majSec[k]=lt; }
     // à date égale, une rubrique absente ici mais présente en ligne est un trou (laissé par un ancien onglet) : on la reprend
-    const trou=rt===lt&&S[k]===undefined&&rem[k]!==undefined;
+    const trou=(rt===lt||k.startsWith('dev'))&&S[k]===undefined&&rem[k]!==undefined; // les rubriques du mode DEV ne sont jamais supprimées (au pire null)
     if(rt>lt||trou){ if(rem[k]!==undefined) S[k]=rem[k]; S._majSec[k]=rt; S._fp[k]=fpOf(S[k]); changed=true; }
     else if(lt>rt) localNewer=true;
   });
@@ -1426,7 +1428,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-156';
+const APP_VERSION='C-157';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5742,6 +5744,13 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-157',d:'08/12/2026',t:'Mode DEV : fabriquer le site sans code',items:[
+   ['🛠️','Mode DEV','Réservé à la Direction (menu en haut à droite, rubrique Système). On travaille dans un brouillon : rien ne change pour les autres avant « Mettre en ligne ».'],
+   ['📄','Pages','Créer ses pages en glissant et en étirant des blocs : chiffres, tableaux, formulaires, graphiques, colonnes de suivi, calendrier, boutons.'],
+   ['🧮','Calculs et paie','Ses propres listes et formules, barème des grades, salaires fixes, formules de salaire et de prime avec comparaison avant et après.'],
+   ['🎨','Apparence','Couleurs, polices, tailles, images, menu, textes et retouches des pages existantes.'],
+   ['⚡','Automatisations','Quand une ligne est ajoutée ou à heure fixe : message Discord, rôle, prime. Messages Discord à boutons.'],
+   ['↩️','Retour en arrière','Les 10 dernières versions mises en ligne peuvent être restaurées.']]},
  {v:'C-156',d:'02/12/2026',t:'Contrats entreprises réparés, nouveau rôle Responsable Runner',items:[
    ['👔','DRH','Dans la Déclaration, l’Effectif et la fiche RH, le DRH est classé juste au-dessus des RH.'],
    ['🩷','Responsable Runner','Le nouveau rôle Discord Responsable Runner est reconnu pour les accès au site.'],
@@ -9922,5 +9931,10 @@ document.addEventListener('click',e=>{ if(e.target&&e.target.id==='syncDot'){ e.
   }).observe(document.getElementById('modalBg'),{childList:true,subtree:true});
 })();
 </script>
+<!-- MODE DEV : chargé en dernier, il enveloppe des fonctions définies plus haut -->
+<script src="assets/dev-formules.js?v=1"></script>
+<script src="assets/dev-core.js?v=1"></script>
+<script src="assets/dev-pages.js?v=1"></script>
+<script src="assets/dev-editeur.js?v=1"></script>
 </body>
 </html>
