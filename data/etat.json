@@ -16156,12 +16156,12 @@
    {
     "nom": "Jean Legrand",
     "grade": "Intérimaire",
-    "menus": true,
-    "boissons": true,
-    "bidons": true,
-    "date": "2026-12-07",
-    "don": "Emma Collins-rodriguez",
-    "permis": "ok"
+    "menus": false,
+    "boissons": false,
+    "bidons": false,
+    "date": "",
+    "don": "",
+    "permis": ""
    },
    {
     "nom": "Michel Midwood",
@@ -70907,32 +70907,32 @@
    "sem": 48
   }
  },
- "_cid": "bot",
- "_maj": 1796725147091,
- "_rev": "oq876nlcko-mxeil9tg",
+ "_cid": "fi6f97o1cr5",
+ "_maj": 1796725198255,
+ "_rev": "q8r07tl1-mxejsqzj",
  "_majSec": {
   "fer": 1796659282684,
   "fact": 1796500812183,
-  "users": 1796659283872,
+  "users": 1796661381179,
   "weeks": 1796601727561,
-  "sheets": 1796659283871,
+  "sheets": 1796668641109,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796659283872,
+  "journal": 1796664874622,
   "pending": 1796408983490,
-  "prodDer": 1796659283872,
-  "runners": 1796659283871,
+  "prodDer": 1796664675826,
+  "runners": 1796661381076,
   "absences": 1796600944653,
   "imported": 1796408983490,
   "settings": 1796601727561,
   "closeUndo": 1796601727561,
-  "quotasCom": 1796659283872,
+  "quotasCom": 1796667912949,
   "bilanExtra": 1796408983490,
   "bilanForce": 1796408983490,
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796725147091,
+  "_tables": 1796725198255,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -70951,7 +70951,7 @@
   "_evtFix1": 1796408983490,
   "_stkFix1": 1796408983490,
   "stocks": 1796408983490,
-  "botcfg": 1796659283872,
+  "botcfg": 1796662740949,
   "_botFix1": 1796408983490,
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
@@ -73515,7 +73515,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T09:46:19.252Z",
+  "maj": "2026-12-08T10:20:07.711Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88578,11 +88578,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -88751,6 +88746,11 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
  },
  "_app": "C-156"
 }
