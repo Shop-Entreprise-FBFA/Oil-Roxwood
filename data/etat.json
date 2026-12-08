@@ -62870,6 +62870,30 @@
    "quantite": 50,
    "montant": 250,
    "did": "707695913187016785"
+  },
+  {
+   "id": "1579922118173401222:0",
+   "t": "2026-12-08 19:06",
+   "nom": "Laurent Roquel",
+   "quantite": 125,
+   "montant": 625,
+   "did": "707695913187016785"
+  },
+  {
+   "id": "1579922118173401222:1",
+   "t": "2026-12-08 19:06",
+   "nom": "Laurent Roquel",
+   "quantite": 125,
+   "montant": 625,
+   "did": "707695913187016785"
+  },
+  {
+   "id": "1579922118173401222:2",
+   "t": "2026-12-08 19:06",
+   "nom": "Laurent Roquel",
+   "quantite": 50,
+   "montant": 250,
+   "did": "707695913187016785"
   }
  ],
  "sanctions": {
@@ -71091,21 +71115,21 @@
   }
  },
  "_cid": "m0dfanz97w",
- "_maj": 1796756836705,
- "_rev": "3iwlqmyxa0z-mxf2nltt",
+ "_maj": 1796756877969,
+ "_rev": "quprbduptjf-mxf2nvy7",
  "_majSec": {
-  "fer": 1796735334170,
+  "fer": 1796756877969,
   "fact": 1796752902502,
   "users": 1796751072366,
   "weeks": 1796601727561,
   "sheets": 1796751103978,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796754236064,
+  "journal": 1796756876290,
   "pending": 1796408983490,
   "prodDer": 1796753602904,
   "runners": 1796661381076,
-  "absences": 1796745065809,
+  "absences": 1796756876290,
   "imported": 1796408983490,
   "settings": 1796601727561,
   "closeUndo": 1796601727561,
@@ -71115,7 +71139,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796756836705,
+  "_tables": 1796756876290,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -71146,6 +71170,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796756887169,
+   "u": "Laurent Roquel",
+   "a": "Achats de fer : 3 relevé(s) repris du salon"
+  },
+  {
+   "t": 1796756885464,
+   "u": "Laurent Roquel",
+   "a": "Absences Discord reprises : Irisélia Vayne"
+  },
   {
    "t": 1796754238048,
    "u": "Diego Herrera",
@@ -72635,16 +72669,6 @@
    "t": 1795876960763,
    "u": "Diego Herrera",
    "a": "Facture reçue modifiée : Atelier Komori"
-  },
-  {
-   "t": 1795876952986,
-   "u": "Diego Herrera",
-   "a": "Facture reçue modifiée : Atelier Komori"
-  },
-  {
-   "t": 1795876931114,
-   "u": "Diego Herrera",
-   "a": "Facture reçue archivée : Atelier Komori"
   }
  ],
  "prodDer": {
@@ -73737,10 +73761,20 @@
    "motif": "Travail IRL de nuit donc je dors la journée, j'ai donc pas de temps pour GTA. Je n'aurais sûrement pas le temps de faire mon Quota. (J'essay",
    "par": "🥈⚫ Diego Herrera",
    "auto": true
+  },
+  {
+   "id": 1796756886200,
+   "nom": "Irisélia Vayne",
+   "du": "2026-12-09",
+   "au": "2026-12-13",
+   "srcId": "1796755650005",
+   "motif": "Absente",
+   "par": "Stella Collins",
+   "auto": true
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T19:08:00.449Z",
+  "maj": "2026-12-08T19:08:13.567Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
