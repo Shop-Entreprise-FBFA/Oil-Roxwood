@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "39h8erpvlvr",
- "_maj": 1796739263908,
- "_rev": "y5fb7zartg-mxes655k",
+ "_maj": 1796739272319,
+ "_rev": "d7dn8mqz1i9-mxes6bp9",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -71005,7 +71005,7 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796739263908,
+  "devDraft": 1796739272319,
   "dev": 1796739183576,
   "devHist": 1796739183576
  },
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T14:14:29.528Z",
+  "maj": "2026-12-08T14:14:38.013Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -88910,9 +88910,36 @@
       "masque": false
      }
     },
-    "cartes": {},
+    "cartes": {
+     "rh": {
+      "l": 10
+     },
+     "commercial": {
+      "l": 10
+     },
+     "comptable": {
+      "l": 10
+     },
+     "overview": {
+      "l": 10
+     },
+     "params": {
+      "l": 10
+     },
+     "x_pmxerl0ks69u7": {
+      "l": 10
+     },
+     "devmode": {
+      "l": 10
+     }
+    },
     "liens": [],
-    "vides": []
+    "vides": [
+     {
+      "id": "vmxes6asp3g03",
+      "hub": "accueil"
+     }
+    ]
    },
    "textes": {},
    "retouches": [
@@ -88931,13 +88958,6 @@
      "masque": true
     },
     {
-     "id": "rtmxer9ppn8tq8",
-     "vue": "accueil",
-     "type": "bloc",
-     "cle": "Mode DEV",
-     "masque": true
-    },
-    {
      "id": "rtmxerz0pob6gk",
      "vue": "accueil",
      "type": "texte",
@@ -88950,6 +88970,13 @@
      "vue": "accueil",
      "type": "bloc",
      "cle": "Tableau de bord",
+     "masque": true
+    },
+    {
+     "id": "rtmxes66jy8k91",
+     "vue": "accueil",
+     "type": "bloc",
+     "cle": "Mode DEV",
      "masque": true
     }
    ],
@@ -89131,7 +89158,7 @@
    }
   },
   "essais": [],
-  "maj": 1796739261402,
+  "maj": 1796739275310,
   "par": "Diego Herrera"
  },
  "devHist": [
