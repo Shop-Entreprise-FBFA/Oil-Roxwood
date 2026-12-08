@@ -1428,7 +1428,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-157';
+const APP_VERSION='C-158';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5744,6 +5744,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-158',d:'08/12/2026',t:'Mode DEV : enfin visible',items:[
+   ['🛠️','Accès','Le mode DEV a sa carte sur l’Accueil et son entrée dans le menu du compte, en haut à droite.'],
+   ['🃏','Cartes','Les pages créées apparaissent en cartes sur l’Accueil ou dans un pôle. Les cartes existantes se renomment, se déplacent et se cachent.']]},
  {v:'C-157',d:'08/12/2026',t:'Mode DEV : fabriquer le site sans code',items:[
    ['🛠️','Mode DEV','Réservé à la Direction (menu en haut à droite, rubrique Système). On travaille dans un brouillon : rien ne change pour les autres avant « Mettre en ligne ».'],
    ['📄','Pages','Créer ses pages en glissant et en étirant des blocs : chiffres, tableaux, formulaires, graphiques, colonnes de suivi, calendrier, boutons.'],
@@ -9932,9 +9935,9 @@ document.addEventListener('click',e=>{ if(e.target&&e.target.id==='syncDot'){ e.
 })();
 </script>
 <!-- MODE DEV : chargé en dernier, il enveloppe des fonctions définies plus haut -->
-<script src="assets/dev-formules.js?v=1"></script>
-<script src="assets/dev-core.js?v=1"></script>
-<script src="assets/dev-pages.js?v=1"></script>
-<script src="assets/dev-editeur.js?v=1"></script>
+<script src="assets/dev-formules.js?v=2"></script>
+<script src="assets/dev-core.js?v=2"></script>
+<script src="assets/dev-pages.js?v=2"></script>
+<script src="assets/dev-editeur.js?v=2"></script>
 </body>
 </html>

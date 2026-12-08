@@ -99,14 +99,10 @@ function eTheme() {
 }
 
 /* ================== 2. MENU ================== */
-function devGroupes() {
-  const p = document.getElementById('navMore');
-  return [...p.querySelectorAll('.nav-grp .nav-sec')].map(s => [s.dataset.sec, s.textContent]);
-}
-function devOrdreMenu(zone, vue, d) {
-  const sel = zone === 'haut' ? '#navTop .nav-item[data-view]' : null;
-  const b = document.querySelector(`${zone === 'haut' ? '#navTop' : '#navMore'} .nav-item[data-view="${vue}"]`); if (!b) return;
-  const l = [...(sel ? document.querySelectorAll(sel) : b.parentNode.querySelectorAll(':scope > .nav-item[data-view]'))].map(x => x.dataset.view);
+function devOrdreMenu(zone, hub, vue, d) {
+  const l = zone === 'haut'
+    ? [...document.querySelectorAll('#navTop .nav-item[data-view]')].map(x => x.dataset.view)
+    : DEV_CARTES[hub].map((c, i) => ({ v: c[0], o: ((dc().menu.cartes[c[0]]) || {}).ordre ?? i })).sort((a, b) => a.o - b.o).map(x => x.v);
   const i = l.indexOf(vue), j = i + d; if (j < 0 || j >= l.length) return;
   l.splice(j, 0, l.splice(i, 1)[0]);
   devMemoriser(); const m = dc().menu[zone];
@@ -115,21 +111,21 @@ function devOrdreMenu(zone, vue, d) {
 }
 function devNomUsine(b) { const d = document.createElement('div'); d.innerHTML = b.dataset.usine !== undefined ? b.dataset.usine : b.innerHTML; return (d.querySelector('.txt') || d).textContent.trim(); }
 function eMenu() {
-  const groupes = devGroupes();
-  const lignes = (zone, boutons) => boutons.filter(b => b.dataset.view !== 'devmode' && !b.classList.contains('dv-ajout')).map(b => {
-    const v = b.dataset.view, ch = `menu.${zone}.${v}`;
-    return `<tr class="${devLit(ch + '.masque') ? 'dv-eteint' : ''}"><td><button class="btn btn-sm" onclick="devOrdreMenu('${zone}','${v}',-1)">↑</button> <button class="btn btn-sm" onclick="devOrdreMenu('${zone}','${v}',1)">↓</button></td>
-      ${zone === 'items' ? `<td style="width:70px">${eIn(ch + '.ico', '🙂')}</td>` : ''}<td>${eIn(ch + '.nom', devNomUsine(b))}</td>
-      ${zone === 'items' ? `<td>${eSel(ch + '.groupe', [['', '(inchangé)']].concat(groupes))}</td>` : ''}<td>${eCase(ch + '.masque', 'Caché', false)}</td></tr>`;
+  const m = dc().menu, hubs = Object.entries(DEV_HUBS);
+  const fleches = (zone, hub, v) => `<td><button class="btn btn-sm" onclick="devOrdreMenu('${zone}','${hub}','${v}',-1)">↑</button> <button class="btn btn-sm" onclick="devOrdreMenu('${zone}','${hub}','${v}',1)">↓</button></td>`;
+  const haut = [...document.querySelectorAll('#navTop .nav-item[data-view]')].filter(b => !b.classList.contains('dv-ajout')).map(b => {
+    const v = b.dataset.view, ch = `menu.haut.${v}`;
+    return `<tr class="${devLit(ch + '.masque') ? 'dv-eteint' : ''}">${fleches('haut', '', v)}<td>${eIn(ch + '.nom', devNomUsine(b))}</td><td>${eCase(ch + '.masque', 'Caché', false)}</td></tr>`;
   }).join('');
-  const m = dc().menu;
-  return `<div class="dv-2">${panneau('Barre du haut', `<table><tbody>${lignes('haut', [...document.querySelectorAll('#navTop .nav-item[data-view]')])}</tbody></table>`)}
-  ${panneau('Rubriques et liens ajoutés', `<label class="f-lbl">Mes rubriques du menu</label>${m.groupes.map((g, i) => `<div class="dv-rang">${eIn(`menu.groupes.${i}.nom`, 'Nom')}<button class="btn btn-sm" onclick="dRetirer('menu.groupes',${i},'cette rubrique')">🗑️</button></div>`).join('')}
-    <button class="btn btn-sm" onclick="dAjouter('menu.groupes',{id:dUid('g'),nom:'Nouvelle rubrique'})">＋ Rubrique</button>
-    <label class="f-lbl" style="margin-top:16px">Liens vers d’autres sites</label>${m.liens.map((l, i) => `<div class="dv-rang">${eIn(`menu.liens.${i}.ico`, '🔗', '', 'style="width:60px"')}${eIn(`menu.liens.${i}.nom`, 'Nom')}${eIn(`menu.liens.${i}.url`, 'https://…')}${eSel(`menu.liens.${i}.groupe`, groupes)}<button class="btn btn-sm" onclick="dRetirer('menu.liens',${i},'ce lien')">🗑️</button></div>`).join('')}
-    <button class="btn btn-sm" onclick="dAjouter('menu.liens',{id:dUid('l'),nom:'Mon lien',url:'',groupe:'perso'})">＋ Lien</button>`)}</div>
-  ${panneau('Menu complet (bouton en haut à droite)', `<div class="dv-defile"><table><thead><tr><th>Ordre</th><th>Icône</th><th>Nom</th><th>Rubrique</th><th></th></tr></thead><tbody>${lignes('items', [...document.querySelectorAll('#navMore .nav-item[data-view]')])}</tbody></table></div>
-    <p class="hint">Cacher retire du menu. Pour interdire l’accès à une page, utilise l’onglet « Accès ».</p>`)}`;
+  const cartes = hubs.map(([hub, nom]) => panneau(`Cartes · ${nom}`, `<div class="dv-defile"><table><thead><tr><th>Ordre</th><th>Icône</th><th>Nom</th><th>Couleur</th><th></th></tr></thead><tbody>${DEV_CARTES[hub]
+    .map((c, i) => ({ c, o: (m.cartes[c[0]] || {}).ordre ?? i })).sort((a, b) => a.o - b.o).map(({ c }) => {
+      const ch = `menu.cartes.${c[0]}`;
+      return `<tr class="${devLit(ch + '.masque') ? 'dv-eteint' : ''}">${fleches('cartes', hub, c[0])}<td style="width:70px">${eIn(ch + '.ico', c[1])}</td><td>${eIn(ch + '.nom', c[2])}</td><td>${eCoul(ch + '.couleur')}</td><td>${eCase(ch + '.masque', 'Cachée', false)}</td></tr>`;
+    }).join('')}</tbody></table></div>`)).join('');
+  return `<div class="dv-2">${panneau('Barre du haut', `<table><tbody>${haut}</tbody></table>`)}
+  ${panneau('Liens vers d’autres sites (en cartes)', `${m.liens.map((l, i) => `<div class="dv-rang">${eIn(`menu.liens.${i}.ico`, '🔗', '', 'style="width:60px"')}${eIn(`menu.liens.${i}.nom`, 'Nom')}${eIn(`menu.liens.${i}.url`, 'https://…')}${eSel(`menu.liens.${i}.hub`, hubs, 'accueil')}<button class="btn btn-sm" onclick="dRetirer('menu.liens',${i},'ce lien')">🗑️</button></div>`).join('')}
+    <button class="btn btn-sm" onclick="dAjouter('menu.liens',{id:dUid('l'),nom:'Mon lien',url:'',hub:'accueil'})">＋ Lien</button>`)}</div>
+  <div class="dv-2">${cartes}</div><p class="hint">Cacher retire la carte. Pour interdire l’accès à une page, utilise les Paramètres → permissions.</p>`;
 }
 
 /* ================== 3. PAGES ================== */
@@ -138,7 +134,7 @@ function devNomLibre(base, existants) { let n = base, i = 2; while (existants.in
 function devNouvellePage(modele) {
   devMemoriser();
   const cfg = dc(), nom = devNomLibre({ vide: 'Nouvelle page', registre: 'Registre', suivi: 'Suivi', tableau: 'Tableau de bord', infos: 'Informations' }[modele], cfg.pages.map(p => p.nom));
-  const p = { id: 'x_' + dUid('p'), nom, ico: '📄', groupe: 'perso', haut: false, roles: [], ecrire: [], blocs: [] };
+  const p = { id: 'x_' + dUid('p'), nom, ico: '📄', hub: 'accueil', haut: false, roles: [], ecrire: [], blocs: [] };
   const b = (type, o) => p.blocs.push(Object.assign({ id: dUid('b') + Math.floor(Math.random() * 999), type, w: devBlocInfo(type)[3], h: devBlocInfo(type)[4] || undefined, titre: devBlocInfo(type)[2] }, o || {}));
   const listes = cfg.listes.map(l => l.nom);
   if (modele === 'registre') {
@@ -200,7 +196,7 @@ function devInspecteur(p, pi) {
   const j = p.blocs.findIndex(b => b.id === DEV_BLOC_SEL), cfg = dc();
   if (j < 0) {
     const ch = `pages.${pi}`;
-    return panneau('⚙️ La page', `${eLigne('Nom', eIn(ch + '.nom', 'Nom'))}${eLigne('Icône', eIn(ch + '.ico', '📄'))}${eLigne('Rubrique du menu', eSel(ch + '.groupe', devGroupes()))}${eCase(ch + '.haut', 'Aussi dans la barre du haut', false)}
+    return panneau('⚙️ La page', `${eLigne('Nom', eIn(ch + '.nom', 'Nom'))}${eLigne('Icône', eIn(ch + '.ico', '📄'))}${eLigne('Sa carte s’affiche sur', eSel(ch + '.hub', Object.entries(DEV_HUBS), 'accueil'))}${eLigne('Texte sous la carte', eIn(ch + '.sous', ''))}${eLigne('Couleur de la carte', eCoul(ch + '.couleur'))}${eCase(ch + '.haut', 'Aussi dans la barre du haut', false)}
       ${eLigne('Qui peut la voir (la Direction toujours)', eRoles(ch + '.roles'))}${eLigne('Qui peut saisir (aucun coché = tous ceux qui voient)', eRoles(ch + '.ecrire'))}
       ${eLigne('Onglets dans la page (séparés par des virgules)', `<input class="field" value="${esc((p.onglets || []).join(', '))}" onchange="dS('${ch}.onglets',this.value.split(',').map(x=>x.trim()).filter(Boolean))">`)}
       <button class="btn btn-sm" onclick="devDupliquerPage(${pi})">⧉ Dupliquer</button> <button class="btn btn-sm btn-red" onclick="dRetirer('pages',${pi},'la page')">🗑️ Supprimer la page</button>`);
@@ -368,7 +364,7 @@ function devPoste(i, v) { const p = Object.keys(salairesPoste())[i]; devMemorise
 /* ================== 6. ACCÈS ================== */
 function eAcces() {
   const cfg = dc(), vues = PERMS.direction.filter(v => !['params', 'bot', 'cloture', 'fcompta', 'frecues'].includes(v));
-  const nom = v => { const b = document.querySelector(`#navMore .nav-item[data-view="${v}"] .txt, #navTop .nav-item[data-view="${v}"] .txt`); return b ? b.textContent : v; };
+  const nom = v => { const b = document.querySelector(`#navMore .nav-item[data-view="${v}"]:not(.dv-ajout) .txt, #navTop .nav-item[data-view="${v}"] .txt`); return b ? b.textContent : v; };
   return panneau('Nouveaux rôles', `${cfg.roles.map((r, i) => `<div class="dv-boite">${eLigne('Nom du rôle', eIn(`roles.${i}.nom`, 'Ex. Chef d’équipe'))}${eLigne('Rôle Discord qui le donne', eRoleDiscord(`roles.${i}.discord`))}
       <label class="f-lbl">Pages qu’il voit</label><div class="dv-puces">${vues.map(v => `<button class="dv-puce${(r.vues || []).includes(v) ? ' on' : ''}" onclick="dListeBasc('roles.${i}.vues','${v}')">${esc(nom(v))}</button>`).join('')}</div>
       <button class="btn btn-sm btn-red" onclick="dRetirer('roles',${i},'ce rôle')">🗑️ Supprimer le rôle</button></div>`).join('')}

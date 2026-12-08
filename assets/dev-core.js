@@ -18,7 +18,7 @@ const dClone = o => JSON.parse(JSON.stringify(o === undefined ? null : o));
 const dUid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
 function devVide() {
-  return { theme: {}, menu: { items: {}, haut: {}, groupes: [], liens: [] }, textes: {}, retouches: [], listes: [], pages: [],
+  return { theme: {}, menu: { haut: {}, cartes: {}, liens: [] }, textes: {}, retouches: [], listes: [], pages: [],
     regles: { grades: {}, reglages: {}, salPoste: {}, fSalaire: '', fPrime: '' }, roles: [], autos: [], bot: { trolls: '', panneaux: [] }, public: { textes: {}, accent: '', annonce: '' } };
 }
 /* Complète SUR PLACE les rubriques manquantes : le brouillon doit rester le même objet d'un appel à l'autre. */
@@ -221,7 +221,32 @@ function devAppliquerTheme() {
   if (lg) { if (!lg.dataset.usine) lg.dataset.usine = lg.getAttribute('src'); const voulu = logo || lg.dataset.usine; if (lg.getAttribute('src') !== voulu && (logo || lg.dataset.perso)) { lg.setAttribute('src', voulu); lg.dataset.perso = logo ? '1' : ''; } }
 }
 
-/* ================== MENU ================== */
+/* ================== MENU & CARTES ==================
+   Sur ce site on navigue par la barre du haut et par les CARTES de l'accueil et des pôles.
+   Le menu du compte (en haut à droite) n'affiche que le groupe « Mon compte » (.nav-grp-vis). */
+const DEV_HUBS = { accueil: 'Accueil', rh: 'Ressources humaines', commercial: 'Commercial', comptable: 'Comptabilité' };
+const DEV_CARTES = {
+  accueil: [['rh', '🗂️', 'Ressources humaines'], ['commercial', '🧾', 'Commercial'], ['comptable', '💸', 'Comptable'], ['overview', '📊', 'Général'], ['params', '⚙️', 'Paramètres']],
+  rh: [['frh', '🗂️', 'Fiches RH'], ['effectif', '👥', 'Effectif'], ['avertissements', '⚖️', 'Avertissements'], ['evenements', '🎉', 'Événements'], ['integration', '🎓', 'Intégration']],
+  commercial: [['factures', '🧾', 'Factures'], ['relances', '📞', 'Relances'], ['fventes', '🛒', 'Ventes de la semaine'], ['quotascom', '⚖️', 'Quotas & fer'], ['prodder', '🗡️', 'Produits dérivés'], ['stocks', '📦', 'Gestion des stocks'], ['contrats', '🏢', 'Contrats entreprises']],
+  comptable: [['ftablette', '🖥️', 'Tablette'], ['bilan', '🏦', 'Déclaration'], ['cloture', '🗓️', 'Clôture du lundi'], ['semaine', '💰', 'Semaine & Primes']]
+};
+const devHubDe = p => DEV_HUBS[p.hub] ? p.hub : 'accueil';
+function devLien(i) { const l = (CFG().menu.liens || [])[i]; if (l && devUrl(l.url)) window.open(l.url, '_blank', 'noopener'); }
+function devCartes(hub, base) {
+  const m = CFG().menu, l = base.slice();
+  devPagesVisibles().filter(p => devHubDe(p) === hub).forEach(p => l.push({ emoji: p.ico || '📄', titre: p.nom, sub: p.sous || '', view: p.id, couleur: devCoul(p.couleur) || '#E8A020' }));
+  (m.liens || []).forEach((x, i) => { if (devUrl(x.url) && devHubDe(x) === hub) l.push({ emoji: x.ico || '🔗', titre: x.nom, sub: 'Lien externe', view: 'accueil', couleur: '#8A97AB', go: `devLien(${i})`, cle: x.id }); });
+  if (hub === 'accueil' && devPeut()) l.push({ emoji: '🛠️', titre: 'Mode DEV', sub: 'Fabriquer le site sans code', view: 'devmode', couleur: '#E8A020' });
+  return l.map((c, i) => {
+    const r = (m.cartes || {})[c.cle || c.view] || {};
+    if (c.view === 'devmode') return { c, o: r.ordre ?? i, cache: false };
+    return { c: Object.assign({}, c, r.nom ? { titre: r.nom } : {}, r.ico ? { emoji: r.ico } : {}, r.sub ? { sub: r.sub } : {}, devCoul(r.couleur) ? { couleur: r.couleur } : {}), o: r.ordre ?? i, cache: !!r.masque };
+  }).filter(x => !x.cache).sort((a, b) => a.o - b.o).map(x => x.c);
+}
+const cartesHTMLUsine = cartesHTML;
+cartesHTML = function (cartes) { return cartesHTMLUsine(DEV_HUBS[VIEW] ? devCartes(VIEW, cartes) : cartes); };
+
 let DEV_NAV_USINE = null;
 function devPagesVisibles() {
   const cfg = CFG(), role = rolePerso(), tout = devPeut() || sessionStorage.getItem('orx_user') === 'SECOURS';
@@ -230,47 +255,20 @@ function devPagesVisibles() {
 function devMenu() {
   const top = document.getElementById('navTop'), plus = document.getElementById('navMore');
   if (!top || !plus) return;
-  if (!DEV_NAV_USINE) DEV_NAV_USINE = { top: [...top.children], plus: [...plus.children].map(n => ({ n, enfants: n.classList.contains('nav-grp') ? [...n.children] : null })) };
+  if (!DEV_NAV_USINE) DEV_NAV_USINE = [...top.children];
   /* retour à l'origine, puis on applique */
-  top.textContent = ''; DEV_NAV_USINE.top.forEach(n => { top.appendChild(n); devRestaurerBouton(n); });
-  plus.textContent = ''; DEV_NAV_USINE.plus.forEach(g => { plus.appendChild(g.n); if (g.enfants) { g.n.textContent = ''; g.enfants.forEach(e => { g.n.appendChild(e); devRestaurerBouton(e); }); } });
-  const m = CFG().menu, cfg = CFG();
-  const groupes = {};
-  plus.querySelectorAll(':scope > .nav-grp').forEach(g => { const s = g.querySelector('.nav-sec'); if (s) groupes[s.dataset.sec] = g; });
-  (m.groupes || []).forEach(g => {
-    if (!groupes[g.id]) {
-      const d = document.createElement('div'); d.className = 'nav-grp dv-ajout';
-      d.innerHTML = `<div class="nav-sec" data-sec="${esc(g.id)}">${esc(g.nom)}</div>`;
-      plus.insertBefore(d, plus.querySelector(':scope > .spacer')); groupes[g.id] = d;
-    } else groupes[g.id].querySelector('.nav-sec').textContent = g.nom;
-  });
+  document.querySelectorAll('#navTop .dv-ajout, #navMore .dv-ajout').forEach(n => n.remove());
+  top.textContent = ''; DEV_NAV_USINE.forEach(n => { top.appendChild(n); devRestaurerBouton(n); });
+  const m = CFG().menu, compte = plus.querySelector('.nav-grp-vis') || plus;
   const bouton = (vue, ico, nom) => {
     const b = document.createElement('button'); b.className = 'nav-item dv-ajout'; b.dataset.view = vue;
-    b.innerHTML = `${esc(ico || '📄')} <span class="txt">${esc(nom)}</span>`; b.onclick = () => show(vue); return b;
+    b.innerHTML = `${esc(ico || '')} <span class="txt">${esc(nom)}</span>`; b.onclick = () => show(vue); return b;
   };
   devPagesVisibles().forEach(p => {
     if (p.haut) top.insertBefore(bouton(p.id, '', p.nom), top.querySelector('[data-view="params"]'));
-    (groupes[p.groupe] || groupes.perso).appendChild(bouton(p.id, p.ico, p.nom));
+    compte.appendChild(bouton(p.id, p.ico || '📄', p.nom));
   });
-  (m.liens || []).forEach(l => {
-    const url = devUrl(l.url); if (!url) return;
-    const b = document.createElement('button'); b.className = 'nav-item dv-ajout'; b.innerHTML = `${esc(l.ico || '🔗')} <span class="txt">${esc(l.nom)}</span>`;
-    b.onclick = () => window.open(url, '_blank', 'noopener'); (groupes[l.groupe] || groupes.perso).appendChild(b);
-  });
-  if (devPeut()) { const b = bouton('devmode', '🛠️', 'Mode DEV'); (groupes.systeme || plus).appendChild(b); }
-  /* renommer, changer l'icône, déplacer, masquer */
-  const items = m.items || {};
-  plus.querySelectorAll('.nav-item[data-view]').forEach(b => {
-    const r = items[b.dataset.view]; if (!r || b.dataset.view === 'devmode') return;
-    if (r.groupe && groupes[r.groupe] && b.parentNode !== groupes[r.groupe]) groupes[r.groupe].appendChild(b);
-    const txt = b.querySelector('.txt'); if (r.nom && txt) txt.textContent = r.nom;
-    if (r.ico) { [...b.childNodes].forEach(n => { if (n !== txt) n.remove(); }); b.insertBefore(document.createTextNode(r.ico + ' '), txt); }
-    if (r.masque) b.classList.add('dv-masque');
-  });
-  Object.values(groupes).forEach(g => {
-    const l = [...g.querySelectorAll(':scope > .nav-item')];
-    l.map((b, i) => ({ b, o: (items[b.dataset.view] || {}).ordre ?? i })).sort((a, b) => a.o - b.o).forEach(x => g.appendChild(x.b));
-  });
+  if (devPeut()) compte.appendChild(bouton('devmode', '🛠️', 'Mode DEV'));
   [...top.querySelectorAll('.nav-item')].map((b, i) => ({ b, r: (m.haut || {})[b.dataset.view] || {}, i }))
     .sort((a, b) => (a.r.ordre ?? a.i) - (b.r.ordre ?? b.i)).forEach(x => {
       const txt = x.b.querySelector('.txt') || x.b; if (x.r.nom) txt.textContent = x.r.nom;
@@ -281,7 +279,7 @@ function devMenu() {
   document.querySelectorAll('.nav-item[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === VIEW));
 }
 function devRestaurerBouton(n) {
-  if (!n || !n.classList || !n.classList.contains('nav-item')) { if (n && n.classList && n.classList.contains('nav-sec')) { if (n.dataset.usine === undefined) n.dataset.usine = n.textContent; else n.textContent = n.dataset.usine; } return; }
+  if (!n || !n.classList || !n.classList.contains('nav-item')) return;
   if (n.dataset.usine === undefined) n.dataset.usine = n.innerHTML; else { n.innerHTML = n.dataset.usine; n.classList.remove('dv-masque'); }
 }
 
