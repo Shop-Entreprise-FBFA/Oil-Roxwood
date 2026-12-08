@@ -70957,8 +70957,8 @@
   }
  },
  "_cid": "d5yi3gvqbcr",
- "_maj": 1796738589545,
- "_rev": "h7b4yxjlaca-mxerror5",
+ "_maj": 1796738599026,
+ "_rev": "34unt7opupl-mxerrw4t",
  "_majSec": {
   "fer": 1796735334170,
   "fact": 1796730767845,
@@ -71005,7 +71005,7 @@
   "evtFermes": 1796408983490,
   "_ctrFix1": 1796408983490,
   "contratsEnt": 1796408983490,
-  "devDraft": 1796738589545,
+  "devDraft": 1796738599026,
   "dev": 1796737829368,
   "devHist": 1796737829368
  },
@@ -73567,7 +73567,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-08T14:03:15.089Z",
+  "maj": "2026-12-08T14:03:24.653Z",
   "semaine": 50,
   "totalBarils": 0,
   "ca": 0,
@@ -89043,6 +89043,59 @@
        "texte": "Lire le règlement\nSigner le contrat"
       }
      ]
+    },
+    {
+     "id": "x_pmxerrqz35191",
+     "nom": "Tableau de bord 2",
+     "ico": "📄",
+     "hub": "accueil",
+     "haut": false,
+     "roles": [],
+     "ecrire": [],
+     "blocs": [
+      {
+       "id": "bmxerrqz338aq948",
+       "type": "chiffre",
+       "w": 3,
+       "titre": "Effectif",
+       "formule": "[Site.Effectif]"
+      },
+      {
+       "id": "bmxerrqz3r8js285",
+       "type": "chiffre",
+       "w": 3,
+       "titre": "Barils",
+       "formule": "[Site.Barils]"
+      },
+      {
+       "id": "bmxerrqz3pwjy714",
+       "type": "chiffre",
+       "w": 3,
+       "titre": "Salaires",
+       "formule": "[Site.Salaires]",
+       "format": "argent"
+      },
+      {
+       "id": "bmxerrqz3gr58810",
+       "type": "chiffre",
+       "w": 3,
+       "titre": "Primes",
+       "formule": "[Site.Primes]",
+       "format": "argent"
+      },
+      {
+       "id": "bmxerrqz3skb081",
+       "type": "classement",
+       "w": 6,
+       "titre": "Meilleurs runners"
+      },
+      {
+       "id": "bmxerrqz3vi5b772",
+       "type": "effectif",
+       "w": 6,
+       "titre": "Effectif par grade"
+      }
+     ]
     }
    ],
    "regles": {
@@ -89089,7 +89142,7 @@
    }
   },
   "essais": [],
-  "maj": 1796738587041,
+  "maj": 1796738596522,
   "par": "Diego Herrera"
  },
  "devHist": [
