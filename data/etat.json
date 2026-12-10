@@ -16853,7 +16853,7 @@
    },
    {
     "nom": "Marco Bellini",
-    "grade": "RH",
+    "grade": "DRH",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -16924,11 +16924,11 @@
    {
     "nom": "Gérard Smith",
     "grade": "Raffineur Expert",
-    "menus": false,
+    "menus": true,
     "boissons": false,
     "bidons": false,
-    "date": "",
-    "don": "",
+    "date": "2026-12-10",
+    "don": "William Rodriguez-Collins",
     "permis": ""
    },
    {
@@ -17023,7 +17023,7 @@
    },
    {
     "nom": "Daryl Jenckin",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": true,
     "boissons": true,
     "bidons": true,
@@ -17063,7 +17063,7 @@
    },
    {
     "nom": "John Doé",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -17073,7 +17073,7 @@
    },
    {
     "nom": "Junior Carter",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -17083,7 +17083,7 @@
    },
    {
     "nom": "Ofélia Arlequin",
-    "grade": "Raffineur",
+    "grade": "Raffineur Expert",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -17093,7 +17093,7 @@
    },
    {
     "nom": "Carter Collins",
-    "grade": "Intérimaire",
+    "grade": "Raffineur",
     "menus": true,
     "boissons": true,
     "bidons": true,
@@ -17133,7 +17133,7 @@
    },
    {
     "nom": "Nolan Boulard",
-    "grade": "Intérimaire",
+    "grade": "Raffineur",
     "menus": false,
     "boissons": false,
     "bidons": false,
@@ -72075,17 +72075,17 @@
   }
  },
  "_cid": "pz6e6s46sx",
- "_maj": 1796907706379,
- "_rev": "5hfe9tndor3-mxhkgeow",
+ "_maj": 1796907715154,
+ "_rev": "krqpjyq035g-mxhkgiy3",
  "_majSec": {
   "fer": 1796756877969,
   "fact": 1796752902502,
   "users": 1796751072366,
   "weeks": 1796601727561,
-  "sheets": 1796897344380,
+  "sheets": 1796907715154,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1796851193519,
+  "journal": 1796907711203,
   "pending": 1796408983490,
   "prodDer": 1796764993847,
   "runners": 1796897344412,
@@ -72099,7 +72099,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1796907706379,
+  "_tables": 1796907711203,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -72130,6 +72130,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1796907710988,
+   "u": "William Rodriguez-Collins",
+   "a": "Éligibilité : 7 grade(s) réalignés sur l'effectif — Marco Bellini : RH → DRH · Daryl Jenckin : Raffineur → Raffineur Expert · John Doé : Raffineur → Raffineur Expert · Junior Carter : Raffineur → Raffineur Expert…"
+  },
   {
    "t": 1796851194285,
    "u": "Tyler Collins",
@@ -73624,11 +73629,6 @@
    "t": 1795899163431,
    "u": "Diego Herrera",
    "a": "Sanction : dagobert michel — Rappel oral (Conduite inappropriée)"
-  },
-  {
-   "t": 1795899126524,
-   "u": "Diego Herrera",
-   "a": "Contrat(s) signé(s) via Discord : dagobert michel, Doze Yassine, Pablito reyes"
   }
  ],
  "prodDer": {
@@ -74839,7 +74839,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-10T13:01:50.048Z",
+  "maj": "2026-12-10T13:01:55.563Z",
   "semaine": 50,
   "totalBarils": 88071,
   "ca": 440355,
