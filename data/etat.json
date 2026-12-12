@@ -16069,6 +16069,13 @@
     "client": "Citoyen ⚡",
     "quantite": 10,
     "qui": "Diego Herrera"
+   },
+   {
+    "date": "2026-12-12",
+    "client": "dot",
+    "quantite": 500,
+    "qui": "",
+    "fact": 253251
    }
   ],
   "collection": [
@@ -17846,7 +17853,8 @@
     "nom": "dot",
     "adresse": "",
     "tel": "",
-    "rib": ""
+    "rib": "",
+    "lastCmd": "2026-12-12"
    },
    {
     "nom": "dutch-order",
@@ -18658,8 +18666,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253251,
+  "compteur": 253252,
   "factures": [
+   {
+    "num": 253251,
+    "date": "2026-12-12",
+    "client": "dot",
+    "emetteur": "",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 500,
+      "tva": 0,
+      "pu": 180,
+      "ht": 90000,
+      "ttc": 90000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 90000,
+    "ttc": 90000,
+    "poids": 1000,
+    "statut": "attente"
+   },
    {
     "num": 253250,
     "date": "2026-12-11",
@@ -72611,14 +72642,14 @@
   }
  },
  "_cid": "07p1mssrlhq4",
- "_maj": 1797111344205,
- "_rev": "el3mrorc46b-mxkxp4mu",
+ "_maj": 1797111365456,
+ "_rev": "i5bxxc88l8e-mxkxpcsh",
  "_majSec": {
   "fer": 1797081242940,
-  "fact": 1797111193759,
+  "fact": 1797111365427,
   "users": 1797077787243,
   "weeks": 1796601727561,
-  "sheets": 1797089639175,
+  "sheets": 1797111365427,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
   "journal": 1797103223538,
@@ -72635,7 +72666,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1797111301612,
+  "_tables": 1797111365427,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -75450,13 +75481,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-12T21:35:50.454Z",
+  "maj": "2026-12-12T21:36:01.025Z",
   "semaine": 50,
   "totalBarils": 123096,
   "ca": 615480,
   "objectif": 375000,
   "effectif": 92,
-  "clientsServis": 233,
+  "clientsServis": 234,
   "theme": "",
   "top3": [
    {
