@@ -72605,8 +72605,8 @@
   }
  },
  "_cid": "t7fmhgbx1p",
- "_maj": 1797103194994,
- "_rev": "ze876mk6rt-mxksueo8",
+ "_maj": 1797103223538,
+ "_rev": "olbsqr7ug7-mxksuy7f",
  "_majSec": {
   "fer": 1797081242940,
   "fact": 1797081787263,
@@ -72615,9 +72615,9 @@
   "sheets": 1797089639175,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797089639175,
+  "journal": 1797103223538,
   "pending": 1796408983490,
-  "prodDer": 1797103194994,
+  "prodDer": 1797103223538,
   "runners": 1797081462481,
   "absences": 1797080336640,
   "imported": 1796408983490,
@@ -72660,6 +72660,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797103223514,
+   "u": "William Rodriguez-Collins",
+   "a": "Produits dérivés : vente déclarée 2 × Octobre Rose 2K26 à 3 000 $"
+  },
   {
    "t": 1797089640514,
    "u": "Diego Herrera",
@@ -74154,11 +74159,6 @@
    "t": 1795962476575,
    "u": "Diego Herrera",
    "a": "Produits dérivés : prix de « crudo » → 13 500 $"
-  },
-  {
-   "t": 1795962468264,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : prix de « sparky » → 13 500 $"
   }
  ],
  "prodDer": {
@@ -75025,6 +75025,22 @@
     "date": "2026-12-12",
     "qui": "William Rodriguez-Collins",
     "q": {}
+   },
+   {
+    "date": "2026-12-12",
+    "qui": "William Rodriguez-Collins",
+    "q": {
+     "Octobre Rose 2K26": 2
+    },
+    "pr": {
+     "Octobre Rose 2K26": 3000
+    },
+    "cat": {
+     "Octobre Rose 2K26": 3000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -75428,7 +75444,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-12T19:19:58.664Z",
+  "maj": "2026-12-12T19:20:23.979Z",
   "semaine": 50,
   "totalBarils": 123096,
   "ca": 615480,
