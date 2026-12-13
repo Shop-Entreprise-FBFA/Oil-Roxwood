@@ -1,9 +1,9 @@
 {
- "t": "2026-12-13T15:31:43+00:00",
+ "t": "2026-12-13T15:46:44+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 106,
- "uptime_s": 30684,
+ "latence_ms": 104,
+ "uptime_s": 31585,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1672,
  "cogs": [
@@ -60,8 +60,13 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 0,
- "top_cmds": [],
+ "cmds24h": 1,
+ "top_cmds": [
+  [
+   "candidature",
+   1
+  ]
+ ],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -2141,12 +2146,6 @@
    "type": "texte"
   },
   {
-   "id": "1580656149441806488",
-   "nom": "lawiss-kelou-attente-info",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
    "id": "1481669538050216019",
    "nom": "𝖢-𝖫𝖺𝗎𝗋𝖾𝗇𝗍-𝖱𝗈𝗊𝗎𝖾𝗅",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -2342,6 +2341,12 @@
    "id": "1581662670501970080",
    "nom": "walhide-penazouze",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1581697800905687060",
+   "nom": "ethan-fox-attente-info",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
  ],
