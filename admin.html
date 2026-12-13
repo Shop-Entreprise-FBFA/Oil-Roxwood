@@ -1428,7 +1428,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-162';
+const APP_VERSION='C-163';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -5530,9 +5530,9 @@ async function bilan(){
         <button class="btn btn-sm btn-ghost" onclick="bilanCopy()">📋 Copier tout</button>
         <button class="btn btn-sm btn-gold" onclick="bxAdd()">＋ Ligne manuelle</button>
       </span></h3>
-    <table><thead><tr><th>Employé</th><th>Grade</th><th>Factures</th><th>Runs</th><th>Ventes</th><th>CA total</th><th>Salaire</th><th>Prime</th><th></th></tr></thead><tbody>
+    <table><thead><tr><th>Employé</th><th>Grade</th><th>Factures</th><th>Runs</th><th>Ventes</th><th>Salaire au 1/4 h</th><th>CA total</th><th>Salaire</th><th>Prime</th><th></th></tr></thead><tbody>
     ${actifs.map(l=>`<tr><td><b>${esc(l.nom)}</b></td><td style="color:var(--muted);font-size:.8rem">${esc(l.rang)}</td>
-      <td>${money(l.facture)}</td><td>${money(l.run)}</td><td>${money(l.vente)}</td>
+      <td>${money(l.facture)}</td><td>${money(l.run)}</td><td>${money(l.vente)}</td><td>${money(0)}</td>
       <td class="gold" style="font-weight:700">${money(l.ca)}</td><td>${money(l.sal)}</td><td>${money(l.prime)}</td><td></td></tr>`).join('')}
     ${(S.bilanExtra||[]).map((x,i)=>`<tr style="background:rgba(184,67,30,.06)">
       <td><input class="field" style="padding:5px 8px;min-width:120px" value="${esc(x.nom)}" placeholder="Nom…" onchange="bxEdit(${i},'nom',this.value)"></td>
@@ -5540,6 +5540,7 @@ async function bilan(){
       <td><input class="field" type="number" style="padding:5px 8px;max-width:100px" value="${nn(x.facture)}" onchange="bxEdit(${i},'facture',+this.value||0)"></td>
       <td><input class="field" type="number" style="padding:5px 8px;max-width:100px" value="${nn(x.run)}" onchange="bxEdit(${i},'run',+this.value||0)"></td>
       <td><input class="field" type="number" style="padding:5px 8px;max-width:100px" value="${nn(x.vente)}" onchange="bxEdit(${i},'vente',+this.value||0)"></td>
+      <td>${money(0)}</td>
       <td class="gold" style="font-weight:700">${money(nn(x.run)+nn(x.facture)+nn(x.vente))}</td>
       <td><input class="field" type="number" style="padding:5px 8px;max-width:100px" value="${nn(x.salaire)}" onchange="bxEdit(${i},'salaire',+this.value||0)"></td>
       <td><input class="field" type="number" style="padding:5px 8px;max-width:100px" value="${nn(x.prime)}" onchange="bxEdit(${i},'prime',+this.value||0)"></td>
@@ -5559,8 +5560,8 @@ function bilanCopy(){
   const B=bilanData();
   const rows=[...B.lignes].sort((a,b)=>(a.manuel?1:0)-(b.manuel?1:0)||bilanOrdGrade(a.rang)-bilanOrdGrade(b.rang)||b.ca-a.ca||a.nom.localeCompare(b.nom)); // tout le personnel, 0 compris, classé par grade
   const $n=v=>String(Math.round(v)); // nombres bruts, sans « $ » : le GDoc peut calculer dessus
-  const L=[['Nom du salarié','Grade','FACTURE','RUN','VENTE','CA TOTAL RÉALISÉ','Salaire','Prime'].join('\t')];
-  rows.forEach(l=>L.push([l.nom,l.rang,$n(l.facture),$n(l.run),$n(l.vente),$n(l.ca),$n(l.sal),$n(l.prime)].join('\t')));
+  const L=[['Nom du salarié','Grade','FACTURE','RUN','VENTE','SALAIRE AU 1/4 H','CA TOTAL RÉALISÉ','Salaire','Prime'].join('\t')];
+  rows.forEach(l=>L.push([l.nom,l.rang,$n(l.facture),$n(l.run),$n(l.vente),'0',$n(l.ca),$n(l.sal),$n(l.prime)].join('\t')));
   // uniquement le détail par employé
   navigator.clipboard.writeText(L.join('\n'))
     .then(()=>toast('📋 Liste des employés copiée'))
@@ -5744,6 +5745,9 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-163',d:'14/12/2026',t:'Déclaration : salaire au 1/4 h',items:[
+  ['🕒','Colonne « Salaire au 1/4 h »','Ajoutée dans le détail par employé de Déclaration, entre Ventes et CA total ; elle affiche 0 $ pour tout le monde, aussi dans « Copier tout ».'],
+ ]},
  {v:'C-162',d:'08/12/2026',t:'Mode DEV : cartes de Général et Paramètres',items:[
   ['✋','Général et Paramètres','Leurs cartes se déplacent, se redimensionnent et se personnalisent comme celles des autres pages.'],
  ]},
