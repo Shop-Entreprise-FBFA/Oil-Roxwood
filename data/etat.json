@@ -342,7 +342,7 @@
    "id": 1796897800987,
    "nom": "Hugo Dumont",
    "discord": "",
-   "grade": 0,
+   "grade": 1,
    "barils": 10404,
    "total": 2720,
    "runs": [],
@@ -9841,7 +9841,7 @@
    },
    {
     "nom": "Hugo dumont",
-    "grade": "Intérimaire",
+    "grade": "Raffineur",
     "tel": "555 504 159",
     "rib": "505261",
     "idU": "222789",
@@ -73392,6 +73392,13 @@
    "nom": "Nelson Schmitt",
    "type": "grade",
    "txt": "Changement de grade : Intérimaire → RH"
+  },
+  {
+   "t": 1797204793819,
+   "d": "2026-12-14",
+   "nom": "Hugo Dumont",
+   "type": "grade",
+   "txt": "Montée : Intérimaire → Raffineur"
   }
  ],
  "settings": {
@@ -73648,21 +73655,21 @@
    "sem": 48
   }
  },
- "_cid": "bot",
+ "_cid": "2b0cdbrc7na",
  "_maj": 1797204797959,
- "_rev": "a82q791sxir-mxmhbnga",
+ "_rev": "f535xbshmtg-mxmhc3u9",
  "_majSec": {
   "fer": 1797163807727,
   "fact": 1797111371881,
   "users": 1797202957054,
   "weeks": 1796601727561,
-  "sheets": 1797204728151,
+  "sheets": 1797204793583,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797204728151,
+  "journal": 1797204793583,
   "pending": 1796408983490,
   "prodDer": 1797103223538,
-  "runners": 1797203045379,
+  "runners": 1797204793583,
   "absences": 1797204696439,
   "imported": 1796408983490,
   "settings": 1796601727561,
@@ -73673,7 +73680,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1796601727561,
   "profils": 1796408983490,
-  "_tables": 1797204797959,
+  "_tables": 1797204793583,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -73688,7 +73695,7 @@
   "_signeVus": 1797202972993,
   "sanctions": 1797204728151,
   "_sancFix1": 1796408983490,
-  "historique": 1797006923710,
+  "historique": 1797204793583,
   "_evtFix1": 1796408983490,
   "_stkFix1": 1796408983490,
   "stocks": 1797167284829,
@@ -73704,6 +73711,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797204793820,
+   "u": "Stella Collins",
+   "a": "Montée de grade : Hugo Dumont → Raffineur"
+  },
   {
    "t": 1797204728388,
    "u": "Stella Collins",
@@ -75198,11 +75210,6 @@
    "t": 1795965243195,
    "u": "Diego Herrera",
    "a": "Produits dérivés : achat de ryujin modifié (date)"
-  },
-  {
-   "t": 1795965190418,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : achat de traineau de Noel modifié (date)"
   }
  ],
  "prodDer": {
@@ -76462,7 +76469,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-13T23:33:00.154Z",
+  "maj": "2026-12-13T23:33:21.393Z",
   "semaine": 50,
   "totalBarils": 167852,
   "ca": 839260,
