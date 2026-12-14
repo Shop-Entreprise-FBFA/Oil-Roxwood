@@ -1,9 +1,9 @@
 {
- "t": "2026-12-14T18:05:00+00:00",
+ "t": "2026-12-14T18:20:02+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 107,
- "uptime_s": 126281,
+ "latence_ms": 104,
+ "uptime_s": 127183,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1680,
  "cogs": [
@@ -60,7 +60,7 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 7,
+ "cmds24h": 8,
  "top_cmds": [
   [
    "plaque",
@@ -80,6 +80,10 @@
   ],
   [
    "retirer-avertissement",
+   1
+  ],
+  [
+   "cloture-commande",
    1
   ]
  ],
@@ -1480,7 +1484,7 @@
   {
    "id": "1527420039156731934",
    "nom": "👨‍👩‍👧‍👦✅・bloodside",
-   "cat": "╭─ 🚚 COMMANDE EN COURS 🚚─╮",
+   "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
    "type": "texte"
   },
   {
@@ -2439,8 +2443,20 @@
   },
   {
    "id": "1582092133874008245",
-   "nom": "david-scoop-attente-info",
+   "nom": "🟢-david-scoop-entretien",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1582097800924111021",
+   "nom": "ticket-5638",
    "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1582097935145898014",
+   "nom": "ticket-0512",
+   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
    "type": "texte"
   }
  ],
