@@ -10187,6 +10187,62 @@
  "sheets": {
   "rh": [
    {
+    "nom": "Alvaro Lopez",
+    "grade": "Intérimaire",
+    "tel": "555 477 981",
+    "rib": "287128",
+    "idU": "120724",
+    "arrivee": "2026-12-14",
+    "discord": "1522374983014154270",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Marco Bellini",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
+    "nom": "David Scoop",
+    "grade": "Intérimaire",
+    "tel": "555-898-816",
+    "rib": "572715",
+    "idU": "388040",
+    "arrivee": "2026-12-14",
+    "discord": "437320449349648396",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Stella Collins",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
+    "nom": "Lenny Lockwood",
+    "grade": "Intérimaire",
+    "tel": "555-125-415",
+    "rib": "549808",
+    "idU": "290065",
+    "arrivee": "2026-12-14",
+    "discord": "446233286759677964",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Nelson Schmitt",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
+    "nom": "Lune Kuutar",
+    "grade": "Intérimaire",
+    "tel": "555-297-440",
+    "rib": "569042",
+    "idU": "385198",
+    "arrivee": "2026-12-14",
+    "discord": "1021802777170677830",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Nelson Schmitt",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "Jacob Raichard",
     "grade": "Stagiaire",
     "tel": "555711246",
@@ -74965,18 +75021,18 @@
    "sem": 49
   }
  },
- "_cid": "bot",
- "_maj": 1797292504283,
- "_rev": "zy4atsceu8b-mxnxjn4v",
+ "_cid": "4mhtt5otg9o",
+ "_maj": 1797292513679,
+ "_rev": "qsl8p005e4g-mxnxk3ts",
  "_majSec": {
   "fer": 1797163807727,
   "fact": 1797278107434,
   "users": 1797202957054,
   "weeks": 1797206182148,
-  "sheets": 1797282359872,
+  "sheets": 1797292513679,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797282335902,
+  "journal": 1797292513679,
   "pending": 1796408983490,
   "prodDer": 1797103223538,
   "runners": 1797278016980,
@@ -74990,7 +75046,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797292504283,
+  "_tables": 1797292513666,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -74998,11 +75054,11 @@
   "_affFix1": 1796408983490,
   "produits": 1796408983490,
   "_prodFix1": 1796408983490,
-  "_recruesIgnore": 1797202972966,
+  "_recruesIgnore": 1797292513666,
   "ventesAlias": 1796408983490,
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
-  "_signeVus": 1797202972993,
+  "_signeVus": 1797292513679,
   "sanctions": 1797206792903,
   "_sancFix1": 1796408983490,
   "historique": 1797278016980,
@@ -75021,6 +75077,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797292513816,
+   "u": "Marco Bellini",
+   "a": "Contrat(s) signé(s) via Discord : Lenny Lockwood, Lune Kuutar, David Scoop…"
+  },
+  {
+   "t": 1797292513803,
+   "u": "Marco Bellini",
+   "a": "Recrutements Discord : 4 fiche(s) créée(s), 0 case(s) complétée(s) — Lune Kuutar, Lenny Lockwood, David Scoop…"
+  },
   {
    "t": 1797282336419,
    "u": "Marco Bellini",
@@ -76510,16 +76576,6 @@
    "t": 1795993458363,
    "u": "Stella Collins",
    "a": "Grades RH alignés sur Discord : Marco Bellini · DRH → RH"
-  },
-  {
-   "t": 1795993321771,
-   "u": "Diego Herrera",
-   "a": "Contrat(s) signé(s) via Discord : Yann Rosario"
-  },
-  {
-   "t": 1795993321738,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Yann Rosario"
   }
  ],
  "prodDer": {
@@ -77799,12 +77855,12 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-14T23:54:53.023Z",
+  "maj": "2026-12-14T23:55:14.656Z",
   "semaine": 51,
   "totalBarils": 167852,
   "ca": 839260,
   "objectif": 375000,
-  "effectif": 90,
+  "effectif": 94,
   "clientsServis": 236,
   "theme": "",
   "top3": [
@@ -93413,10 +93469,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1792340690867",
-  "1792342286093",
-  "1792344506925",
-  "1792344729447",
   "1792428645512",
   "1792434446783",
   "1792448727634",
@@ -93612,7 +93664,11 @@
   "1797196204130",
   "1797196208442",
   "1797202757730",
-  "1797202808219"
+  "1797202808219",
+  "1797250877763",
+  "1797250882315",
+  "1797272802457",
+  "1797277877590"
  ],
  "_signeVus": [
   "1789477305650",
@@ -93894,7 +93950,11 @@
   "1797196226388",
   "1797196226927",
   "1797202820554",
-  "1797202888471"
+  "1797202888471",
+  "1797250893540",
+  "1797250921507",
+  "1797272819231",
+  "1797277896254"
  ],
  "_agSupp": [
   "1789145270913",
