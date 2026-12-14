@@ -11254,7 +11254,7 @@
     "idU": "337319",
     "arrivee": "2026-11-10",
     "discord": "1213482703349882880",
-    "avert": "1",
+    "avert": "",
     "contrat": true,
     "recrut": "Diego Sypher",
     "dernierService": "2026-12-07",
@@ -65296,7 +65296,11 @@
     "par": "Stella Collins",
     "conv": "",
     "convDate": "",
-    "retiree": null,
+    "retiree": {
+     "date": "2026-12-14",
+     "par": "Diego Herrera",
+     "motif": "annulée (erreur de saisie)"
+    },
     "exam": null
    },
    {
@@ -68467,6 +68471,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1797206793573,
+    "u": "Diego Herrera",
+    "a": "Retirée · Avert. 1 · Quota non fait (annulée (erreur de saisie))",
+    "nom": "Otto jimminez",
+    "cat": "quota",
+    "st": "A1",
+    "act": "retrait",
+    "sid": 1797204728144
+   },
    {
     "t": 1797204728388,
     "u": "Stella Collins",
@@ -74861,18 +74875,18 @@
    "sem": 49
   }
  },
- "_cid": "bot",
- "_maj": 1797206791312,
- "_rev": "jtqtpe585h-mxmiin0y",
+ "_cid": "uzst0owuwb",
+ "_maj": 1797206792903,
+ "_rev": "ad4khh7x7m-mxmiiw9o",
  "_majSec": {
   "fer": 1797163807727,
   "fact": 1797111371881,
   "users": 1797202957054,
   "weeks": 1797206182148,
-  "sheets": 1797206314175,
+  "sheets": 1797206792903,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797206229945,
+  "journal": 1797206792903,
   "pending": 1796408983490,
   "prodDer": 1797103223538,
   "runners": 1797206182148,
@@ -74886,7 +74900,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797206791312,
+  "_tables": 1797206792903,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -74899,7 +74913,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1797202972993,
-  "sanctions": 1797204728151,
+  "sanctions": 1797206792903,
   "_sancFix1": 1796408983490,
   "historique": 1797206182148,
   "_evtFix1": 1796408983490,
@@ -74917,6 +74931,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797206793573,
+   "u": "Diego Herrera",
+   "a": "Sanction retirée : Otto jimminez — Avert. 1"
+  },
   {
    "t": 1797206230266,
    "u": "Stella Collins",
@@ -76411,11 +76430,6 @@
    "t": 1795977007604,
    "u": "William Rodriguez-Collins",
    "a": "Sanctions Discord reprises : Otto jimminez"
-  },
-  {
-   "t": 1795965258439,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : achat de tsuchigami modifié (date)"
   }
  ],
  "prodDer": {
@@ -77675,7 +77689,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-14T00:06:25.810Z",
+  "maj": "2026-12-14T00:06:37.789Z",
   "semaine": 51,
   "totalBarils": 0,
   "ca": 0,
