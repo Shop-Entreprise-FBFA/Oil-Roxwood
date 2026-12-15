@@ -1,9 +1,9 @@
 {
- "t": "2026-12-15T18:08:00+00:00",
+ "t": "2026-12-15T18:19:46+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 105,
- "uptime_s": 212861,
+ "latence_ms": 104,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1676,
  "cogs": [
@@ -60,25 +60,8 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 8,
- "top_cmds": [
-  [
-   "info",
-   4
-  ],
-  [
-   "rattraper-webhooks",
-   2
-  ],
-  [
-   "lier-personnage",
-   1
-  ],
-  [
-   "sync-pseudos",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -236,6 +219,11 @@
    "nom": "mes-stats",
    "desc": "Affiche tes informations (grade, ancienneté, avertissements, activité)",
    "cog": "StatsCog"
+  },
+  {
+   "nom": "modifier-candidat",
+   "desc": "Corrige les infos du candidat de ce ticket (staff)",
+   "cog": "CandidatureCog"
   },
   {
    "nom": "mots-interdits",
@@ -472,6 +460,12 @@
    "type": "texte"
   },
   {
+   "id": "1582092133874008245",
+   "nom": "🟢-david-scoop",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1406342840002547814",
    "nom": "𝖢-𝖶𝗂𝗅𝗅𝗂𝖺𝗆-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -562,6 +556,12 @@
    "type": "texte"
   },
   {
+   "id": "1581999883181752381",
+   "nom": "🟢-lenny-lockwood",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1574455043120300213",
    "nom": "🔵-flavio-bellini",
    "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
@@ -628,6 +628,12 @@
    "type": "texte"
   },
   {
+   "id": "1581714202576556063",
+   "nom": "🟢-martin-dubos",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1527745080268689548",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICK",
@@ -646,6 +652,12 @@
    "type": "texte"
   },
   {
+   "id": "1581769574250971196",
+   "nom": "🟢-marc-casas",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1508417879920480397",
    "nom": "🍸・club-77",
    "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
@@ -661,6 +673,12 @@
    "id": "1460745636227055802",
    "nom": "🍸・pacific-bluffs",
    "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1581662670501970080",
+   "nom": "🟢-walhide-penazouze",
+   "cat": "╭─ 📁 DOSSIERS ・ DÉMISSIONS ─╮",
    "type": "texte"
   },
   {
@@ -706,6 +724,12 @@
    "type": "texte"
   },
   {
+   "id": "1581748678601875506",
+   "nom": "🟢-edoardo-cruz",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1458219275411263520",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICK",
@@ -740,6 +764,12 @@
    "nom": "🧰・sandy-repair",
    "cat": "╭─ 🔧 CLIENTS ・ GARAGES🔧 ─╮",
    "type": "texte"
+  },
+  {
+   "id": "1581566435325640704",
+   "nom": "➕ Créer un salon vocal",
+   "cat": "╭─ 👷 ESPACE EMPLOYÉS 👷─╮",
+   "type": "vocal"
   },
   {
    "id": "1573707203884486756",
@@ -796,6 +826,12 @@
    "type": "texte"
   },
   {
+   "id": "1582120239322112050",
+   "nom": "𝖱𝖧-alvaro-lopez",
+   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1564432314103111741",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICK",
@@ -820,6 +856,12 @@
    "type": "texte"
   },
   {
+   "id": "1581697800905687060",
+   "nom": "🟢-ethan-fox",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1511833177524670584",
    "nom": "👨‍👩‍👧‍👦✅・neo-vortex",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
@@ -840,6 +882,12 @@
   {
    "id": "1492164850044899408",
    "nom": "💬・discussion-gradés",
+   "cat": "╭─ ⭐ GRADÉS ⭐─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1582036312184324116",
+   "nom": "🏛️dot",
    "cat": "╭─ ⭐ GRADÉS ⭐─╮",
    "type": "texte"
   },
@@ -1105,6 +1153,12 @@
    "id": "1472972505210949747",
    "nom": "❌・avertissements",
    "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1581765630317821982",
+   "nom": "🟢-kenzo-lopes",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -1420,6 +1474,12 @@
    "type": "texte"
   },
   {
+   "id": "1581795456638263426",
+   "nom": "🟢-jacob-raichard",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1293961687069884560",
    "nom": "📊・quotas",
    "cat": "╭─ 🔧 OUTILS DE TRAVAIL🔧 ─╮",
@@ -1588,6 +1648,12 @@
    "type": "texte"
   },
   {
+   "id": "1582000021232951338",
+   "nom": "🟢-lune-kuutar",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1300583603373211648",
    "nom": "___hidden___",
    "cat": "___hidden___",
@@ -1657,6 +1723,12 @@
    "id": "1501235039860559922",
    "nom": "⚖️・mairie",
    "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1581771823052226670",
+   "nom": "🟢-bene-sofiane",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -1882,6 +1954,12 @@
    "type": "texte"
   },
   {
+   "id": "1582443424303292557",
+   "nom": "lee-jackson-entretien",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1579555434132672742",
    "nom": "closed-0511",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
@@ -1972,6 +2050,12 @@
    "type": "texte"
   },
   {
+   "id": "1582035813913464942",
+   "nom": "🏢mairie",
+   "cat": "╭─ ⭐ GRADÉS ⭐─╮",
+   "type": "texte"
+  },
+  {
    "id": "1511793295641153596",
    "nom": "___hidden___",
    "cat": "",
@@ -2041,6 +2125,12 @@
    "id": "1489561553685581946",
    "nom": "☢️✅・brat-industry",
    "cat": "╭─ 🌾 CLIENTS ・ FARMS 🌾─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1582443190559183039",
+   "nom": "mia-moreno-entretien",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   },
   {
@@ -2212,6 +2302,12 @@
    "type": "texte"
   },
   {
+   "id": "1581769312950161408",
+   "nom": "🟢-franck-salva",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1567631366823223526",
    "nom": "🔵-maxime-smith",
    "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
@@ -2242,110 +2338,8 @@
    "type": "texte"
   },
   {
-   "id": "1581566435325640704",
-   "nom": "➕ Créer un salon vocal",
-   "cat": "╭─ 👷 ESPACE EMPLOYÉS 👷─╮",
-   "type": "vocal"
-  },
-  {
-   "id": "1581662670501970080",
-   "nom": "🟢-walhide-penazouze",
-   "cat": "╭─ 📁 DOSSIERS ・ DÉMISSIONS ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581697800905687060",
-   "nom": "🟢-ethan-fox",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581714202576556063",
-   "nom": "🟢-martin-dubos",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581748678601875506",
-   "nom": "🟢-edoardo-cruz",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581765630317821982",
-   "nom": "🟢-kenzo-lopes",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581769312950161408",
-   "nom": "🟢-franck-salva",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581769574250971196",
-   "nom": "🟢-marc-casas",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581771823052226670",
-   "nom": "🟢-bene-sofiane",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581795456638263426",
-   "nom": "🟢-jacob-raichard",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1581999883181752381",
-   "nom": "🟢-lenny-lockwood",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582000021232951338",
-   "nom": "🟢-lune-kuutar",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582035813913464942",
-   "nom": "🏢mairie",
-   "cat": "╭─ ⭐ GRADÉS ⭐─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582036312184324116",
-   "nom": "🏛️dot",
-   "cat": "╭─ ⭐ GRADÉS ⭐─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582092133874008245",
-   "nom": "🟢-david-scoop",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582120239322112050",
-   "nom": "𝖱𝖧-alvaro-lopez",
-   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582443190559183039",
-   "nom": "mia-moreno-entretien",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1582443424303292557",
-   "nom": "lee-jackson-entretien",
+   "id": "1582462153527529634",
+   "nom": "ticket-5644",
    "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
