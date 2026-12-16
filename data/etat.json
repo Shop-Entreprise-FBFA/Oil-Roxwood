@@ -16768,6 +16768,20 @@
     "qui": "Laurent Roquel"
    },
    {
+    "date": "2026-12-14",
+    "client": "Burning Bush",
+    "quantite": 300,
+    "qui": "Stella Collins",
+    "src": "f253253"
+   },
+   {
+    "date": "2026-12-14",
+    "client": "bloodside famille",
+    "quantite": 200,
+    "qui": "Emma Collins-rodriguez, Laurent Roquel",
+    "src": "f253252"
+   },
+   {
     "date": "2026-12-15",
     "client": "LTD Strawberry",
     "quantite": 100,
@@ -65216,6 +65230,46 @@
    "quantite": 136,
    "montant": 680,
    "did": "707695913187016785"
+  },
+  {
+   "id": "1581765097154420777",
+   "t": "2026-12-13 21:09",
+   "nom": "William Rodriguez-collins",
+   "quantite": 16,
+   "montant": 80,
+   "did": "235844738656239616"
+  },
+  {
+   "id": "1581760831971139700:0",
+   "t": "2026-12-13 20:52",
+   "nom": "Emma Collins-rodriguez",
+   "quantite": 118,
+   "montant": 590,
+   "did": "1053366471574687844"
+  },
+  {
+   "id": "1581760831971139700:1",
+   "t": "2026-12-13 20:52",
+   "nom": "William Rodriguez-collins",
+   "quantite": 100,
+   "montant": 500,
+   "did": "235844738656239616"
+  },
+  {
+   "id": "1581760831971139700:2",
+   "t": "2026-12-13 20:52",
+   "nom": "Emma Collins-rodriguez",
+   "quantite": 100,
+   "montant": 500,
+   "did": "1053366471574687844"
+  },
+  {
+   "id": "1581760831971139700:3",
+   "t": "2026-12-13 20:52",
+   "nom": "William Rodriguez-collins",
+   "quantite": 138,
+   "montant": 690,
+   "did": "235844738656239616"
   }
  ],
  "sanctions": {
@@ -75207,17 +75261,17 @@
   }
  },
  "_cid": "dk9tdw2a47",
- "_maj": 1797420669530,
- "_rev": "ihj1kg171lq-mxq1v2w5",
+ "_maj": 1797420678037,
+ "_rev": "cpi7mm4u52w-mxq1v9ng",
  "_majSec": {
-  "fer": 1797163807727,
+  "fer": 1797420678037,
   "fact": 1797366674163,
   "users": 1797341141025,
   "weeks": 1797206182148,
-  "sheets": 1797370276044,
+  "sheets": 1797420677847,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797370276044,
+  "journal": 1797420677847,
   "pending": 1796408983490,
   "prodDer": 1797103223538,
   "runners": 1797351041969,
@@ -75225,13 +75279,13 @@
   "imported": 1796408983490,
   "settings": 1797335191513,
   "closeUndo": 1797206182148,
-  "quotasCom": 1797206182148,
+  "quotasCom": 1797420677875,
   "bilanExtra": 1796408983490,
   "bilanForce": 1796408983490,
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797420669530,
+  "_tables": 1797420677847,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -75262,6 +75316,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797420682091,
+   "u": "Laurent Roquel",
+   "a": "Achats de fer : 5 relevé(s) repris du salon"
+  },
+  {
+   "t": 1797420681873,
+   "u": "Laurent Roquel",
+   "a": "Ventes : 2 facture(s) reprise(s)"
+  },
   {
    "t": 1797370274781,
    "u": "Marco Bellini",
@@ -76751,16 +76815,6 @@
    "t": 1795963980065,
    "u": "Diego Herrera",
    "a": "Produits dérivés : prix de la vente du 2026-09-19 (crudo) → 18 000 $"
-  },
-  {
-   "t": 1795963975656,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : prix de la vente du 2026-09-19 (4 objets) → 54 000 $"
-  },
-  {
-   "t": 1795963972112,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : prix de la vente du 2026-09-19 (4 objets) → 54 000 $"
   }
  ],
  "prodDer": {
@@ -78040,7 +78094,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-16T11:31:17.477Z",
+  "maj": "2026-12-16T11:31:26.236Z",
   "semaine": 51,
   "totalBarils": 152026,
   "ca": 760130,
@@ -78073,7 +78127,10 @@
  },
  "quotasCom": {
   "sem": 51,
-  "achats": {}
+  "achats": {},
+  "vendus": 2960,
+  "parPers": 740,
+  "ferPers": 1480
  },
  "bilanExtra": [],
  "primesExtra": [],
