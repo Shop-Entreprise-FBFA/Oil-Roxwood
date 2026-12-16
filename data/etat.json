@@ -16935,6 +16935,13 @@
     "client": "Employé — Diego Sypher ⚡",
     "quantite": 50,
     "qui": "Stella Collins"
+   },
+   {
+    "date": "2026-12-16",
+    "client": "Sameblood",
+    "quantite": 50,
+    "qui": "Stella Collins",
+    "fact": 253256
    }
   ],
   "collection": [
@@ -18006,7 +18013,8 @@
     "tel": "",
     "rib": "",
     "type": "famille",
-    "salon": "1569792781717610568"
+    "salon": "1569792781717610568",
+    "lastCmd": "2026-12-16"
    },
    {
     "nom": "Abatoir",
@@ -19182,8 +19190,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253256,
+  "compteur": 253257,
   "factures": [
+   {
+    "num": 253256,
+    "date": "2026-12-16",
+    "client": "Sameblood",
+    "emetteur": "Stella Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 50,
+      "tva": 0.04,
+      "pu": 180,
+      "ht": 9000,
+      "ttc": 9360,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 9000,
+    "ttc": 9360,
+    "poids": 100,
+    "statut": "attente",
+    "envoi": {
+     "t": 1797451875386,
+     "par": "Stella Collins",
+     "statut": "en_cours",
+     "ordre": 1797451873796,
+     "rapport": ""
+    }
+   },
    {
     "num": 253255,
     "date": "2026-12-16",
@@ -75249,14 +75287,14 @@
   }
  },
  "_cid": "ac44rktb7c9",
- "_maj": 1797451846768,
- "_rev": "edw2uqu6nwj-mxqkf612",
+ "_maj": 1797451875386,
+ "_rev": "9s9j9fe4hx6-mxqkfq70",
  "_majSec": {
   "fer": 1797437455992,
-  "fact": 1797451806534,
+  "fact": 1797451875386,
   "users": 1797341141025,
   "weeks": 1797206182148,
-  "sheets": 1797451714139,
+  "sheets": 1797451874806,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
   "journal": 1797451714139,
@@ -75273,7 +75311,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797451846768,
+  "_tables": 1797451875365,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -78082,13 +78120,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-16T20:10:47.750Z",
+  "maj": "2026-12-16T20:11:13.884Z",
   "semaine": 51,
   "totalBarils": 72648,
   "ca": 363240,
   "objectif": 375000,
   "effectif": 106,
-  "clientsServis": 238,
+  "clientsServis": 239,
   "theme": "",
   "top3": [
    {
@@ -87955,6 +87993,48 @@
     "id": 1797439959657,
     "statut": "fait",
     "rapport": "Facture n°253255 postee dans le salon 1248767211045257348."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253256,
+     "salon": "1569792781717610568",
+     "reedition": false,
+     "facture": {
+      "num": 253256,
+      "date": "2026-12-16",
+      "client": "Sameblood",
+      "emetteur": "Stella Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 50,
+        "tva": 0.04,
+        "pu": 180,
+        "ht": 9000,
+        "ttc": 9360,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 9000,
+      "ttc": 9360,
+      "poids": 100,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Sameblood",
+      "adresse": "LS",
+      "tel": "",
+      "rib": "",
+      "type": "famille",
+      "salon": "1569792781717610568",
+      "lastCmd": "2026-12-16"
+     },
+     "par": "Stella Collins"
+    },
+    "id": 1797451873796
    }
   ],
   "oilroxwood_coffres": [
