@@ -75330,8 +75330,8 @@
   }
  },
  "_cid": "l2p093rpkfd",
- "_maj": 1797513533718,
- "_rev": "6ej3x7qffr2-mxrl5eex",
+ "_maj": 1797513573172,
+ "_rev": "04cbcrnx36ak-mxrl66jp",
  "_majSec": {
   "fer": 1797437455992,
   "fact": 1797451901862,
@@ -75340,11 +75340,11 @@
   "sheets": 1797512639737,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797512639737,
+  "journal": 1797513573172,
   "pending": 1796408983490,
   "prodDer": 1797103223538,
   "runners": 1797431351073,
-  "absences": 1797258933175,
+  "absences": 1797513573172,
   "imported": 1796408983490,
   "settings": 1797335191513,
   "closeUndo": 1797206182148,
@@ -75354,7 +75354,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797513533718,
+  "_tables": 1797513573121,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -75385,6 +75385,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797513573286,
+   "u": "Diego Herrera",
+   "a": "Absences Discord reprises : Jack Hamilton"
+  },
+  {
+   "t": 1797513573236,
+   "u": "Diego Herrera",
+   "a": "Absence supprimée : Jack Hamilton (du 10/09/2026 au 13/08/2027)"
+  },
   {
    "t": 1797512639931,
    "u": "Diego Herrera",
@@ -76874,16 +76884,6 @@
    "t": 1795965139886,
    "u": "Diego Herrera",
    "a": "Produits dérivés : achat de flarex modifié (date)"
-  },
-  {
-   "t": 1795965132592,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : achat de sparky modifié (date)"
-  },
-  {
-   "t": 1795964459552,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : prix de « crudo » → 15 000 $"
   }
  ],
  "prodDer": {
@@ -78024,16 +78024,6 @@
  },
  "absences": [
   {
-   "id": 1793574624240,
-   "nom": "Jack Hamilton",
-   "du": "2026-09-10",
-   "au": "2027-08-13",
-   "srcId": "1789061347532",
-   "motif": "AUCUN AGENT DE DISPO POUR POSER MON STUFF",
-   "par": "⚫ Juan Sanchez",
-   "auto": true
-  },
-  {
    "id": 1794136571218,
    "nom": "Ryan Brooks",
    "du": "2026-11-08",
@@ -78160,10 +78150,20 @@
    "motif": "Travail + Fêtes de Noel",
    "par": "🥈⚫ Diego Herrera",
    "auto": true
+  },
+  {
+   "id": 1797513582636,
+   "nom": "Jack Hamilton",
+   "du": "2026-09-10",
+   "au": "2027-08-13",
+   "srcId": "1789061347532",
+   "motif": "AUCUN AGENT DE DISPO POUR POSER MON STUFF",
+   "par": "⚫ Juan Sanchez",
+   "auto": true
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-17T13:18:57.849Z",
+  "maj": "2026-12-17T13:19:34.309Z",
   "semaine": 51,
   "totalBarils": 72648,
   "ca": 363240,
