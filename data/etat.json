@@ -75910,8 +75910,8 @@
   }
  },
  "_cid": "es4lkim99l",
- "_maj": 1797534360613,
- "_rev": "yi9wov024z-mxrxjssy",
+ "_maj": 1797534375897,
+ "_rev": "2hvb3j0ljxt-mxrxk2iu",
  "_majSec": {
   "fer": 1797437455992,
   "fact": 1797451901862,
@@ -75920,9 +75920,9 @@
   "sheets": 1797521312432,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797534312068,
+  "journal": 1797534375897,
   "pending": 1796408983490,
-  "prodDer": 1797534360613,
+  "prodDer": 1797534375897,
   "runners": 1797521312432,
   "absences": 1797513573172,
   "imported": 1796408983490,
@@ -75965,6 +75965,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797534376692,
+   "u": "William Rodriguez-Collins",
+   "a": "Produits dérivés : vente déclarée 1 × bouquet de fleur à 2 000 $"
+  },
   {
    "t": 1797534312164,
    "u": "Emma Collins-rodriguez",
@@ -77459,11 +77464,6 @@
    "t": 1795992147549,
    "u": "Stella Collins",
    "a": "Vente rapide sans facture : 5 bidon(s) — Employé Victor White (vendeur : Stella Collins)"
-  },
-  {
-   "t": 1795980848794,
-   "u": "Stella Collins",
-   "a": "Vente rapide sans facture : 50 bidon(s) — Employé Daryl Jenckin (vendeur : Stella Collins)"
   }
  ],
  "prodDer": {
@@ -78506,6 +78506,22 @@
     "date": "2026-12-17",
     "qui": "William Rodriguez-Collins",
     "q": {}
+   },
+   {
+    "date": "2026-12-17",
+    "qui": "William Rodriguez-Collins",
+    "q": {
+     "bouquet de fleur": 1
+    },
+    "pr": {
+     "bouquet de fleur": 2000
+    },
+    "cat": {
+     "bouquet de fleur": 2000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -78903,7 +78919,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-17T19:06:05.074Z",
+  "maj": "2026-12-17T19:06:17.670Z",
   "semaine": 51,
   "totalBarils": 100563,
   "ca": 502815,
