@@ -11454,7 +11454,7 @@
     "idU": "252233",
     "arrivee": "2026-10-23",
     "discord": "229039826446319616",
-    "avert": "1",
+    "avert": "",
     "contrat": true,
     "recrut": "Carter Fuente",
     "dernierService": "2026-11-03",
@@ -68613,7 +68613,11 @@
     "par": "Diego Herrera",
     "conv": "",
     "convDate": "",
-    "retiree": null,
+    "retiree": {
+     "date": "2026-12-18",
+     "par": "Diego Herrera",
+     "motif": "1 mois sans autre sanction"
+    },
     "exam": null
    },
    {
@@ -69443,6 +69447,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1797550476773,
+    "u": "Diego Herrera",
+    "a": "Retirée · Avert. 1 · Quota non fait (1 mois sans autre sanction)",
+    "nom": "Pedro Alonzo",
+    "cat": "quota",
+    "st": "A1",
+    "act": "retrait",
+    "sid": 1794784351233
+   },
    {
     "t": 1797550414210,
     "u": "Diego Herrera",
@@ -76186,17 +76200,17 @@
   }
  },
  "_cid": "l2p093rpkfd",
- "_maj": 1797550414041,
- "_rev": "833x1oaj85m-mxs74tgf",
+ "_maj": 1797550475453,
+ "_rev": "95wt803yrmm-mxs755cj",
  "_majSec": {
   "fer": 1797437455992,
   "fact": 1797451901862,
   "users": 1797341141025,
   "weeks": 1797206182148,
-  "sheets": 1797548313109,
+  "sheets": 1797550475453,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797550414041,
+  "journal": 1797550475453,
   "pending": 1796408983490,
   "prodDer": 1797542591169,
   "runners": 1797521312432,
@@ -76210,7 +76224,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797550414041,
+  "_tables": 1797550475453,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -76223,7 +76237,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1797548209938,
-  "sanctions": 1797550414041,
+  "sanctions": 1797550475453,
   "_sancFix1": 1796408983490,
   "historique": 1797521312432,
   "_evtFix1": 1796408983490,
@@ -76241,6 +76255,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797550476773,
+   "u": "Diego Herrera",
+   "a": "Sanction retirée : Pedro Alonzo — Avert. 1"
+  },
   {
    "t": 1797550414210,
    "u": "Diego Herrera",
@@ -77735,11 +77754,6 @@
    "t": 1795993853279,
    "u": "Diego Herrera",
    "a": "Sanction : Bob Yara — Avert. 2 (Quota non fait)"
-  },
-  {
-   "t": 1795993853207,
-   "u": "Diego Herrera",
-   "a": "Sanction : Alya Vega — Avert. 2 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -79226,7 +79240,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-17T23:34:22.239Z",
+  "maj": "2026-12-17T23:34:37.651Z",
   "semaine": 51,
   "totalBarils": 100563,
   "ca": 502815,
