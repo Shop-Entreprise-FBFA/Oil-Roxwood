@@ -10366,7 +10366,7 @@
     "idU": "222789",
     "arrivee": "2026-12-06",
     "discord": "670750121880977425",
-    "avert": "",
+    "avert": "1",
     "contrat": true,
     "recrut": "Marco Bellini",
     "dernierService": "2026-12-06",
@@ -65756,6 +65756,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1797542804635,
+    "nom": "Hugo dumont",
+    "discord": "670750121880977425",
+    "cat": "cond",
+    "st": "A1",
+    "issue": "",
+    "date": "2026-12-17",
+    "motif": "conduite dangereuse sur un point d'entreprise ( ne veut pas comprendre ) aucun avantage ne sera donnée a qui que ce soit !!!",
+    "par": "Diego Herrera",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1797204728523,
     "nom": "twin mayer",
     "discord": "1313315762336694342",
@@ -69197,6 +69212,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1797542803663,
+    "u": "Diego Herrera",
+    "a": "Avert. 1 · Conduite inappropriée — « conduite dangereuse sur un point d'entreprise ( ne veut pas comprendre ) aucun avantage ne sera donnée a qui que ce soit !!! »",
+    "nom": "Hugo dumont",
+    "cat": "cond",
+    "st": "A1",
+    "act": "ajout",
+    "sid": 1797542804635
+   },
    {
     "t": 1797206793573,
     "u": "Diego Herrera",
@@ -75910,17 +75935,17 @@
   }
  },
  "_cid": "l2p093rpkfd",
- "_maj": 1797542762981,
- "_rev": "ugcjs07jkf7-mxs2k51j",
+ "_maj": 1797542803579,
+ "_rev": "lp0c1rw6a2-mxs2kp5v",
  "_majSec": {
   "fer": 1797437455992,
   "fact": 1797451901862,
   "users": 1797341141025,
   "weeks": 1797206182148,
-  "sheets": 1797521312432,
+  "sheets": 1797542803556,
   "_qcFix1": 1796408983490,
   "_wkFix1": 1796408983490,
-  "journal": 1797542591169,
+  "journal": 1797542803556,
   "pending": 1796408983490,
   "prodDer": 1797542591169,
   "runners": 1797521312432,
@@ -75934,7 +75959,7 @@
   "primesExtra": 1796408983490,
   "quotasComHist": 1797206182148,
   "profils": 1796408983490,
-  "_tables": 1797542762981,
+  "_tables": 1797542803579,
   "_permsFix1": 1796408983490,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1796408983490,
@@ -75947,7 +75972,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1797521158006,
-  "sanctions": 1797206792903,
+  "sanctions": 1797542803556,
   "_sancFix1": 1796408983490,
   "historique": 1797521312432,
   "_evtFix1": 1796408983490,
@@ -75965,6 +75990,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797542803664,
+   "u": "Diego Herrera",
+   "a": "Sanction : Hugo dumont — Avert. 1 (Conduite inappropriée)"
+  },
   {
    "t": 1797542590891,
    "u": "Emma Collins-rodriguez",
@@ -77459,11 +77489,6 @@
    "t": 1795993321771,
    "u": "Diego Herrera",
    "a": "Contrat(s) signé(s) via Discord : Yann Rosario"
-  },
-  {
-   "t": 1795993321738,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Yann Rosario"
   }
  ],
  "prodDer": {
@@ -78940,7 +78965,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-17T21:26:19.015Z",
+  "maj": "2026-12-17T21:26:45.091Z",
   "semaine": 51,
   "totalBarils": 100563,
   "ca": 502815,
@@ -88857,6 +88882,22 @@
     "id": 1797451873796,
     "statut": "fait",
     "rapport": "Facture n°253256 postee dans le salon 1569792781717610568."
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "670750121880977425",
+     "nom": "Hugo dumont",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "A1",
+     "etape": "Avert. 1",
+     "rappel": false,
+     "motif": "conduite dangereuse sur un point d'entreprise ( ne veut pas comprendre ) aucun avantage ne sera donnée a qui que ce soit !!!",
+     "par": "Diego Herrera",
+     "convocation": ""
+    },
+    "id": 1797542804680
    }
   ],
   "oilroxwood_coffres": [
