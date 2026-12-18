@@ -75962,8 +75962,8 @@
   }
  },
  "_cid": "v7l04gzlnin",
- "_maj": 1797620991069,
- "_rev": "nccz4o0853f-mxtd4mr9",
+ "_maj": 1797621012566,
+ "_rev": "10z9uuhtc2dc-mxtd518h",
  "_majSec": {
   "fer": 1797600250938,
   "fact": 1797610848975,
@@ -75972,9 +75972,9 @@
   "sheets": 1797612212751,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797620446698,
+  "journal": 1797621012566,
   "pending": 1797599789879,
-  "prodDer": 1797620986774,
+  "prodDer": 1797621012566,
   "runners": 1797607642028,
   "absences": 1797599789879,
   "imported": 1797599789879,
@@ -75986,7 +75986,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797599789879,
   "profils": 1797599789879,
-  "_tables": 1797620991069,
+  "_tables": 1797621012566,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -76017,6 +76017,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797621015280,
+   "u": "Laurent Roquel",
+   "a": "Produits dérivés : vente déclarée 1 × kokuen à 20 000 $"
+  },
   {
    "t": 1797620446498,
    "u": "Emma Collins-rodriguez",
@@ -77511,11 +77516,6 @@
    "t": 1795965183763,
    "u": "Diego Herrera",
    "a": "Produits dérivés : achat de boite a musique de noel modifié (date)"
-  },
-  {
-   "t": 1795965169288,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : achat de Octobre Rose 2K26 modifié (date)"
   }
  ],
  "prodDer": {
@@ -78574,6 +78574,22 @@
     "date": "2026-12-18",
     "qui": "Laurent Roquel",
     "q": {}
+   },
+   {
+    "date": "2026-12-18",
+    "qui": "Laurent Roquel",
+    "q": {
+     "kokuen": 1
+    },
+    "pr": {
+     "kokuen": 20000
+    },
+    "cat": {
+     "kokuen": 20000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -78981,7 +78997,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-18T19:09:57.429Z",
+  "maj": "2026-12-18T19:10:16.193Z",
   "semaine": 51,
   "totalBarils": 72648,
   "ca": 363240,
