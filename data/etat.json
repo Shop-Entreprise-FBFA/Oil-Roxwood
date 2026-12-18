@@ -75962,8 +75962,8 @@
   }
  },
  "_cid": "duqm7fiask",
- "_maj": 1797620232541,
- "_rev": "0scl73vfpm9-mxtcodzi",
+ "_maj": 1797620246714,
+ "_rev": "vzmb3hlemlr-mxtcomc3",
  "_majSec": {
   "fer": 1797600250938,
   "fact": 1797610848975,
@@ -75972,9 +75972,9 @@
   "sheets": 1797612212751,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797619819277,
+  "journal": 1797620246714,
   "pending": 1797599789879,
-  "prodDer": 1797620165633,
+  "prodDer": 1797620246714,
   "runners": 1797607642028,
   "absences": 1797599789879,
   "imported": 1797599789879,
@@ -75986,7 +75986,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797599789879,
   "profils": 1797599789879,
-  "_tables": 1797620232541,
+  "_tables": 1797620246714,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -76017,6 +76017,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797620249489,
+   "u": "Laurent Roquel",
+   "a": "Produits dérivés : vente déclarée 1 × boite a musique de noel à 18 000 $"
+  },
   {
    "t": 1797619818933,
    "u": "Emma Collins-rodriguez",
@@ -77511,11 +77516,6 @@
    "t": 1795965158864,
    "u": "Diego Herrera",
    "a": "Produits dérivés : achat de piper modifié (date)"
-  },
-  {
-   "t": 1795965151178,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : achat de crudo modifié (date)"
   }
  ],
  "prodDer": {
@@ -78542,6 +78542,22 @@
     "date": "2026-12-18",
     "qui": "Laurent Roquel",
     "q": {}
+   },
+   {
+    "date": "2026-12-18",
+    "qui": "Laurent Roquel",
+    "q": {
+     "boite a musique de noel": 1
+    },
+    "pr": {
+     "boite a musique de noel": 18000
+    },
+    "cat": {
+     "boite a musique de noel": 18000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -78949,7 +78965,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-18T18:57:19.566Z",
+  "maj": "2026-12-18T18:57:30.387Z",
   "semaine": 51,
   "totalBarils": 72648,
   "ca": 363240,
