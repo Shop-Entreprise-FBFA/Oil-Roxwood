@@ -66206,6 +66206,23 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1797639001514,
+    "srcId": "1797634479412",
+    "nom": "Kenzo Lopes",
+    "discord": "1390976527885402204",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-12-18",
+    "motif": "abandons de véhicules",
+    "par": "⚫ Diego Herrera (Discord)",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null,
+    "auto": true
+   },
+   {
     "id": 1797550392331,
     "srcId": "1797548321920",
     "nom": "Edoardo Cruz",
@@ -69687,6 +69704,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1797639000796,
+    "u": "⚫ Diego Herrera (Discord)",
+    "a": "Rappel oral · Conduite inappropriée — « abandons de véhicules » (donnée sur Discord)",
+    "nom": "Kenzo Lopes",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1797639001514
+   },
    {
     "t": 1797550476773,
     "u": "Diego Herrera",
@@ -76524,8 +76551,8 @@
   }
  },
  "_cid": "lt4qypgi25",
- "_maj": 1797638969821,
- "_rev": "ys7asn4xgsm-mxtnuhqd",
+ "_maj": 1797639008644,
+ "_rev": "ssyvjtuh81-mxtnul4j",
  "_majSec": {
   "fer": 1797600250938,
   "fact": 1797625265608,
@@ -76534,7 +76561,7 @@
   "sheets": 1797634546973,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797634546973,
+  "journal": 1797639008644,
   "pending": 1797599789879,
   "prodDer": 1797628232866,
   "runners": 1797625333667,
@@ -76548,7 +76575,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797599789879,
   "profils": 1797599789879,
-  "_tables": 1797638969821,
+  "_tables": 1797639008644,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -76561,7 +76588,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1797599789879,
-  "sanctions": 1797599789879,
+  "sanctions": 1797639008644,
   "_sancFix1": 1797599789879,
   "historique": 1797625333667,
   "_evtFix1": 1797599789879,
@@ -76579,6 +76606,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797639000796,
+   "u": "Stella Collins",
+   "a": "Sanctions Discord reprises : Kenzo Lopes"
+  },
   {
    "t": 1797634548058,
    "u": "Diego Herrera",
@@ -78073,11 +78105,6 @@
    "t": 1795993321738,
    "u": "Diego Herrera",
    "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Yann Rosario"
-  },
-  {
-   "t": 1795992147549,
-   "u": "Stella Collins",
-   "a": "Vente rapide sans facture : 5 bidon(s) — Employé Victor White (vendeur : Stella Collins)"
   }
  ],
  "prodDer": {
@@ -79646,7 +79673,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-19T00:10:00.133Z",
+  "maj": "2026-12-19T00:10:04.531Z",
   "semaine": 51,
   "totalBarils": 134714,
   "ca": 673570,
