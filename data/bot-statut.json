@@ -1,9 +1,9 @@
 {
- "t": "2026-12-19T16:21:07+00:00",
+ "t": "2026-12-19T16:36:02+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 104,
- "uptime_s": 148815,
+ "latence_ms": 105,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1675,
  "cogs": [
@@ -60,33 +60,8 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 12,
- "top_cmds": [
-  [
-   "tombola recap",
-   5
-  ],
-  [
-   "reset-salon",
-   2
-  ],
-  [
-   "avertissement",
-   2
-  ],
-  [
-   "blacklist ajouter",
-   1
-  ],
-  [
-   "plaque",
-   1
-  ],
-  [
-   "cloture-commande",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -425,6 +400,12 @@
    "type": "texte"
   },
   {
+   "id": "1583813087687872592",
+   "nom": "hamid-langoisse-attente-info",
+   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1550508712437883000",
    "nom": "🟢-marcus-vance",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
@@ -590,6 +571,12 @@
    "id": "1247271293317812264",
    "nom": "🏬✅・ltd-strawberry",
    "cat": "╭─ 🏪 CLIENTS ・ LTD 🏪─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1583791751515213854",
+   "nom": "⛓️・prison-bolingbroke",
+   "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
    "type": "texte"
   },
   {
@@ -1325,6 +1312,12 @@
    "type": "texte"
   },
   {
+   "id": "1583880431550468247",
+   "nom": "logs-citerne",
+   "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1512182855902695505",
    "nom": "👨‍👩‍👧‍👦✅・aqua-black",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
@@ -1790,6 +1783,12 @@
    "id": "1533451066077872158",
    "nom": "___hidden___",
    "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1583583237735710730",
+   "nom": "ticket-0513",
+   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
    "type": "texte"
   },
   {
@@ -2318,30 +2317,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・chernyy-volk",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1583583237735710730",
-   "nom": "ticket-0513",
-   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1583791751515213854",
-   "nom": "⛓️・prison-bolingbroke",
-   "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1583813087687872592",
-   "nom": "hamid-langoisse-attente-info",
-   "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1583880431550468247",
-   "nom": "logs-citerne",
-   "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
    "type": "texte"
   }
  ],
