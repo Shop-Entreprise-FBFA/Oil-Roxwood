@@ -17463,6 +17463,20 @@
     "quantite": 100,
     "qui": "William Rodriguez-collins",
     "fact": 253257
+   },
+   {
+    "date": "2026-12-19",
+    "client": "Sandy Repairs",
+    "quantite": 150,
+    "qui": "Emma Collins-rodriguez",
+    "fact": 253258
+   },
+   {
+    "date": "2026-12-19",
+    "client": "Sandy Repairs",
+    "quantite": 150,
+    "qui": "Jeff Beaumont",
+    "fact": 253258
    }
   ],
   "collection": [
@@ -19517,7 +19531,7 @@
     "rib": "21138",
     "tel": "2048",
     "adresse": "Sandy Shores",
-    "lastCmd": "2026-11-27",
+    "lastCmd": "2026-12-19",
     "type": "entreprise",
     "salon": "1436500641492111463"
    },
@@ -19726,8 +19740,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253258,
+  "compteur": 253259,
   "factures": [
+   {
+    "num": 253258,
+    "date": "2026-12-19",
+    "client": "Sandy Repairs",
+    "emetteur": "Emma Collins-rodriguez, Jeff Beaumont",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 300,
+      "tva": 0,
+      "pu": 180,
+      "ht": 54000,
+      "ttc": 54000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 54000,
+    "ttc": 54000,
+    "poids": 600,
+    "statut": "attente",
+    "envoi": {
+     "t": 1797703650282,
+     "par": "Emma Collins-rodriguez",
+     "statut": "en_cours",
+     "ordre": 1797703651069,
+     "rapport": ""
+    }
+   },
    {
     "num": 253257,
     "date": "2026-12-18",
@@ -25865,6 +25909,14 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
+  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -25888,14 +25940,6 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
-  },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -76550,15 +76594,15 @@
    "sem": 49
   }
  },
- "_cid": "aucjvtu3udk",
- "_maj": 1797703636533,
- "_rev": "z6irhzwp0j-mxuqc2j4",
+ "_cid": "es2jeaebqb9",
+ "_maj": 1797703650283,
+ "_rev": "0mrsbvz7wkdf-mxuqc73y",
  "_majSec": {
   "fer": 1797600250938,
-  "fact": 1797697031935,
+  "fact": 1797703650283,
   "users": 1797599789920,
   "weeks": 1797599789879,
-  "sheets": 1797634546973,
+  "sheets": 1797703649656,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1797686272440,
@@ -76575,7 +76619,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797599789879,
   "profils": 1797599789879,
-  "_tables": 1797703636533,
+  "_tables": 1797703650240,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -79715,13 +79759,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-19T18:07:25.648Z",
+  "maj": "2026-12-19T18:07:31.582Z",
   "semaine": 51,
   "totalBarils": 134714,
   "ca": 673570,
   "objectif": 375000,
   "effectif": 92,
-  "clientsServis": 240,
+  "clientsServis": 241,
   "theme": "",
   "top3": [
    {
@@ -89715,6 +89759,48 @@
     "id": 1797625231523,
     "statut": "fait",
     "rapport": "Facture n°253257 postee dans le salon 1488858938517622834."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253258,
+     "salon": "1436500641492111463",
+     "reedition": false,
+     "facture": {
+      "num": 253258,
+      "date": "2026-12-19",
+      "client": "Sandy Repairs",
+      "emetteur": "Emma Collins-rodriguez, Jeff Beaumont",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 300,
+        "tva": 0,
+        "pu": 180,
+        "ht": 54000,
+        "ttc": 54000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 54000,
+      "ttc": 54000,
+      "poids": 600,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Sandy Repairs",
+      "rib": "21138",
+      "tel": "2048",
+      "adresse": "Sandy Shores",
+      "lastCmd": "2026-12-19",
+      "type": "entreprise",
+      "salon": "1436500641492111463"
+     },
+     "par": "Emma Collins-rodriguez"
+    },
+    "id": 1797703651069
    }
   ],
   "oilroxwood_coffres": [
