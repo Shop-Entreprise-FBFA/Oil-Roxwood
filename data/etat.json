@@ -25948,14 +25948,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -25979,6 +25971,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -76633,9 +76633,9 @@
    "sem": 49
   }
  },
- "_cid": "es2jeaebqb9",
- "_maj": 1797706588833,
- "_rev": "7m3ttpw5eph-mxus3a9q",
+ "_cid": "aucjvtu3udk",
+ "_maj": 1797706596446,
+ "_rev": "djeecgx7fvi-mxus3hm5",
  "_majSec": {
   "fer": 1797600250938,
   "fact": 1797706353830,
@@ -76644,9 +76644,9 @@
   "sheets": 1797706308538,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797706448759,
+  "journal": 1797706596446,
   "pending": 1797599789879,
-  "prodDer": 1797706448759,
+  "prodDer": 1797706596446,
   "runners": 1797625333667,
   "absences": 1797683637070,
   "imported": 1797599789879,
@@ -76658,7 +76658,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797599789879,
   "profils": 1797599789879,
-  "_tables": 1797706587990,
+  "_tables": 1797706596446,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -76689,6 +76689,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797706601066,
+   "u": "Laurent Roquel",
+   "a": "Produits dérivés : vente déclarée 1 × joint à 500 $, 1 × bouquet de fleur à 2 000 $"
+  },
   {
    "t": 1797706453379,
    "u": "Laurent Roquel",
@@ -78183,11 +78188,6 @@
    "t": 1795993494129,
    "u": "Diego Herrera",
    "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — nolan boulard"
-  },
-  {
-   "t": 1795993458363,
-   "u": "Stella Collins",
-   "a": "Grades RH alignés sur Discord : Marco Bellini · DRH → RH"
   }
  ],
  "prodDer": {
@@ -79402,6 +79402,25 @@
     "decl": 1,
     "st": "ok",
     "note": ""
+   },
+   {
+    "date": "2026-12-19",
+    "qui": "Laurent Roquel",
+    "q": {
+     "joint": 1,
+     "bouquet de fleur": 1
+    },
+    "pr": {
+     "joint": 500,
+     "bouquet de fleur": 2000
+    },
+    "cat": {
+     "joint": 500,
+     "bouquet de fleur": 2000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -79835,7 +79854,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-19T18:56:35.006Z",
+  "maj": "2026-12-19T18:56:44.525Z",
   "semaine": 51,
   "totalBarils": 134714,
   "ca": 673570,
