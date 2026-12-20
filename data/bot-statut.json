@@ -1,9 +1,9 @@
 {
- "t": "2026-12-20T20:41:51+00:00",
+ "t": "2026-12-20T20:56:52+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 108,
- "uptime_s": 1827,
+ "latence_ms": 106,
+ "uptime_s": 2729,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1676,
  "cogs": [
@@ -60,8 +60,13 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 0,
- "top_cmds": [],
+ "cmds24h": 1,
+ "top_cmds": [
+  [
+   "tombola recap",
+   1
+  ]
+ ],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -2345,13 +2350,13 @@
   },
   {
    "id": "1584306849598148628",
-   "nom": "spike-roosvelt-attente-info",
+   "nom": "spike-roosvelt-entretien",
    "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   },
   {
    "id": "1584307435244355716",
-   "nom": "nora-kennedy-attente-info",
+   "nom": "nora-kennedy-entretien",
    "cat": "╭─ 📝 TICKETS RECRUTEMENT ─╮",
    "type": "texte"
   }
