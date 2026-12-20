@@ -1,9 +1,9 @@
 {
- "t": "2026-12-20T12:08:13+00:00",
+ "t": "2026-12-20T12:16:04+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 101,
- "uptime_s": 70354,
+ "latence_ms": 105,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1675,
  "cogs": [
@@ -60,25 +60,8 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 7,
- "top_cmds": [
-  [
-   "info",
-   2
-  ],
-  [
-   "cloture-commande",
-   2
-  ],
-  [
-   "tombola recap",
-   2
-  ],
-  [
-   "rattraper-webhooks",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -900,6 +883,12 @@
    "id": "1488271961477091542",
    "nom": "___hidden___",
    "cat": "╭─ 🎫 TICK",
+   "type": "texte"
+  },
+  {
+   "id": "1584137260360802355",
+   "nom": "ned-juice",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -2334,12 +2323,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・chernyy-volk",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584137260360802355",
-   "nom": "ned-juice",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   }
  ],
