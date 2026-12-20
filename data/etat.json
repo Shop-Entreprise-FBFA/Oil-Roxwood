@@ -76818,8 +76818,8 @@
   }
  },
  "_cid": "pgjhnathaco",
- "_maj": 1797792245819,
- "_rev": "hn83e4x9d3d-mxw736tu",
+ "_maj": 1797792253675,
+ "_rev": "xyohjqsgsra-mxw73a0q",
  "_majSec": {
   "fer": 1797783391211,
   "fact": 1797706353830,
@@ -76828,9 +76828,9 @@
   "sheets": 1797789151356,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797783441824,
+  "journal": 1797792253675,
   "pending": 1797599789879,
-  "prodDer": 1797792243210,
+  "prodDer": 1797792253675,
   "runners": 1797789151395,
   "absences": 1797760767066,
   "imported": 1797599789879,
@@ -76873,6 +76873,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797792253947,
+   "u": "Laurent Roquel",
+   "a": "Produits dérivés : vente déclarée 1 × bouquet de fleur à 2 000 $"
+  },
   {
    "t": 1797783391524,
    "u": "Laurent Roquel",
@@ -78367,11 +78372,6 @@
    "t": 1795993853696,
    "u": "Diego Herrera",
    "a": "Sanction : Elliot Adkins — Avert. 1 (Quota non fait)"
-  },
-  {
-   "t": 1795993853607,
-   "u": "Diego Herrera",
-   "a": "Sanction : Draness Louhany — Avert. 1 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -79709,6 +79709,22 @@
     "date": "2026-12-20",
     "qui": "Laurent Roquel",
     "q": {}
+   },
+   {
+    "date": "2026-12-20",
+    "qui": "Laurent Roquel",
+    "q": {
+     "bouquet de fleur": 1
+    },
+    "pr": {
+     "bouquet de fleur": 2000
+    },
+    "cat": {
+     "bouquet de fleur": 2000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -80162,7 +80178,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-20T18:44:10.962Z",
+  "maj": "2026-12-20T18:44:15.098Z",
   "semaine": 51,
   "totalBarils": 181541,
   "ca": 907705,
