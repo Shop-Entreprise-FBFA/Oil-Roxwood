@@ -10311,6 +10311,20 @@
  "sheets": {
   "rh": [
    {
+    "nom": "ned juice",
+    "grade": "Intérimaire",
+    "tel": "555 279 132",
+    "rib": "561657",
+    "idU": "379838",
+    "arrivee": "2026-12-20",
+    "discord": "1577022972663693468",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Diego Herrera",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "Jijinho Sanclote",
     "grade": "Intérimaire",
     "tel": "555 903 22",
@@ -76634,21 +76648,21 @@
   }
  },
  "_cid": "95qb8t68lfc",
- "_maj": 1797760765451,
- "_rev": "5zxqe7iv6rf-mxvoce65",
+ "_maj": 1797760769839,
+ "_rev": "83bfetdins-mxvochbd",
  "_majSec": {
   "fer": 1797600250938,
   "fact": 1797706353830,
   "users": 1797599789920,
   "weeks": 1797599789879,
-  "sheets": 1797706308538,
+  "sheets": 1797760769839,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797713648733,
+  "journal": 1797760769839,
   "pending": 1797599789879,
   "prodDer": 1797713648733,
   "runners": 1797625333667,
-  "absences": 1797706342334,
+  "absences": 1797760767066,
   "imported": 1797599789879,
   "settings": 1797599789879,
   "closeUndo": 1797599789879,
@@ -76658,7 +76672,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797599789879,
   "profils": 1797599789879,
-  "_tables": 1797760765451,
+  "_tables": 1797760767066,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -76666,11 +76680,11 @@
   "_affFix1": 1797599789879,
   "produits": 1797599789879,
   "_prodFix1": 1797599789879,
-  "_recruesIgnore": 1797599789879,
+  "_recruesIgnore": 1797760769788,
   "ventesAlias": 1796408983490,
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
-  "_signeVus": 1797599789879,
+  "_signeVus": 1797760769839,
   "sanctions": 1797639008644,
   "_sancFix1": 1797599789879,
   "historique": 1797625333667,
@@ -76689,6 +76703,21 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797760770692,
+   "u": "Diego Herrera",
+   "a": "Contrat(s) signé(s) via Discord : ned juice"
+  },
+  {
+   "t": 1797760770642,
+   "u": "Diego Herrera",
+   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — ned juice"
+  },
+  {
+   "t": 1797760767920,
+   "u": "Diego Herrera",
+   "a": "Absences Discord reprises : Irisélia Vayne"
+  },
   {
    "t": 1797713648198,
    "u": "Stella Collins",
@@ -78173,21 +78202,6 @@
    "t": 1795993853431,
    "u": "Diego Herrera",
    "a": "Sanction : Colt Barn — Avert. 2 (Quota non fait)"
-  },
-  {
-   "t": 1795993853355,
-   "u": "Diego Herrera",
-   "a": "Sanction : Camelia Flores — Licenciement (Quota non fait)"
-  },
-  {
-   "t": 1795993853279,
-   "u": "Diego Herrera",
-   "a": "Sanction : Bob Yara — Avert. 2 (Quota non fait)"
-  },
-  {
-   "t": 1795993853207,
-   "u": "Diego Herrera",
-   "a": "Sanction : Alya Vega — Avert. 2 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -79960,15 +79974,25 @@
    "motif": "Réunion familiale",
    "par": "⚫ Diego Herrera",
    "auto": true
+  },
+  {
+   "id": 1797760769230,
+   "nom": "Irisélia Vayne",
+   "du": "2026-12-20",
+   "au": "2026-12-28",
+   "srcId": "1797760267892",
+   "motif": "Hospitalisation",
+   "par": "⚫ Diego Herrera",
+   "auto": true
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-20T09:59:27.677Z",
+  "maj": "2026-12-20T09:59:31.753Z",
   "semaine": 51,
   "totalBarils": 134714,
   "ca": 673570,
   "objectif": 375000,
-  "effectif": 92,
+  "effectif": 93,
   "clientsServis": 242,
   "theme": "",
   "top3": [
@@ -95879,7 +95903,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1792700928190",
   "1792703414948",
   "1792708209380",
   "1792713642523",
@@ -96078,7 +96101,8 @@
   "1797523810673",
   "1797548300642",
   "1797548303825",
-  "1797550782898"
+  "1797550782898",
+  "1797760272941"
  ],
  "_signeVus": [
   "1789477305650",
@@ -96375,7 +96399,8 @@
   "1797521397733",
   "1797523822372",
   "1797548319899",
-  "1797548337191"
+  "1797548337191",
+  "1797760294662"
  ],
  "_agSupp": [
   "1789145270913",
