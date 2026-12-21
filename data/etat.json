@@ -16887,6 +16887,13 @@
     "client": "Citoyen ⚡",
     "quantite": 20,
     "qui": "Carter Collins"
+   },
+   {
+    "date": "2026-12-21",
+    "client": "Paleto Garage",
+    "quantite": 500,
+    "qui": "Carter Collins",
+    "fact": 253261
    }
   ],
   "collection": [
@@ -19250,7 +19257,7 @@
     "rib": "20030",
     "tel": "940",
     "adresse": "Paleto",
-    "lastCmd": "2026-04-06",
+    "lastCmd": "2026-12-21",
     "type": "entreprise",
     "salon": "1252008682888102029",
     "notes": [
@@ -19260,11 +19267,7 @@
       "txt": "Contacter le 19/12/2026 , restant 400 bidons , il nous contacte dès qu'il ont besoin",
       "imgs": 0
      }
-    ],
-    "relance": {
-     "par": "William Rodriguez-Collins",
-     "date": "2026-11-02"
-    }
+    ]
    },
    {
     "nom": "pantere syndicate",
@@ -19537,8 +19540,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253261,
+  "compteur": 253262,
   "factures": [
+   {
+    "num": 253261,
+    "date": "2026-12-21",
+    "client": "Paleto Garage",
+    "emetteur": "Carter Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 500,
+      "tva": 0,
+      "pu": 180,
+      "ht": 90000,
+      "ttc": 90000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 90000,
+    "ttc": 90000,
+    "poids": 1000,
+    "statut": "attente",
+    "envoi": {
+     "t": 1797876337650,
+     "par": "Carter Collins",
+     "statut": "en_cours",
+     "ordre": 1797876337903,
+     "rapport": ""
+    }
+   },
    {
     "num": 253260,
     "date": "2026-12-20",
@@ -78727,14 +78760,14 @@
   }
  },
  "_cid": "xgbwvd6vlrd",
- "_maj": 1797876318407,
- "_rev": "xly6o5g3ykd-mxxl54wn",
+ "_maj": 1797876337651,
+ "_rev": "qv7oifx1tg-mxxl5h8b",
  "_majSec": {
   "fer": 1797806471863,
-  "fact": 1797875387846,
+  "fact": 1797876337651,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1797873617347,
+  "sheets": 1797876337030,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1797876161664,
@@ -78751,7 +78784,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1797876318407,
+  "_tables": 1797876337610,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -82126,13 +82159,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-21T18:05:22.583Z",
+  "maj": "2026-12-21T18:05:38.555Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
   "objectif": 375000,
   "effectif": 84,
-  "clientsServis": 243,
+  "clientsServis": 244,
   "theme": "",
   "top3": [
    {
@@ -92655,6 +92688,56 @@
     "id": 1797808193644,
     "statut": "erreur",
     "rapport": "Membre Discord 828920276426555453 introuvable sur les serveurs du bot"
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253261,
+     "salon": "1252008682888102029",
+     "reedition": false,
+     "facture": {
+      "num": 253261,
+      "date": "2026-12-21",
+      "client": "Paleto Garage",
+      "emetteur": "Carter Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 500,
+        "tva": 0,
+        "pu": 180,
+        "ht": 90000,
+        "ttc": 90000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 90000,
+      "ttc": 90000,
+      "poids": 1000,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Paleto Garage",
+      "rib": "20030",
+      "tel": "940",
+      "adresse": "Paleto",
+      "lastCmd": "2026-12-21",
+      "type": "entreprise",
+      "salon": "1252008682888102029",
+      "notes": [
+       {
+        "t": 1797697015842,
+        "par": "Carter Collins",
+        "txt": "Contacter le 19/12/2026 , restant 400 bidons , il nous contacte dès qu'il ont besoin",
+        "imgs": 0
+       }
+      ]
+     },
+     "par": "Carter Collins"
+    },
+    "id": 1797876337903
    }
   ],
   "oilroxwood_coffres": [
