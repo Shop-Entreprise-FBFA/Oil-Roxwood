@@ -78786,8 +78786,8 @@
   }
  },
  "_cid": "xgbwvd6vlrd",
- "_maj": 1797880403822,
- "_rev": "ejlw9aekbzg-mxxnkzpz",
+ "_maj": 1797880425467,
+ "_rev": "rhl3wcxsu6a-mxxnl69n",
  "_majSec": {
   "fer": 1797806471863,
   "fact": 1797876376218,
@@ -78796,21 +78796,21 @@
   "sheets": 1797876337030,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797880210480,
+  "journal": 1797880423799,
   "pending": 1797599789879,
   "prodDer": 1797880210480,
   "runners": 1797872063642,
-  "absences": 1797876161664,
+  "absences": 1797880423799,
   "imported": 1797599789879,
   "settings": 1797808946481,
   "closeUndo": 1797808946481,
-  "quotasCom": 1797845669950,
+  "quotasCom": 1797880425467,
   "bilanExtra": 1797599789879,
   "bilanForce": 1796408983490,
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1797880403822,
+  "_tables": 1797880423799,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -78841,6 +78841,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797880424064,
+   "u": "Carter Collins",
+   "a": "Absences Discord reprises : 🟢 Luca Morel"
+  },
   {
    "t": 1797880209135,
    "u": "Emma Collins-rodriguez",
@@ -80335,11 +80340,6 @@
    "t": 1796151374103,
    "u": "Stella Collins",
    "a": "Vente rapide sans facture : 10 bidon(s) — Employé ayrton hilton (vendeur : Stella Collins)"
-  },
-  {
-   "t": 1796144354137,
-   "u": "Emma Collins-rodriguez",
-   "a": "Vente rapide sans facture : 50 bidon(s) — Employé Darian Nguyen (vendeur : Emma Collins-rodriguez)"
   }
  ],
  "prodDer": {
@@ -82203,10 +82203,20 @@
    "motif": "Repas de noel",
    "par": "Stella Collins",
    "auto": true
+  },
+  {
+   "id": 1797880429305,
+   "nom": "🟢 Luca Morel",
+   "du": "2026-12-24",
+   "au": "2026-12-27",
+   "srcId": "1797880373387",
+   "motif": "vacance de noel",
+   "par": "Stella Collins",
+   "auto": true
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-21T19:13:41.591Z",
+  "maj": "2026-12-21T19:13:50.075Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
@@ -82240,9 +82250,9 @@
  "quotasCom": {
   "sem": 52,
   "achats": {},
-  "vendus": 0,
-  "parPers": 0,
-  "ferPers": 0
+  "vendus": 520,
+  "parPers": 130,
+  "ferPers": 260
  },
  "bilanExtra": [],
  "primesExtra": [],
