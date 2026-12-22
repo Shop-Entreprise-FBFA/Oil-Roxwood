@@ -1,9 +1,9 @@
 {
- "t": "2026-12-22T09:16:23+00:00",
+ "t": "2026-12-22T09:31:25+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 106,
- "uptime_s": 133499,
+ "latence_ms": 105,
+ "uptime_s": 134401,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1680,
  "cogs": [
@@ -60,18 +60,18 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 10,
+ "cmds24h": 12,
  "top_cmds": [
   [
    "tombola recap",
    3
   ],
   [
-   "rattraper-webhooks",
-   2
+   "cloture-commande",
+   3
   ],
   [
-   "cloture-commande",
+   "rattraper-webhooks",
    2
   ],
   [
@@ -80,6 +80,10 @@
   ],
   [
    "lier-personnage",
+   1
+  ],
+  [
+   "close",
    1
   ]
  ],
@@ -2380,6 +2384,12 @@
    "id": "1584663168276234313",
    "nom": "ticket-0515",
    "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1584864568675663992",
+   "nom": "ticket-0726",
+   "cat": "╭─ 🚚 TICKETS COMMANDE🚚 ─╮",
    "type": "texte"
   }
  ],
