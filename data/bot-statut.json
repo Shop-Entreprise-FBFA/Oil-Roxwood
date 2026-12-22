@@ -1,9 +1,9 @@
 {
- "t": "2026-12-22T11:47:38+00:00",
+ "t": "2026-12-22T12:02:40+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 105,
- "uptime_s": 23,
+ "latence_ms": 106,
+ "uptime_s": 925,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1682,
  "cogs": [
@@ -68,8 +68,13 @@
    1
   ]
  ],
- "erreurs24h": 0,
- "erreurs": [],
+ "erreurs24h": 1,
+ "erreurs": [
+  {
+   "t": 1797940058400,
+   "txt": "/installer-demandes-role : CommandInvokeError(\"Command 'installer-demandes-role' raised an exception: NotFound: 404 Not Found (error code: 10062): Unknown interaction\")"
+  }
+ ],
  "commandes": [
   {
    "nom": "add",
