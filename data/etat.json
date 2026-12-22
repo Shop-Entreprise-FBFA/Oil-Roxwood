@@ -16901,6 +16901,13 @@
     "quantite": 50,
     "qui": "Emma Collins-rodriguez",
     "fact": 253262
+   },
+   {
+    "date": "2026-12-22",
+    "client": "La Main de Minuit",
+    "quantite": 162,
+    "qui": "Carter Collins",
+    "fact": 253263
    }
   ],
   "collection": [
@@ -19011,7 +19018,7 @@
     "rib": "",
     "tel": "",
     "adresse": "Los Santos",
-    "lastCmd": "2026-10-22",
+    "lastCmd": "2026-12-22",
     "type": "famille",
     "salon": "1542514543194931292"
    },
@@ -19552,8 +19559,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253263,
+  "compteur": 253264,
   "factures": [
+   {
+    "num": 253263,
+    "date": "2026-12-22",
+    "client": "La Main de Minuit",
+    "emetteur": "Carter Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 162,
+      "tva": 0.05,
+      "pu": 180,
+      "ht": 29160,
+      "ttc": 30618,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 29160,
+    "ttc": 30618,
+    "poids": 324,
+    "statut": "attente"
+   },
    {
     "num": 253262,
     "date": "2026-12-21",
@@ -78863,14 +78893,14 @@
   }
  },
  "_cid": "7qixldqpwzi",
- "_maj": 1797931266386,
- "_rev": "qi2lmximudh-mxyhuvrk",
+ "_maj": 1797931302117,
+ "_rev": "e1ksv3iqntb-mxyhvkxo",
  "_majSec": {
   "fer": 1797806471863,
-  "fact": 1797889544844,
+  "fact": 1797931302084,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1797930159194,
+  "sheets": 1797931302084,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1797930062187,
@@ -78887,7 +78917,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1797931266386,
+  "_tables": 1797931302084,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -82309,13 +82339,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-22T09:21:11.504Z",
+  "maj": "2026-12-22T09:21:44.124Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
   "objectif": 375000,
   "effectif": 84,
-  "clientsServis": 245,
+  "clientsServis": 246,
   "theme": "",
   "top3": [
    {
