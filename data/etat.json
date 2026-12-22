@@ -79065,8 +79065,8 @@
   }
  },
  "_cid": "11qvdwhl9p1k",
- "_maj": 1797964549186,
- "_rev": "ax4de9nn7gs-mxz1o7mk",
+ "_maj": 1797964562840,
+ "_rev": "j5qn4w5boqf-mxz1og7s",
  "_majSec": {
   "fer": 1797806471863,
   "fact": 1797955814539,
@@ -79075,9 +79075,9 @@
   "sheets": 1797955805644,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1797963493759,
+  "journal": 1797964562840,
   "pending": 1797599789879,
-  "prodDer": 1797964549186,
+  "prodDer": 1797964562840,
   "runners": 1797872063642,
   "absences": 1797949352678,
   "imported": 1797599789879,
@@ -79120,6 +79120,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1797964562603,
+   "u": "Emma Collins-rodriguez",
+   "a": "Produits dérivés : vente déclarée 2 × joint à 500 $"
+  },
   {
    "t": 1797963494023,
    "u": "Carter Collins",
@@ -80614,11 +80619,6 @@
    "t": 1796224253652,
    "u": "?",
    "a": "Rôle aligné sur Discord : Emma Collins-rodriguez · Commercial → Responsable commercial"
-  },
-  {
-   "t": 1796217994771,
-   "u": "Emma Collins-rodriguez",
-   "a": "Vente rapide sans facture : 10 bidon(s) — Citoyen (vendeur : Emma Collins-rodriguez)"
   }
  ],
  "prodDer": {
@@ -82127,6 +82127,22 @@
     "date": "2026-12-22",
     "qui": "Emma Collins-rodriguez",
     "q": {}
+   },
+   {
+    "date": "2026-12-22",
+    "qui": "Emma Collins-rodriguez",
+    "q": {
+     "joint": 2
+    },
+    "pr": {
+     "joint": 500
+    },
+    "cat": {
+     "joint": 500
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -82592,7 +82608,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-22T18:35:52.604Z",
+  "maj": "2026-12-22T18:36:03.736Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
