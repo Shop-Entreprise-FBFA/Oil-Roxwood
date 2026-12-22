@@ -1,9 +1,9 @@
 {
- "t": "2026-12-22T11:46:43+00:00",
+ "t": "2026-12-22T11:47:38+00:00",
  "en_ligne": true,
  "version_cfg": 3,
- "latence_ms": 109,
- "uptime_s": 142519,
+ "latence_ms": 105,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1682,
  "cogs": [
@@ -25,6 +25,7 @@
   "ConfigSiteCog",
   "ContratCog",
   "ContratTravailCog",
+  "DemandesRoleCog",
   "DepartDiscordCog",
   "DevSiteCog",
   "EntreprisesCog",
@@ -60,30 +61,10 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 13,
+ "cmds24h": 1,
  "top_cmds": [
   [
-   "tombola recap",
-   4
-  ],
-  [
-   "cloture-commande",
-   4
-  ],
-  [
-   "info",
-   2
-  ],
-  [
-   "lier-personnage",
-   1
-  ],
-  [
-   "rattraper-webhooks",
-   1
-  ],
-  [
-   "close",
+   "installer-demandes-role",
    1
   ]
  ],
@@ -224,6 +205,11 @@
    "nom": "init-absences",
    "desc": "Poste le bouton de déclaration d'absence dans ce salon (staff uniquement)",
    "cog": "AbsencesCog"
+  },
+  {
+   "nom": "installer-demandes-role",
+   "desc": "Pose le bouton « Demander un rôle » ici et choisit le salon des demandes (patron / co-patron)",
+   "cog": "DemandesRoleCog"
   },
   {
    "nom": "lier-personnage",
@@ -1361,6 +1347,12 @@
    "type": "texte"
   },
   {
+   "id": "1584864568675663992",
+   "nom": "🏠・skyline-properties",
+   "cat": "╭─ 🌆 CLIENTS ・ IMMOBILIER  🌆─╮",
+   "type": "texte"
+  },
+  {
    "id": "1529598471022313684",
    "nom": "⚠️・alerte-direction",
    "cat": "╭─ ⭐ GRADÉS ⭐─╮",
@@ -1547,6 +1539,12 @@
    "type": "texte"
   },
   {
+   "id": "1584306849598148628",
+   "nom": "🟢-spike-roosvelt",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1546630656090578958",
    "nom": "👨‍👩‍👧‍👦✅・southside-union",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
@@ -1562,6 +1560,12 @@
    "id": "1520167810414940180",
    "nom": "🏫・université",
    "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1584599178078593256",
+   "nom": "kerem-celik",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -1649,6 +1653,12 @@
    "type": "texte"
   },
   {
+   "id": "1584307435244355716",
+   "nom": "🟢-nora-kennedy",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1570086354400968867",
    "nom": "🔴-gerard-smith",
    "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS EXPERTS ─╮",
@@ -1706,6 +1716,12 @@
    "id": "1550837807143059487",
    "nom": "👨‍👩‍👧‍👦✅・dutch-order",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1584871854034911303",
+   "nom": "🏠・60s-immo",
+   "cat": "╭─ 🌆 CLIENTS ・ IMMOBILIER  🌆─╮",
    "type": "texte"
   },
   {
@@ -1943,6 +1959,12 @@
    "type": "texte"
   },
   {
+   "id": "1584663168276234313",
+   "nom": "ticket-0515",
+   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1562953382962929714",
    "nom": "🟢-malcom-browns",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
@@ -2024,6 +2046,12 @@
    "id": "1246480899927838866",
    "nom": "___hidden___",
    "cat": "╭─ 👷 ESPACE EMPLOYÉS 👷─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1584561299432546444",
+   "nom": "elias-nocturne",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
    "type": "texte"
   },
   {
@@ -2189,6 +2217,18 @@
    "type": "vocal"
   },
   {
+   "id": "1584347791579160646",
+   "nom": "valentino-adkins",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
+   "id": "1584625787321979041",
+   "nom": "luca-morel",
+   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
+   "type": "texte"
+  },
+  {
    "id": "1576890800309149747",
    "nom": "___hidden___",
    "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
@@ -2336,60 +2376,6 @@
    "id": "1488858938517622834",
    "nom": "👨‍👩‍👧‍👦✅・chernyy-volk",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584306849598148628",
-   "nom": "🟢-spike-roosvelt",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584307435244355716",
-   "nom": "🟢-nora-kennedy",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584347791579160646",
-   "nom": "valentino-adkins",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584561299432546444",
-   "nom": "elias-nocturne",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584599178078593256",
-   "nom": "kerem-celik",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584625787321979041",
-   "nom": "luca-morel",
-   "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584663168276234313",
-   "nom": "ticket-0515",
-   "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584864568675663992",
-   "nom": "🏠・skyline-properties",
-   "cat": "╭─ 🌆 CLIENTS ・ IMMOBILIER  🌆─╮",
-   "type": "texte"
-  },
-  {
-   "id": "1584871854034911303",
-   "nom": "🏠・60s-immo",
-   "cat": "╭─ 🌆 CLIENTS ・ IMMOBILIER  🌆─╮",
    "type": "texte"
   },
   {
