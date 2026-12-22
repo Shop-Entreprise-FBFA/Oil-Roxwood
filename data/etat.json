@@ -78862,8 +78862,8 @@
    "sem": 50
   }
  },
- "_cid": "7qixldqpwzi",
- "_maj": 1797928745075,
+ "_cid": "bot",
+ "_maj": 1797928771043,
  "_rev": "qo9wz5miazi-mxygcxyn",
  "_majSec": {
   "fer": 1797806471863,
@@ -78887,7 +78887,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1797928745075,
+  "_tables": 1797928771043,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -97093,6 +97093,12 @@
    ],
    "salons": [
     {
+     "id": "1319014926236516407",
+     "nom": "🟢・rc-support",
+     "cat": "╭─ ⚙️ Modération⚙️─╮",
+     "ok": true
+    },
+    {
      "id": "1245479887012237363",
      "nom": "👋・arrivée",
      "cat": "╭─ 🛢️ BIENVENUE🛢️ ─╮",
@@ -97111,6 +97117,18 @@
      "ok": true
     },
     {
+     "id": "1246482238913118238",
+     "nom": "🟢・recrutement",
+     "cat": "╭─ 📩 CONTACT ─╮",
+     "ok": true
+    },
+    {
+     "id": "1246400361086845010",
+     "nom": "📩・ticket",
+     "cat": "╭─ 📩 CONTACT ─╮",
+     "ok": true
+    },
+    {
      "id": "1246400708392124438",
      "nom": "📢・annonces",
      "cat": "╭─ 📢 OIL ROXWOOD ─╮",
@@ -97123,69 +97141,9 @@
      "ok": true
     },
     {
-     "id": "1472965819158892777",
-     "nom": "🔝・promotions",
-     "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1472969246009987195",
-     "nom": "⛔・licenciements",
-     "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1472972505210949747",
-     "nom": "❌・avertissements",
-     "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
-     "ok": true
-    },
-    {
      "id": "1481669538050216019",
      "nom": "𝖢-𝖫𝖺𝗎𝗋𝖾𝗇𝗍-𝖱𝗈𝗊𝗎𝖾𝗅",
      "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
-     "ok": true
-    },
-    {
-     "id": "1245400913473179732",
-     "nom": "logs-spawn-véhicule",
-     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
-     "ok": true
-    },
-    {
-     "id": "1290652095447568454",
-     "nom": "logs-annonce-custom",
-     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
-     "ok": true
-    },
-    {
-     "id": "1245400913066066098",
-     "nom": "logs-facture",
-     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
-     "ok": true
-    },
-    {
-     "id": "1583880431550468247",
-     "nom": "logs-citerne",
-     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
-     "ok": true
-    },
-    {
-     "id": "1319014926236516407",
-     "nom": "🟢・rc-support",
-     "cat": "╭─ ⚙️ Modération⚙️─╮",
-     "ok": true
-    },
-    {
-     "id": "1246482238913118238",
-     "nom": "🟢・recrutement",
-     "cat": "╭─ 📩 CONTACT ─╮",
-     "ok": true
-    },
-    {
-     "id": "1246400361086845010",
-     "nom": "📩・ticket",
-     "cat": "╭─ 📩 CONTACT ─╮",
      "ok": true
     },
     {
@@ -97255,6 +97213,24 @@
      "ok": true
     },
     {
+     "id": "1472965819158892777",
+     "nom": "🔝・promotions",
+     "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1472969246009987195",
+     "nom": "⛔・licenciements",
+     "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1472972505210949747",
+     "nom": "❌・avertissements",
+     "cat": "╭─ 📈 ÉVOLUTION📈 ─╮",
+     "ok": true
+    },
+    {
      "id": "1246753286191710210",
      "nom": "📢・annonces-gradés",
      "cat": "╭─ ⭐ GRADÉS ⭐─╮",
@@ -97291,18 +97267,6 @@
      "ok": true
     },
     {
-     "id": "1582035813913464942",
-     "nom": "🏢mairie",
-     "cat": "╭─ ⭐ GRADÉS ⭐─╮",
-     "ok": true
-    },
-    {
-     "id": "1406342840002547814",
-     "nom": "𝖢-𝖶𝗂𝗅𝗅𝗂𝖺𝗆-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
-     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
-     "ok": true
-    },
-    {
      "id": "1529598471022313684",
      "nom": "⚠️・alerte-direction",
      "cat": "╭─ ⭐ GRADÉS ⭐─╮",
@@ -97315,14 +97279,14 @@
      "ok": true
     },
     {
-     "id": "1582036312184324116",
-     "nom": "🏛️dot",
+     "id": "1561661073856270386",
+     "nom": "🤖・panels-bot",
      "cat": "╭─ ⭐ GRADÉS ⭐─╮",
      "ok": true
     },
     {
-     "id": "1561661073856270386",
-     "nom": "🤖・panels-bot",
+     "id": "1582035813913464942",
+     "nom": "🏢mairie",
      "cat": "╭─ ⭐ GRADÉS ⭐─╮",
      "ok": true
     },
@@ -97333,15 +97297,9 @@
      "ok": true
     },
     {
-     "id": "1492998331503345885",
-     "nom": "📢・annonces-commercial",
-     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
-     "ok": true
-    },
-    {
-     "id": "1328076154586009660",
-     "nom": "💬・discussion-commercial",
-     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+     "id": "1406342840002547814",
+     "nom": "𝖢-𝖶𝗂𝗅𝗅𝗂𝖺𝗆-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
+     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
     {
@@ -97351,15 +97309,33 @@
      "ok": true
     },
     {
+     "id": "1492998331503345885",
+     "nom": "📢・annonces-commercial",
+     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+     "ok": true
+    },
+    {
+     "id": "1582036312184324116",
+     "nom": "🏛️dot",
+     "cat": "╭─ ⭐ GRADÉS ⭐─╮",
+     "ok": true
+    },
+    {
+     "id": "1328076154586009660",
+     "nom": "💬・discussion-commercial",
+     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
+     "ok": true
+    },
+    {
      "id": "1577058771107323994",
      "nom": "🥰・démarchage",
      "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
      "ok": true
     },
     {
-     "id": "1497628901189357729",
-     "nom": "𝖱𝖢-𝖤𝗆𝗆𝖺-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
-     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+     "id": "1542514543194931292",
+     "nom": "👨‍👩‍👧‍👦✅・la-main-de-minuit",
+     "cat": "╭─ 🚚 COMMANDE EN COURS 🚚─╮",
      "ok": true
     },
     {
@@ -97369,9 +97345,9 @@
      "ok": true
     },
     {
-     "id": "1582120239322112050",
-     "nom": "𝖱𝖧-alvaro-lopez",
-     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+     "id": "1471876851789201490",
+     "nom": "🖌️✅・nyrex-creative",
+     "cat": "╭─ 🚚 COMMANDE EN COURS 🚚─╮",
      "ok": true
     },
     {
@@ -97381,8 +97357,8 @@
      "ok": true
     },
     {
-     "id": "1560326938084647004",
-     "nom": "𝖱𝖧-𝖬𝖺𝗋𝖼𝗈-𝖡𝖾𝗅𝗅𝗂𝗇𝗂",
+     "id": "1497628901189357729",
+     "nom": "𝖱𝖢-𝖤𝗆𝗆𝖺-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
      "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
@@ -97393,8 +97369,8 @@
      "ok": true
     },
     {
-     "id": "1488562652048396359",
-     "nom": "𝖢𝖯-𝖳𝗒𝗅𝖾𝗋-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
+     "id": "1582120239322112050",
+     "nom": "𝖱𝖧-alvaro-lopez",
      "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
@@ -97405,8 +97381,8 @@
      "ok": true
     },
     {
-     "id": "1481653298711892038",
-     "nom": "𝖢𝖯-𝖣𝗂𝖾𝗀𝗈-𝖧𝖾𝗋𝗋𝖾𝗋𝖺",
+     "id": "1560326938084647004",
+     "nom": "𝖱𝖧-𝖬𝖺𝗋𝖼𝗈-𝖡𝖾𝗅𝗅𝗂𝗇𝗂",
      "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
@@ -97417,8 +97393,8 @@
      "ok": true
     },
     {
-     "id": "1583583237735710730",
-     "nom": "closed-0513",
+     "id": "1488562652048396359",
+     "nom": "𝖢𝖯-𝖳𝗒𝗅𝖾𝗋-𝖢𝗈𝗅𝗅𝗂𝗇𝗌",
      "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
@@ -97429,8 +97405,8 @@
      "ok": true
     },
     {
-     "id": "1584256301675053069",
-     "nom": "ticket-0514",
+     "id": "1481653298711892038",
+     "nom": "𝖢𝖯-𝖣𝗂𝖾𝗀𝗈-𝖧𝖾𝗋𝗋𝖾𝗋𝖺",
      "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
@@ -97441,15 +97417,21 @@
      "ok": true
     },
     {
+     "id": "1583583237735710730",
+     "nom": "closed-0513",
+     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
+     "ok": true
+    },
+    {
      "id": "1475452582146084924",
      "nom": "🍸・burning-bush",
      "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
      "ok": true
     },
     {
-     "id": "1577055686632935464",
-     "nom": "ticket-0505",
-     "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
+     "id": "1584256301675053069",
+     "nom": "ticket-0514",
+     "cat": "╭─ 🎫 TICKETS DIRECTION🎫 ─╮",
      "ok": true
     },
     {
@@ -97462,6 +97444,12 @@
      "id": "1434924330344775720",
      "nom": "🍸✅・the-hen-house",
      "cat": "╭─ 🍸 CLIENTS ・ CLUBS 🍸─╮",
+     "ok": true
+    },
+    {
+     "id": "1577055686632935464",
+     "nom": "ticket-0505",
+     "cat": "╭─ 🎉 TICKETS ÉVÉNEMENTIEL🎉 ─╮",
      "ok": true
     },
     {
@@ -97495,12 +97483,6 @@
      "ok": true
     },
     {
-     "id": "1550847130195722361",
-     "nom": "👔・resp-commercial",
-     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
-     "ok": true
-    },
-    {
      "id": "1323350990849835069",
      "nom": "🍔・hornys",
      "cat": "╭─ 🍔 CLIENTS ・ FAST-FOODS 🍔 ─╮",
@@ -97510,6 +97492,12 @@
      "id": "1254856391416479744",
      "nom": "🍔✅・burger-shot-nord",
      "cat": "╭─ 🍔 CLIENTS ・ FAST-FOODS 🍔 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1550847130195722361",
+     "nom": "👔・resp-commercial",
+     "cat": "╭─ 🚛 SERVICE COMMERCIAL 🚛─╮",
      "ok": true
     },
     {
@@ -97669,12 +97657,6 @@
      "ok": true
     },
     {
-     "id": "1471876851789201490",
-     "nom": "🖌️✅・nyrex-creative",
-     "cat": "╭─ 🚚 COMMANDE EN COURS 🚚─╮",
-     "ok": true
-    },
-    {
      "id": "1252503214939439206",
      "nom": "🍦・bean-ice-cream",
      "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
@@ -97827,12 +97809,6 @@
     {
      "id": "1570670060173922524",
      "nom": "👨‍👩‍👧‍👦✅・fenice",
-     "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
-     "ok": true
-    },
-    {
-     "id": "1542514543194931292",
-     "nom": "👨‍👩‍👧‍👦✅・la-main-de-minuit",
      "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
      "ok": true
     },
@@ -97996,6 +97972,30 @@
      "id": "1548136265998667876",
      "nom": "👨‍👩‍👧‍👦📆・silver-luna",
      "cat": "╭─ 📜 CLIENTS ・ FAMILLES SOUS CONTRAT  📜 ─╮",
+     "ok": true
+    },
+    {
+     "id": "1245400913473179732",
+     "nom": "logs-spawn-véhicule",
+     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
+     "ok": true
+    },
+    {
+     "id": "1290652095447568454",
+     "nom": "logs-annonce-custom",
+     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
+     "ok": true
+    },
+    {
+     "id": "1245400913066066098",
+     "nom": "logs-facture",
+     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
+     "ok": true
+    },
+    {
+     "id": "1583880431550468247",
+     "nom": "logs-citerne",
+     "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
      "ok": true
     },
     {
@@ -98533,15 +98533,15 @@
      "ok": true
     },
     {
-     "id": "1472970273954205697",
-     "nom": "🏢・présentation",
-     "cat": "╭─ 🛢️ BIENVENUE🛢️ ─╮",
-     "ok": false
-    },
-    {
      "id": "1321832330720968756",
      "nom": "🎓・diplômes",
      "cat": "╭─ ⚙️ Modération⚙️─╮",
+     "ok": false
+    },
+    {
+     "id": "1472970273954205697",
+     "nom": "🏢・présentation",
+     "cat": "╭─ 🛢️ BIENVENUE🛢️ ─╮",
      "ok": false
     }
    ],
@@ -98931,7 +98931,7 @@
      "nom": "Prison Bolingbroke"
     }
    ],
-   "maj": 1797899120
+   "maj": 1797928770
   }
  },
  "reunions": [],
