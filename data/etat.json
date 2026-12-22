@@ -16964,6 +16964,13 @@
     "quantite": 50,
     "qui": "Carter Collins",
     "fact": 253265
+   },
+   {
+    "date": "2026-12-22",
+    "client": "dutch-order",
+    "quantite": 100,
+    "qui": "Laurent Roquel",
+    "fact": 253266
    }
   ],
   "collection": [
@@ -18816,7 +18823,7 @@
     "adresse": "Roxwood",
     "tel": "555 990 267",
     "rib": "",
-    "lastCmd": "2026-10-20",
+    "lastCmd": "2026-12-22",
     "type": "famille",
     "salon": "1550837807143059487"
    },
@@ -19639,8 +19646,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253266,
+  "compteur": 253267,
   "factures": [
+   {
+    "num": 253266,
+    "date": "2026-12-22",
+    "client": "dutch-order",
+    "emetteur": "Laurent Roquel",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 100,
+      "tva": 0.04,
+      "pu": 180,
+      "ht": 18000,
+      "ttc": 18720,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 18000,
+    "ttc": 18720,
+    "poids": 200,
+    "statut": "attente"
+   },
    {
     "num": 253265,
     "date": "2026-12-22",
@@ -79035,14 +79065,14 @@
   }
  },
  "_cid": "v246jwcsdd",
- "_maj": 1797955777143,
- "_rev": "xmn42qvnulo-mxywg7lx",
+ "_maj": 1797955805670,
+ "_rev": "tgscvchrzk-mxywgs24",
  "_majSec": {
   "fer": 1797806471863,
-  "fact": 1797933600626,
+  "fact": 1797955805644,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1797949530266,
+  "sheets": 1797955805644,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1797949352678,
@@ -79059,7 +79089,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1797955777143,
+  "_tables": 1797955805644,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -82491,13 +82521,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-22T16:09:41.253Z",
+  "maj": "2026-12-22T16:10:07.756Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
   "objectif": 375000,
   "effectif": 86,
-  "clientsServis": 248,
+  "clientsServis": 249,
   "theme": "",
   "top3": [
    {
