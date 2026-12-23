@@ -66728,6 +66728,23 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798049331270,
+    "srcId": "1798048184125",
+    "nom": "Abdoul Aziz",
+    "discord": "962762613513682955",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-12-23",
+    "motif": "conduite sur les rails",
+    "par": "⚫ Tyler Collins (Discord)",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null,
+    "auto": true
+   },
+   {
     "id": 1797975016167,
     "nom": "Fabrice Dumont",
     "discord": "586994127158116393",
@@ -70650,6 +70667,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798049331100,
+    "u": "⚫ Tyler Collins (Discord)",
+    "a": "Rappel oral · Conduite inappropriée — « conduite sur les rails » (donnée sur Discord)",
+    "nom": "Abdoul Aziz",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1798049331270
+   },
    {
     "t": 1797975050813,
     "u": "Diego Herrera",
@@ -79192,9 +79219,9 @@
    "sem": 50
   }
  },
- "_cid": "bbcmhnv3v8d",
- "_maj": 1798049203218,
- "_rev": "f7mw3deaz1-my0g3nhv",
+ "_cid": "cn7lnl6jpdp",
+ "_maj": 1798049287077,
+ "_rev": "s4ya71bwitr-my0g5e5m",
  "_majSec": {
   "fer": 1798013168773,
   "fact": 1798012581556,
@@ -79203,7 +79230,7 @@
   "sheets": 1798047682936,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798047682936,
+  "journal": 1798049287055,
   "pending": 1797599789879,
   "prodDer": 1797972615248,
   "runners": 1797872063642,
@@ -79217,7 +79244,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798049194764,
+  "_tables": 1798049287077,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -79230,9 +79257,9 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1797948818895,
-  "sanctions": 1797975050718,
-  "_sancFix1": 1797599789879,
+  "sanctions": 1798049287055,
   "historique": 1797848357227,
+  "_sancFix1": 1797599789879,
   "_evtFix1": 1797599789879,
   "_stkFix1": 1797599789879,
   "stocks": 1798035615785,
@@ -79248,6 +79275,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798049331100,
+   "u": "Jeff Beaumont",
+   "a": "Sanctions Discord reprises : Abdoul Aziz"
+  },
   {
    "t": 1798047683588,
    "u": "Emma Collins-rodriguez",
@@ -80742,11 +80774,6 @@
    "t": 1796408482139,
    "u": "Diego Herrera",
    "a": "Contrat(s) signé(s) via Discord : Carter Collins, Dario Cruz"
-  },
-  {
-   "t": 1796408482105,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 2 fiche(s) créée(s), 0 case(s) complétée(s) — Carter Collins, Dario Cruz"
   }
  ],
  "prodDer": {
@@ -82876,7 +82903,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-23T18:07:33.811Z",
+  "maj": "2026-12-23T18:08:55.018Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
@@ -100229,11 +100256,11 @@
   "1793580275560"
  ],
  "_tablesSupp": [],
- "_accFix1": true,
  "_sancFix1": true,
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
+ "_accFix1": true,
  "evtFermes": {
   "g:1": 1796335643856,
   "g:2": 1796335647072,
