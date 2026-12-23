@@ -79497,8 +79497,8 @@
   }
  },
  "_cid": "5k873yttq9",
- "_maj": 1798050930020,
- "_rev": "bayiv8ftcu4-my0h3ofa",
+ "_maj": 1798050936458,
+ "_rev": "7rwbstzn3rm-my0h3u3c",
  "_majSec": {
   "fer": 1798013168773,
   "fact": 1798012581556,
@@ -79507,9 +79507,9 @@
   "sheets": 1798050283282,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798049857975,
+  "journal": 1798050936458,
   "pending": 1797599789879,
-  "prodDer": 1798050909505,
+  "prodDer": 1798050936458,
   "runners": 1798050283282,
   "absences": 1798012324636,
   "imported": 1797599789879,
@@ -79521,7 +79521,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798050930020,
+  "_tables": 1798050936458,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -79552,6 +79552,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798050937159,
+   "u": "Emma Collins-rodriguez",
+   "a": "Produits dérivés : vente déclarée 1 × traineau de Noel à 18 000 $, 1 × bouquet de fleur à 2 000 $"
+  },
   {
    "t": 1798049858769,
    "u": "Emma Collins-rodriguez",
@@ -81046,11 +81051,6 @@
    "t": 1796409130434,
    "u": "Stella Collins",
    "a": "Grades RH alignés sur Discord : Dario Cruz · Intérimaire → RH"
-  },
-  {
-   "t": 1796408843417,
-   "u": "Diego Herrera",
-   "a": "Éligibilité : 1 grade(s) réalignés sur l'effectif — Marco Bellini : RH → DRH"
   }
  ],
  "prodDer": {
@@ -82710,6 +82710,25 @@
     "date": "2026-12-23",
     "qui": "Emma Collins-rodriguez",
     "q": {}
+   },
+   {
+    "date": "2026-12-23",
+    "qui": "Emma Collins-rodriguez",
+    "q": {
+     "traineau de Noel": 1,
+     "bouquet de fleur": 1
+    },
+    "pr": {
+     "traineau de Noel": 18000,
+     "bouquet de fleur": 2000
+    },
+    "cat": {
+     "traineau de Noel": 18000,
+     "bouquet de fleur": 2000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -83185,7 +83204,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-23T18:35:34.630Z",
+  "maj": "2026-12-23T18:35:41.976Z",
   "semaine": 52,
   "totalBarils": 71199,
   "ca": 355995,
