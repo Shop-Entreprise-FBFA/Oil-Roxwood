@@ -79503,7 +79503,7 @@
   }
  },
  "_cid": "bot",
- "_maj": 1798064105927,
+ "_maj": 1798064109422,
  "_rev": "26npmhyvgmm-my0oxn7r",
  "_majSec": {
   "fer": 1798013168773,
@@ -79527,7 +79527,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798064105927,
+  "_tables": 1798064109422,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -96591,6 +96591,18 @@
   "oilroxwood_evenements": {
    "giveaways": [
     {
+     "id": 10,
+     "lot": "250 raffiné",
+     "fin": 1798150505,
+     "gagnants": 8,
+     "role": "",
+     "etat": "en_cours",
+     "salon": "1246480766121152556",
+     "participants": 0,
+     "liste": [],
+     "vainqueurs": []
+    },
+    {
      "id": 9,
      "lot": "1 Draugur",
      "fin": 1798150455,
@@ -96598,8 +96610,13 @@
      "role": "",
      "etat": "en_cours",
      "salon": "1246480766121152556",
-     "participants": 0,
-     "liste": [],
+     "participants": 1,
+     "liste": [
+      {
+       "id": "1375179111126929460",
+       "nom": "🔴 Sofiane Béne"
+      }
+     ],
      "vainqueurs": []
     },
     {
@@ -97145,104 +97162,7 @@
      "etat": "termine",
      "salon": "1246480766121152556",
      "participants": 24,
-     "liste": [
-      {
-       "id": "826526979204841482",
-       "nom": "⚫ Diego Herrera"
-      },
-      {
-       "id": "1409952610408202301",
-       "nom": "Junior carter"
-      },
-      {
-       "id": "715788859811561515",
-       "nom": "Seamus Irish"
-      },
-      {
-       "id": "410157854855528449",
-       "nom": "🔵 Flavio Bellini"
-      },
-      {
-       "id": "1338776295575912581",
-       "nom": "🔴 Darian Nguyen"
-      },
-      {
-       "id": "1016997286909329468",
-       "nom": "🥈 Daryl Jenckin"
-      },
-      {
-       "id": "1288909147080757319",
-       "nom": "#1288909147080757319"
-      },
-      {
-       "id": "702826845854498837",
-       "nom": "🔵 Maxime Smith"
-      },
-      {
-       "id": "1217280117923905538",
-       "nom": "🟢 dagobert michel"
-      },
-      {
-       "id": "1263102698207576066",
-       "nom": "Nass Toofast"
-      },
-      {
-       "id": "1175139734633328690",
-       "nom": "Clara Soules"
-      },
-      {
-       "id": "221821522225004544",
-       "nom": "🔴 Maruis Caplant"
-      },
-      {
-       "id": "1124832118556606494",
-       "nom": "#1124832118556606494"
-      },
-      {
-       "id": "317280511292735499",
-       "nom": "Fred Berthier"
-      },
-      {
-       "id": "593431852291850281",
-       "nom": "⚫ Tyler Collins"
-      },
-      {
-       "id": "487891709821190145",
-       "nom": "🔵 Luc Rouza"
-      },
-      {
-       "id": "1276579403253682216",
-       "nom": "🟢 Doze Yassine"
-      },
-      {
-       "id": "251022649801703434",
-       "nom": "🔴 Victor White"
-      },
-      {
-       "id": "988932341441372221",
-       "nom": "🟢 billy badav"
-      },
-      {
-       "id": "1227697834501869629",
-       "nom": "🟢 Idriss Corleone"
-      },
-      {
-       "id": "1213482703349882880",
-       "nom": "Otto Jimminez"
-      },
-      {
-       "id": "1572989386180788326",
-       "nom": "🔵 COM | Diego Sypher"
-      },
-      {
-       "id": "899043253817585704",
-       "nom": "🟢 Damien Mienda"
-      },
-      {
-       "id": "707695913187016785",
-       "nom": "⚫ Laurent Roquel"
-      }
-     ],
+     "liste": null,
      "vainqueurs": [
       {
        "id": "221821522225004544",
@@ -100079,7 +99999,7 @@
      "nom": "nouveau rôle"
     }
    ],
-   "maj": 1798064060
+   "maj": 1798064108
   }
  },
  "reunions": [],
