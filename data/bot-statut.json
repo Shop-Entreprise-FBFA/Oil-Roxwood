@@ -1,9 +1,9 @@
 {
- "t": "2026-12-23T08:20:33+00:00",
+ "t": "2026-12-23T08:35:35+00:00",
  "en_ligne": true,
  "version_cfg": 3,
  "latence_ms": 106,
- "uptime_s": 73998,
+ "uptime_s": 74900,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1680,
  "cogs": [
@@ -61,11 +61,15 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 12,
+ "cmds24h": 13,
  "top_cmds": [
   [
    "info",
    7
+  ],
+  [
+   "cloture-commande",
+   2
   ],
   [
    "installer-demandes-role",
@@ -77,10 +81,6 @@
   ],
   [
    "sync-pseudos",
-   1
-  ],
-  [
-   "cloture-commande",
    1
   ],
   [
@@ -2412,7 +2412,7 @@
   {
    "id": "1585203068524433549",
    "nom": "prestige-immo",
-   "cat": "╭─ 🚚 TICKETS COMMANDE🚚 ─╮",
+   "cat": "╭─ 🚚 COMMANDE EN COURS 🚚─╮",
    "type": "texte"
   }
  ],
