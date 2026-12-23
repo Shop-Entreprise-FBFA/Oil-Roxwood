@@ -16971,6 +16971,13 @@
     "quantite": 100,
     "qui": "Laurent Roquel",
     "fact": 253266
+   },
+   {
+    "date": "2026-12-23",
+    "client": "Prestige Immo",
+    "quantite": 200,
+    "qui": "",
+    "fact": 253267
    }
   ],
   "collection": [
@@ -18423,7 +18430,8 @@
     "tel": "555-520-452",
     "rib": "21259",
     "type": "",
-    "salon": "1585203068524433549"
+    "salon": "1585203068524433549",
+    "lastCmd": "2026-12-23"
    },
    {
     "nom": "60s Immo",
@@ -19654,8 +19662,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253267,
+  "compteur": 253268,
   "factures": [
+   {
+    "num": 253267,
+    "date": "2026-12-23",
+    "client": "Prestige Immo",
+    "emetteur": "",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 200,
+      "tva": 0,
+      "pu": 180,
+      "ht": 36000,
+      "ttc": 36000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 36000,
+    "ttc": 36000,
+    "poids": 400,
+    "statut": "attente",
+    "envoi": {
+     "t": 1798012554327,
+     "par": "Carter Collins",
+     "statut": "en_cours",
+     "ordre": 1798012554084,
+     "rapport": ""
+    }
+   },
    {
     "num": 253266,
     "date": "2026-12-22",
@@ -79112,14 +79150,14 @@
   }
  },
  "_cid": "rhgzs83rbb",
- "_maj": 1798012538115,
- "_rev": "vgc86x3msbb-mxzu8qc6",
+ "_maj": 1798012554327,
+ "_rev": "tz4nidp9w1k-mxzu91ju",
  "_majSec": {
   "fer": 1797806471863,
-  "fact": 1798012515914,
+  "fact": 1798012554327,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1797975050718,
+  "sheets": 1798012553710,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1798012324636,
@@ -79136,7 +79174,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798012538115,
+  "_tables": 1798012554292,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -82795,13 +82833,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-23T07:55:39.222Z",
+  "maj": "2026-12-23T07:55:53.754Z",
   "semaine": 52,
   "totalBarils": 13792,
   "ca": 68960,
   "objectif": 375000,
   "effectif": 86,
-  "clientsServis": 249,
+  "clientsServis": 250,
   "theme": "",
   "top3": [
    {
@@ -93544,6 +93582,48 @@
     "id": 1797975015974,
     "statut": "fait",
     "rapport": "Avert. 1 annoncé dans le ticket de far_point."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253267,
+     "salon": "1585203068524433549",
+     "reedition": false,
+     "facture": {
+      "num": 253267,
+      "date": "2026-12-23",
+      "client": "Prestige Immo",
+      "emetteur": "",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 200,
+        "tva": 0,
+        "pu": 180,
+        "ht": 36000,
+        "ttc": 36000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 36000,
+      "ttc": 36000,
+      "poids": 400,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Prestige Immo",
+      "adresse": "LS",
+      "tel": "555-520-452",
+      "rib": "21259",
+      "type": "",
+      "salon": "1585203068524433549",
+      "lastCmd": "2026-12-23"
+     },
+     "par": "Carter Collins"
+    },
+    "id": 1798012554084
    }
   ],
   "oilroxwood_coffres": [
