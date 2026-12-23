@@ -79497,8 +79497,8 @@
   }
  },
  "_cid": "rhgzs83rbb",
- "_maj": 1798055469649,
- "_rev": "ifpn78cvh9s-my0jsxpq",
+ "_maj": 1798055474206,
+ "_rev": "yro5spnbyof-my0jt2fx",
  "_majSec": {
   "fer": 1798013168773,
   "fact": 1798012581556,
@@ -79507,9 +79507,9 @@
   "sheets": 1798050283282,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798054415702,
+  "journal": 1798055474206,
   "pending": 1797599789879,
-  "prodDer": 1798055359359,
+  "prodDer": 1798055474206,
   "runners": 1798050283282,
   "absences": 1798012324636,
   "imported": 1797599789879,
@@ -79521,7 +79521,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798055469649,
+  "_tables": 1798055474206,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -79552,6 +79552,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798055472663,
+   "u": "Carter Collins",
+   "a": "Produits dérivés : vente déclarée 1 × bouquet de fleur à 2 000 $"
+  },
   {
    "t": 1798054413962,
    "u": "Carter Collins",
@@ -81046,11 +81051,6 @@
    "t": 1796411130535,
    "u": "Diego Herrera",
    "a": "Produits dérivés : prix de « tsuchigami » → 20 000 $"
-  },
-  {
-   "t": 1796411126082,
-   "u": "Diego Herrera",
-   "a": "Produits dérivés : prix de « ryujin » → 20 000 $"
   }
  ],
  "prodDer": {
@@ -82771,6 +82771,22 @@
     "date": "2026-12-23",
     "qui": "Carter Collins",
     "q": {}
+   },
+   {
+    "date": "2026-12-23",
+    "qui": "Carter Collins",
+    "q": {
+     "bouquet de fleur": 1
+    },
+    "pr": {
+     "bouquet de fleur": 2000
+    },
+    "cat": {
+     "bouquet de fleur": 2000
+    },
+    "decl": 1,
+    "st": "ok",
+    "note": ""
    }
   ],
   "achats": [
@@ -83246,7 +83262,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-23T19:51:12.302Z",
+  "maj": "2026-12-23T19:51:18.429Z",
   "semaine": 52,
   "totalBarils": 71199,
   "ca": 355995,
