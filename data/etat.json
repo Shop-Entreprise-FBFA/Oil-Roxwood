@@ -17266,6 +17266,13 @@
     "client": "Employé — Carter Collins ⚡",
     "quantite": 50,
     "qui": "William Rodriguez-Collins"
+   },
+   {
+    "date": "2026-12-24",
+    "client": "LTD Strawberry",
+    "quantite": 200,
+    "qui": "Carter Collins",
+    "fact": 253268
    }
   ],
   "collection": [
@@ -19566,7 +19573,7 @@
     "rib": "20020",
     "tel": "930",
     "adresse": "Los Santos",
-    "lastCmd": "2026-12-15",
+    "lastCmd": "2026-12-24",
     "type": "entreprise",
     "salon": "1247271293317812264"
    },
@@ -19956,8 +19963,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253268,
+  "compteur": 253269,
   "factures": [
+   {
+    "num": 253268,
+    "date": "2026-12-24",
+    "client": "LTD Strawberry",
+    "emetteur": "Carter Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 200,
+      "tva": 0,
+      "pu": 180,
+      "ht": 36000,
+      "ttc": 36000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 36000,
+    "ttc": 36000,
+    "poids": 400,
+    "statut": "attente",
+    "envoi": {
+     "t": 1798112285266,
+     "par": "Carter Collins",
+     "statut": "en_cours",
+     "ordre": 1798112283318,
+     "rapport": ""
+    }
+   },
    {
     "num": 253267,
     "date": "2026-12-23",
@@ -79509,14 +79546,14 @@
   }
  },
  "_cid": "f3c4m1qg1o",
- "_maj": 1798112263570,
- "_rev": "dgf9h4qe9rp-my1hm72m",
+ "_maj": 1798112285266,
+ "_rev": "gz7b5f29aia-my1hmkz7",
  "_majSec": {
   "fer": 1798013168773,
-  "fact": 1798067844284,
+  "fact": 1798112285266,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1798063986852,
+  "sheets": 1798112284661,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1798112205908,
@@ -79533,7 +79570,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798112263570,
+  "_tables": 1798112285231,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -83294,13 +83331,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-24T11:37:44.782Z",
+  "maj": "2026-12-24T11:38:02.803Z",
   "semaine": 52,
   "totalBarils": 71199,
   "ca": 355995,
   "objectif": 375000,
   "effectif": 87,
-  "clientsServis": 250,
+  "clientsServis": 251,
   "theme": "",
   "top3": [
    {
@@ -94115,6 +94152,48 @@
     "id": 1798064082287,
     "statut": "fait",
     "rapport": "Giveaway #10 lancé"
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253268,
+     "salon": "1247271293317812264",
+     "reedition": false,
+     "facture": {
+      "num": 253268,
+      "date": "2026-12-24",
+      "client": "LTD Strawberry",
+      "emetteur": "Carter Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 200,
+        "tva": 0,
+        "pu": 180,
+        "ht": 36000,
+        "ttc": 36000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 36000,
+      "ttc": 36000,
+      "poids": 400,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "LTD Strawberry",
+      "rib": "20020",
+      "tel": "930",
+      "adresse": "Los Santos",
+      "lastCmd": "2026-12-24",
+      "type": "entreprise",
+      "salon": "1247271293317812264"
+     },
+     "par": "Carter Collins"
+    },
+    "id": 1798112283318
    }
   ],
   "oilroxwood_coffres": [
