@@ -10741,7 +10741,11 @@
     "contrat": false,
     "recrut": "Diego Herrera",
     "dernierService": "",
-    "flagOut": false
+    "flagOut": false,
+    "contratGen": {
+     "t": 1798228496274,
+     "par": "Diego Herrera"
+    }
    },
    {
     "nom": "maelle pomme",
@@ -79815,17 +79819,17 @@
   }
  },
  "_cid": "vjtu9m73bdh",
- "_maj": 1798228494202,
- "_rev": "e6tw1bjst45-my3etejs",
+ "_maj": 1798228505118,
+ "_rev": "9ov3gjdmp4i-my3etn48",
  "_majSec": {
   "fer": 1798013168773,
   "fact": 1798225228634,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1798228494202,
+  "sheets": 1798228496274,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798228436288,
+  "journal": 1798228496274,
   "pending": 1797599789879,
   "prodDer": 1798224714136,
   "runners": 1798192632529,
@@ -79839,7 +79843,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798228436241,
+  "_tables": 1798228505118,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -79870,6 +79874,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798228496057,
+   "u": "Diego Herrera",
+   "a": "Contrat de travail généré : Fanny Doe (Commercial)"
+  },
   {
    "t": 1798228436071,
    "u": "Diego Herrera",
@@ -81364,11 +81373,6 @@
    "t": 1796510081377,
    "u": "Diego Herrera",
    "a": "Absence déclarée : Diego Sypher du 30/11/2026 au 06/12/2026"
-  },
-  {
-   "t": 1796500804262,
-   "u": "Diego Herrera",
-   "a": "⚠️ Facture n°253245 (Concess Auto) : aucune ligne reconnue comme bidon, rien ajouté aux Ventes de la semaine"
   }
  ],
  "prodDer": {
@@ -83626,7 +83630,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-25T19:54:54.568Z",
+  "maj": "2026-12-25T19:55:05.672Z",
   "semaine": 52,
   "totalBarils": 103791,
   "ca": 518955,
