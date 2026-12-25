@@ -17390,6 +17390,13 @@
     "quantite": 150,
     "qui": "Carter Collins",
     "fact": 253269
+   },
+   {
+    "date": "2026-12-25",
+    "client": "B2B",
+    "quantite": 750,
+    "qui": "Diego Herrera",
+    "fact": 253270
    }
   ],
   "collection": [
@@ -18938,7 +18945,7 @@
     "rib": "",
     "type": "famille",
     "salon": "1578747293367279646",
-    "lastCmd": "2026-12-05"
+    "lastCmd": "2026-12-25"
    },
    {
     "nom": "Bahamas",
@@ -20086,8 +20093,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253270,
+  "compteur": 253271,
   "factures": [
+   {
+    "num": 253270,
+    "date": "2026-12-25",
+    "client": "B2B",
+    "emetteur": "Diego Herrera",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 750,
+      "tva": 0,
+      "pu": 180,
+      "ht": 135000,
+      "ttc": 135000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 135000,
+    "ttc": 135000,
+    "poids": 1500,
+    "statut": "attente",
+    "envoi": {
+     "t": 1798225191716,
+     "par": "Diego Herrera",
+     "statut": "en_cours",
+     "ordre": 1798225192139,
+     "rapport": ""
+    }
+   },
    {
     "num": 253269,
     "date": "2026-12-25",
@@ -79693,14 +79730,14 @@
   }
  },
  "_cid": "vjtu9m73bdh",
- "_maj": 1798225170635,
- "_rev": "xd87t3x97rm-my3cu8or",
+ "_maj": 1798225191716,
+ "_rev": "f8lx95bwnd-my3cum6h",
  "_majSec": {
   "fer": 1798013168773,
-  "fact": 1798218254479,
+  "fact": 1798225191716,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1798218254479,
+  "sheets": 1798225191054,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1798224714136,
@@ -79717,7 +79754,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798225170635,
+  "_tables": 1798225191668,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -83504,13 +83541,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-25T18:59:34.395Z",
+  "maj": "2026-12-25T18:59:51.881Z",
   "semaine": 52,
   "totalBarils": 103791,
   "ca": 518955,
   "objectif": 375000,
   "effectif": 92,
-  "clientsServis": 252,
+  "clientsServis": 253,
   "theme": "",
   "top3": [
    {
@@ -94369,6 +94406,48 @@
     "id": 1798112283318,
     "statut": "fait",
     "rapport": "Facture n°253268 postee dans le salon 1247271293317812264."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253270,
+     "salon": "1578747293367279646",
+     "reedition": false,
+     "facture": {
+      "num": 253270,
+      "date": "2026-12-25",
+      "client": "B2B",
+      "emetteur": "Diego Herrera",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 750,
+        "tva": 0,
+        "pu": 180,
+        "ht": 135000,
+        "ttc": 135000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 135000,
+      "ttc": 135000,
+      "poids": 1500,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "B2B",
+      "adresse": "roxwood",
+      "tel": "",
+      "rib": "",
+      "type": "famille",
+      "salon": "1578747293367279646",
+      "lastCmd": "2026-12-25"
+     },
+     "par": "Diego Herrera"
+    },
+    "id": 1798225192139
    }
   ],
   "oilroxwood_coffres": [
