@@ -26917,63 +26917,79 @@
     "items": [
      {
       "pid": "pmwq9nv8yqjw",
-      "q": 37
+      "q": 57
      },
      {
       "pid": "pmwq9nz5kqz6",
-      "q": 37
+      "q": 57
      },
      {
       "pid": "pmwq9o7ee2mm",
-      "q": 35
+      "q": 55
      },
      {
       "pid": "pmwq9obg7rvj",
-      "q": 38
+      "q": 58
      },
      {
       "pid": "pmwq9odwcxw4",
-      "q": 135
+      "q": 154
      },
      {
       "pid": "pmwq9ojdjexx",
-      "q": 54
+      "q": 72
      },
      {
       "pid": "pmwq9oqca2wf",
-      "q": 45
+      "q": 62
      },
      {
       "pid": "pmwq9oxp0rvm",
-      "q": 52
+      "q": 69
      },
      {
       "pid": "pmwq9u73z0mn",
-      "q": 337
+      "q": 357
      },
      {
       "pid": "pmwq9n3ilhjp",
-      "q": 2450
+      "q": 2092
      },
      {
       "pid": "pmxlukfa8dg6",
-      "q": 36
+      "q": 49
      },
      {
       "pid": "pmxxv5iqzao8",
-      "q": 38
+      "q": 51
      },
      {
       "pid": "pmxxv5uxearu",
-      "q": 30
+      "q": 135
      },
      {
       "pid": "pmxxv65dnp6h",
-      "q": 100
+      "q": 142
+     },
+     {
+      "pid": "pmwq9ncaj69j",
+      "q": 8
+     },
+     {
+      "pid": "pmwq9np6rbl2",
+      "q": 7
+     },
+     {
+      "pid": "pmwq9uezdpeb",
+      "q": 20
+     },
+     {
+      "pid": "pmy4f820ee1m",
+      "q": 180
      }
     ],
-    "maj": 1797893168668,
-    "par": "Stella Collins",
+    "maj": 1798289647928,
+    "par": "Laurent Roquel",
     "nom": "Goma Street",
     "icone": "🗄️",
     "delai": 7
@@ -27341,6 +27357,12 @@
    {
     "id": "pmy07yrhsr3k",
     "nom": "fleur",
+    "icone": "📦",
+    "seuil": 0
+   },
+   {
+    "id": "pmy4f820ee1m",
+    "nom": "diamant de Noel",
     "icone": "📦",
     "seuil": 0
    }
@@ -79876,9 +79898,9 @@
    "sem": 50
   }
  },
- "_cid": "n0jv1tpkw1",
- "_maj": 1798289595338,
- "_rev": "pfze26ji5b-my4f7loa",
+ "_cid": "olfss6es73",
+ "_maj": 1798289638422,
+ "_rev": "772k8mz83gb-my4f85fu",
  "_majSec": {
   "fer": 1798013168773,
   "fact": 1798287488805,
@@ -79887,7 +79909,7 @@
   "sheets": 1798287460955,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798231276768,
+  "journal": 1798289638422,
   "pending": 1797599789879,
   "prodDer": 1798231276768,
   "runners": 1798282815422,
@@ -79901,7 +79923,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798289565937,
+  "_tables": 1798289638422,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -79919,7 +79941,7 @@
   "historique": 1798050283282,
   "_evtFix1": 1797599789879,
   "_stkFix1": 1797599789879,
-  "stocks": 1798035615785,
+  "stocks": 1798289638422,
   "botcfg": 1797599789879,
   "_botFix1": 1797599789879,
   "evtFermes": 1797599789879,
@@ -79932,6 +79954,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798289647928,
+   "u": "Laurent Roquel",
+   "a": "Stock : coffre « Goma Street » recompté (18 produits, 3625 unités)"
+  },
+  {
+   "t": 1798289644334,
+   "u": "Laurent Roquel",
+   "a": "Stock : produit créé « diamant de Noel »"
+  },
   {
    "t": 1798231273872,
    "u": "Stella Collins",
@@ -81421,16 +81453,6 @@
    "t": 1796558685798,
    "u": "Emma Collins-rodriguez",
    "a": "Rôle aligné depuis Discord (relevé du bot) : Emma Collins-rodriguez · Responsable commercial → Commercial"
-  },
-  {
-   "t": 1796558685650,
-   "u": "?",
-   "a": "Rôle aligné sur Discord : Emma Collins-rodriguez · Commercial → Responsable commercial"
-  },
-  {
-   "t": 1796512909279,
-   "u": "Diego Herrera",
-   "a": "Sanctions Discord reprises : Seamus Irish"
   }
  ],
  "prodDer": {
@@ -83704,7 +83726,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-26T12:53:43.162Z",
+  "maj": "2026-12-26T12:54:08.778Z",
   "semaine": 52,
   "totalBarils": 130324,
   "ca": 651620,
