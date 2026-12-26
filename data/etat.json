@@ -67536,6 +67536,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798303704802,
+    "nom": "Marc Casas",
+    "discord": "580615227004026883",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-12-26",
+    "motif": "Conduite a contresens sur l'autoroute",
+    "par": "Marco Bellini",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1798049331270,
     "srcId": "1798048184125",
     "nom": "Abdoul Aziz",
@@ -71475,6 +71490,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798303703946,
+    "u": "Marco Bellini",
+    "a": "Rappel oral · Conduite inappropriée — « Conduite a contresens sur l'autoroute »",
+    "nom": "Marc Casas",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1798303704802
+   },
    {
     "t": 1798049331100,
     "u": "⚫ Tyler Collins (Discord)",
@@ -80034,9 +80059,9 @@
    "sem": 50
   }
  },
- "_cid": "5f6fijk1xta",
- "_maj": 1798303690804,
- "_rev": "cwmq7g1lj5d-my4nlkjn",
+ "_cid": "5ixbbbqtrhu",
+ "_maj": 1798303705535,
+ "_rev": "8cr6y5yq3sa-my4nlf6j",
  "_majSec": {
   "fer": 1798299155367,
   "fact": 1798287488805,
@@ -80045,7 +80070,7 @@
   "sheets": 1798289666070,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798299261695,
+  "journal": 1798303705519,
   "pending": 1797599789879,
   "prodDer": 1798231276768,
   "runners": 1798289666119,
@@ -80059,7 +80084,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798303641817,
+  "_tables": 1798303705535,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -80072,7 +80097,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1798228436288,
-  "sanctions": 1798049287055,
+  "sanctions": 1798303705519,
   "_sancFix1": 1797599789879,
   "historique": 1798050283282,
   "_evtFix1": 1797599789879,
@@ -80090,6 +80115,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798303703946,
+   "u": "Marco Bellini",
+   "a": "Sanction : Marc Casas — Rappel oral (Conduite inappropriée)"
+  },
   {
    "t": 1798299164567,
    "u": "Laurent Roquel",
@@ -81583,11 +81613,6 @@
   {
    "t": 1796586856064,
    "u": "Laurent Roquel",
-   "a": "Produits dérivés : vente déclarée 1 × lots de noel à 30 000 $"
-  },
-  {
-   "t": 1796583385546,
-   "u": "William Rodriguez-Collins",
    "a": "Produits dérivés : vente déclarée 1 × lots de noel à 30 000 $"
   }
  ],
@@ -83862,7 +83887,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-26T16:48:31.811Z",
+  "maj": "2026-12-26T16:48:24.859Z",
   "semaine": 52,
   "totalBarils": 134336,
   "ca": 671680,
@@ -94859,6 +94884,22 @@
     "id": 1798287461317,
     "statut": "fait",
     "rapport": "Facture n°253272 postee dans le salon 1471876851789201490."
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "580615227004026883",
+     "nom": "Marc Casas",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "R",
+     "etape": "Rappel oral",
+     "rappel": true,
+     "motif": "Conduite a contresens sur l'autoroute",
+     "par": "Marco Bellini",
+     "convocation": ""
+    },
+    "id": 1798303704877
    }
   ],
   "oilroxwood_coffres": [
@@ -101516,11 +101557,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -101689,6 +101725,11 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
  },
  "dev": {
   "cfg": {
