@@ -17474,6 +17474,13 @@
     "quantite": 1000,
     "qui": "Carter Collins",
     "fact": 253271
+   },
+   {
+    "date": "2026-12-26",
+    "client": "Nyrex Creative",
+    "quantite": 1000,
+    "qui": "Carter Collins",
+    "fact": 253272
    }
   ],
   "collection": [
@@ -20170,8 +20177,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253272,
+  "compteur": 253273,
   "factures": [
+   {
+    "num": 253272,
+    "date": "2026-12-26",
+    "client": "Nyrex Creative",
+    "emetteur": "Carter Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 1000,
+      "tva": 0.05,
+      "pu": 180,
+      "ht": 180000,
+      "ttc": 189000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 180000,
+    "ttc": 189000,
+    "poids": 2000,
+    "statut": "attente",
+    "envoi": {
+     "t": 1798287461565,
+     "par": "Carter Collins",
+     "statut": "en_cours",
+     "ordre": 1798287461317,
+     "rapport": ""
+    }
+   },
    {
     "num": 253271,
     "date": "2026-12-26",
@@ -79838,15 +79875,15 @@
    "sem": 50
   }
  },
- "_cid": "vjtu9m73bdh",
- "_maj": 1798287405644,
- "_rev": "3espdg1witf-my4dwwyx",
+ "_cid": "ru0dy9asv",
+ "_maj": 1798287461565,
+ "_rev": "3mpcrkg22zf-my4dxa5w",
  "_majSec": {
   "fer": 1798013168773,
-  "fact": 1798286416885,
+  "fact": 1798287461565,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1798286387857,
+  "sheets": 1798287460955,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
   "journal": 1798231276768,
@@ -79863,7 +79900,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798287383583,
+  "_tables": 1798287461535,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -83666,13 +83703,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-26T12:17:24.969Z",
+  "maj": "2026-12-26T12:17:42.068Z",
   "semaine": 52,
   "totalBarils": 130324,
   "ca": 651620,
   "objectif": 375000,
   "effectif": 92,
-  "clientsServis": 254,
+  "clientsServis": 255,
   "theme": "",
   "top3": [
    {
@@ -94619,6 +94656,48 @@
     "id": 1798286387850,
     "statut": "fait",
     "rapport": "Facture n°253271 postee dans le salon 1471876851789201490."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253272,
+     "salon": "1471876851789201490",
+     "reedition": false,
+     "facture": {
+      "num": 253272,
+      "date": "2026-12-26",
+      "client": "Nyrex Creative",
+      "emetteur": "Carter Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 1000,
+        "tva": 0.05,
+        "pu": 180,
+        "ht": 180000,
+        "ttc": 189000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 180000,
+      "ttc": 189000,
+      "poids": 2000,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Nyrex Creative",
+      "rib": "21164",
+      "tel": "2074",
+      "adresse": "Los Santos",
+      "type": "entreprise",
+      "salon": "1471876851789201490",
+      "lastCmd": "2026-12-26"
+     },
+     "par": "Carter Collins"
+    },
+    "id": 1798287461317
    }
   ],
   "oilroxwood_coffres": [
