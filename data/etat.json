@@ -17514,6 +17514,13 @@
     "client": "Citoyen ⚡",
     "quantite": 11,
     "qui": "Carter Collins"
+   },
+   {
+    "date": "2026-12-27",
+    "client": "LTD Paleto",
+    "quantite": 1000,
+    "qui": "Carter Collins",
+    "fact": 253274
    }
   ],
   "collection": [
@@ -19791,7 +19798,7 @@
     "rib": "20023",
     "tel": "933",
     "adresse": "Paleto",
-    "lastCmd": "2026-11-14",
+    "lastCmd": "2026-12-27",
     "type": "entreprise",
     "salon": "1439681391733248120"
    },
@@ -20216,8 +20223,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253274,
+  "compteur": 253275,
   "factures": [
+   {
+    "num": 253274,
+    "date": "2026-12-27",
+    "client": "LTD Paleto",
+    "emetteur": "Carter Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 1000,
+      "tva": 0,
+      "pu": 180,
+      "ht": 180000,
+      "ttc": 180000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 180000,
+    "ttc": 180000,
+    "poids": 2000,
+    "statut": "attente",
+    "envoi": {
+     "t": 1798405075955,
+     "par": "Carter Collins",
+     "statut": "en_cours",
+     "ordre": 1798405077088,
+     "rapport": ""
+    }
+   },
    {
     "num": 253273,
     "date": "2026-12-27",
@@ -80616,14 +80653,14 @@
   }
  },
  "_cid": "m5tabjina3c",
- "_maj": 1798405054796,
- "_rev": "w7ktcl9lnnd-my6bxtun",
+ "_maj": 1798405075955,
+ "_rev": "m48hv2dfegl-my6by66q",
  "_majSec": {
   "fer": 1798387371919,
-  "fact": 1798391221798,
+  "fact": 1798405075955,
   "users": 1798387371945,
   "weeks": 1798387371919,
-  "sheets": 1798394296166,
+  "sheets": 1798405075329,
   "_qcFix1": 1798387371919,
   "_wkFix1": 1798387371919,
   "journal": 1798394296166,
@@ -80640,7 +80677,7 @@
   "primesExtra": 1798387371919,
   "quotasComHist": 1798387371919,
   "profils": 1798387371919,
-  "_tables": 1798405045678,
+  "_tables": 1798405075915,
   "_permsFix1": 1798387371919,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798387371919,
@@ -84448,13 +84485,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-27T20:57:40.703Z",
+  "maj": "2026-12-27T20:57:56.690Z",
   "semaine": 52,
   "totalBarils": 154779,
   "ca": 773895,
   "objectif": 375000,
   "effectif": 93,
-  "clientsServis": 256,
+  "clientsServis": 257,
   "theme": "",
   "top3": [
    {
@@ -95542,6 +95579,48 @@
     "id": 1798391126107,
     "statut": "fait",
     "rapport": "Facture n°253273 postee dans le salon 1542514543194931292."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253274,
+     "salon": "1439681391733248120",
+     "reedition": false,
+     "facture": {
+      "num": 253274,
+      "date": "2026-12-27",
+      "client": "LTD Paleto",
+      "emetteur": "Carter Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 1000,
+        "tva": 0,
+        "pu": 180,
+        "ht": 180000,
+        "ttc": 180000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 180000,
+      "ttc": 180000,
+      "poids": 2000,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "LTD Paleto",
+      "rib": "20023",
+      "tel": "933",
+      "adresse": "Paleto",
+      "lastCmd": "2026-12-27",
+      "type": "entreprise",
+      "salon": "1439681391733248120"
+     },
+     "par": "Carter Collins"
+    },
+    "id": 1798405077088
    }
   ],
   "oilroxwood_coffres": [
