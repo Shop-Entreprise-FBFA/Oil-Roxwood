@@ -10730,6 +10730,20 @@
  "sheets": {
   "rh": [
    {
+    "nom": "Logan Reed",
+    "grade": "Intérimaire",
+    "tel": "555822747",
+    "rib": "574204",
+    "idU": "389219",
+    "arrivee": "2026-12-27",
+    "discord": "1580693172974260458",
+    "avert": "",
+    "contrat": true,
+    "recrut": "Marco Bellini",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "maelle pomme",
     "grade": "Intérimaire",
     "tel": "555940753",
@@ -80523,18 +80537,18 @@
    "sem": 50
   }
  },
- "_cid": "16b5w4pgbo7",
- "_maj": 1798377408910,
- "_rev": "m1mmq3y363s-my5vh87r",
+ "_cid": "6v0eofvmjv9",
+ "_maj": 1798377435639,
+ "_rev": "2lg2ypeh8ls-my5vhob4",
  "_majSec": {
   "fer": 1798371189031,
   "fact": 1798377085844,
   "users": 1797599789920,
   "weeks": 1797808946481,
-  "sheets": 1798367126940,
+  "sheets": 1798377435639,
   "_qcFix1": 1797599789879,
   "_wkFix1": 1797599789879,
-  "journal": 1798371247354,
+  "journal": 1798377435639,
   "pending": 1797599789879,
   "prodDer": 1798377188947,
   "runners": 1798367126993,
@@ -80548,7 +80562,7 @@
   "primesExtra": 1797599789879,
   "quotasComHist": 1797808946481,
   "profils": 1797599789879,
-  "_tables": 1798377408910,
+  "_tables": 1798377435621,
   "_permsFix1": 1797599789879,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1797599789879,
@@ -80556,11 +80570,11 @@
   "_affFix1": 1797599789879,
   "produits": 1797599789879,
   "_prodFix1": 1797599789879,
-  "_recruesIgnore": 1798228436241,
+  "_recruesIgnore": 1798377435621,
   "ventesAlias": 1796408983490,
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
-  "_signeVus": 1798228436288,
+  "_signeVus": 1798377435639,
   "sanctions": 1798303705519,
   "_sancFix1": 1797599789879,
   "historique": 1798050283282,
@@ -80579,6 +80593,16 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798377432257,
+   "u": "Marco Bellini",
+   "a": "Contrat(s) signé(s) via Discord : Logan Reed"
+  },
+  {
+   "t": 1798377432239,
+   "u": "Marco Bellini",
+   "a": "Recrutements Discord : 1 fiche(s) créée(s), 0 case(s) complétée(s) — Logan Reed"
+  },
   {
    "t": 1798371188481,
    "u": "Carter Collins",
@@ -82068,16 +82092,6 @@
    "t": 1796600649286,
    "u": "Diego Herrera",
    "a": "Grades RH alignés sur Discord : Marco Bellini · DRH → RH"
-  },
-  {
-   "t": 1796600416351,
-   "u": "Diego Herrera",
-   "a": "Contrat(s) signé(s) via Discord : Damone Raven, Sam Berton, Fabrice Dumont…"
-  },
-  {
-   "t": 1796600416317,
-   "u": "Diego Herrera",
-   "a": "Recrutements Discord : 4 fiche(s) créée(s), 0 case(s) complétée(s) — Damone Raven, Sam Berton, Fabrice Dumont…"
   }
  ],
  "prodDer": {
@@ -84356,12 +84370,12 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-27T13:16:52.311Z",
+  "maj": "2026-12-27T13:17:13.168Z",
   "semaine": 52,
   "totalBarils": 154779,
   "ca": 773895,
   "objectif": 375000,
-  "effectif": 92,
+  "effectif": 93,
   "clientsServis": 255,
   "theme": "",
   "top3": [
@@ -101518,7 +101532,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1792855281294",
   "1792933147617",
   "1792959177879",
   "1792966835147",
@@ -101717,7 +101730,8 @@
   "1798065177227",
   "1798065184768",
   "1798065184061",
-  "1798110566373"
+  "1798110566373",
+  "1798376697060"
  ],
  "_signeVus": [
   "1789477305650",
@@ -102028,7 +102042,8 @@
   "1798065626137",
   "1798065755786",
   "1798097934266",
-  "1798113701854"
+  "1798113701854",
+  "1798376734047"
  ],
  "_agSupp": [
   "1789145270913",
@@ -102044,11 +102059,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -102217,6 +102227,11 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
  },
  "dev": {
   "cfg": {
