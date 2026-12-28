@@ -69288,6 +69288,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798494978763,
+    "nom": "Eva Silva",
+    "discord": "1552344457851048098",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-12-28",
+    "motif": "contre sens + rails",
+    "par": "Diego Herrera",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1798468787533,
     "srcId": "1798466150315",
     "nom": "Théo Brichet",
@@ -73649,6 +73664,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798494978397,
+    "u": "Diego Herrera",
+    "a": "Rappel oral · Conduite inappropriée — « contre sens + rails »",
+    "nom": "Eva Silva",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1798494978763
+   },
    {
     "t": 1798468786813,
     "u": "⚫ Diego Herrera (Discord)",
@@ -83661,9 +83686,9 @@
    "sem": 51
   }
  },
- "_cid": "9nbgrzpms7",
- "_maj": 1798494943202,
- "_rev": "fu42178nkt-my7tgj8n",
+ "_cid": "u7hgtiq0ni",
+ "_maj": 1798494976865,
+ "_rev": "0i72jjqjyq5-my7th3lt",
  "_majSec": {
   "fer": 1798411111584,
   "fact": 1798475991212,
@@ -83672,7 +83697,7 @@
   "sheets": 1798494895881,
   "_qcFix1": 1798387371919,
   "_wkFix1": 1798387371919,
-  "journal": 1798494859669,
+  "journal": 1798494976813,
   "pending": 1798387371919,
   "prodDer": 1798387371919,
   "runners": 1798494859609,
@@ -83686,7 +83711,7 @@
   "primesExtra": 1798387371919,
   "quotasComHist": 1798414205784,
   "profils": 1798488321618,
-  "_tables": 1798494889646,
+  "_tables": 1798494976865,
   "_permsFix1": 1798387371919,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798387371919,
@@ -83699,7 +83724,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1798461925967,
-  "sanctions": 1798468785209,
+  "sanctions": 1798494976813,
   "_sancFix1": 1798387371919,
   "historique": 1798470224719,
   "_evtFix1": 1798387371919,
@@ -83717,6 +83742,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798494978397,
+   "u": "Diego Herrera",
+   "a": "Sanction : Eva Silva — Rappel oral (Conduite inappropriée)"
+  },
   {
    "t": 1798494861253,
    "u": "Diego Herrera",
@@ -85211,11 +85241,6 @@
    "t": 1796500804262,
    "u": "Diego Herrera",
    "a": "⚠️ Facture n°253245 (Concess Auto) : aucune ligne reconnue comme bidon, rien ajouté aux Ventes de la semaine"
-  },
-  {
-   "t": 1796488626435,
-   "u": "Stella Collins",
-   "a": "Vente rapide sans facture : 5 bidon(s) — Citoyen (vendeur : Stella Collins)"
   }
  ],
  "prodDer": {
@@ -87454,7 +87479,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-28T21:55:53.063Z",
+  "maj": "2026-12-28T21:56:19.457Z",
   "semaine": 53,
   "totalBarils": 71199,
   "ca": 355995,
@@ -99103,6 +99128,22 @@
     "id": 1798468866840,
     "statut": "fait",
     "rapport": "Facture n°253275 postee dans le salon 1247271293317812264."
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "1552344457851048098",
+     "nom": "Eva Silva",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "R",
+     "etape": "Rappel oral",
+     "rappel": true,
+     "motif": "contre sens + rails",
+     "par": "Diego Herrera",
+     "convocation": ""
+    },
+    "id": 1798494978986
    }
   ],
   "oilroxwood_coffres": [
