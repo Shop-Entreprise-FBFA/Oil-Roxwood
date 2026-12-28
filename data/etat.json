@@ -17953,6 +17953,20 @@
     "client": "Citoyen ⚡",
     "quantite": 30,
     "qui": "Stella Collins"
+   },
+   {
+    "date": "2026-12-28",
+    "client": "LTD Strawberry",
+    "quantite": 100,
+    "qui": "Laurent Roquel",
+    "fact": 253275
+   },
+   {
+    "date": "2026-12-28",
+    "client": "LTD Strawberry",
+    "quantite": 100,
+    "qui": "Aiden Zephyr",
+    "fact": 253275
    }
   ],
   "collection": [
@@ -20215,7 +20229,7 @@
     "rib": "20020",
     "tel": "930",
     "adresse": "Los Santos",
-    "lastCmd": "2026-12-24",
+    "lastCmd": "2026-12-28",
     "type": "entreprise",
     "salon": "1247271293317812264"
    },
@@ -20605,8 +20619,38 @@
     "prix": 150
    }
   ],
-  "compteur": 253275,
+  "compteur": 253276,
   "factures": [
+   {
+    "num": 253275,
+    "date": "2026-12-28",
+    "client": "LTD Strawberry",
+    "emetteur": "Laurent Roquel, Aiden Zephyr",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 200,
+      "tva": 0,
+      "pu": 180,
+      "ht": 36000,
+      "ttc": 36000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 36000,
+    "ttc": 36000,
+    "poids": 400,
+    "statut": "attente",
+    "envoi": {
+     "t": 1798468864912,
+     "par": "Laurent Roquel",
+     "statut": "en_cours",
+     "ordre": 1798468866840,
+     "rapport": ""
+    }
+   },
    {
     "num": 253274,
     "date": "2026-12-27",
@@ -83633,14 +83677,14 @@
   }
  },
  "_cid": "euz2v0q8c2d",
- "_maj": 1798468843860,
- "_rev": "jzt5ouskbq-my7dx9rp",
+ "_maj": 1798468864912,
+ "_rev": "f8lr2q9vcls-my7dxewo",
  "_majSec": {
   "fer": 1798411111584,
-  "fact": 1798405103707,
+  "fact": 1798468864912,
   "users": 1798387371945,
   "weeks": 1798414205784,
-  "sheets": 1798462110237,
+  "sheets": 1798468864290,
   "_qcFix1": 1798387371919,
   "_wkFix1": 1798387371919,
   "journal": 1798468785209,
@@ -83657,7 +83701,7 @@
   "primesExtra": 1798387371919,
   "quotasComHist": 1798414205784,
   "profils": 1798387371919,
-  "_tables": 1798468785321,
+  "_tables": 1798468864873,
   "_permsFix1": 1798387371919,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798387371919,
@@ -87425,13 +87469,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-28T14:41:00.085Z",
+  "maj": "2026-12-28T14:41:06.744Z",
   "semaine": 53,
   "totalBarils": 191463,
   "ca": 957315,
   "objectif": 375000,
   "effectif": 89,
-  "clientsServis": 257,
+  "clientsServis": 258,
   "theme": "",
   "top3": [
    {
@@ -99030,6 +99074,48 @@
     "id": 1798412823140,
     "statut": "fait",
     "rapport": "Avert. 1 annoncé dans le ticket de yannvd1186."
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253275,
+     "salon": "1247271293317812264",
+     "reedition": false,
+     "facture": {
+      "num": 253275,
+      "date": "2026-12-28",
+      "client": "LTD Strawberry",
+      "emetteur": "Laurent Roquel, Aiden Zephyr",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 200,
+        "tva": 0,
+        "pu": 180,
+        "ht": 36000,
+        "ttc": 36000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 36000,
+      "ttc": 36000,
+      "poids": 400,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "LTD Strawberry",
+      "rib": "20020",
+      "tel": "930",
+      "adresse": "Los Santos",
+      "lastCmd": "2026-12-28",
+      "type": "entreprise",
+      "salon": "1247271293317812264"
+     },
+     "par": "Laurent Roquel"
+    },
+    "id": 1798468866840
    }
   ],
   "oilroxwood_coffres": [
