@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T13:16:36.165320+00:00",
+ "maj": "2026-12-28T13:20:33.477606+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,64 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587097200427536469-0",
+   "t": "2026-12-28T13:17:39.422000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 6602\nplayerDiscord : 1510975600444178462\nplayerName : LoudRabbit8225\nplayerCharacter : Theo Brichet\nplayerId : 388977\nvehiclePlate : FE3726MZ\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Theo Brichet",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "6602",
+    "playerdiscord": "1510975600444178462",
+    "playername": "LoudRabbit8225",
+    "playercharacter": "Theo Brichet",
+    "playerid": "388977",
+    "vehicleplate": "FE3726MZ",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
+  {
+   "id": "1587097200427536469-1",
+   "t": "2026-12-28T13:17:39.422000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 7041\nplayerDiscord : 1235992156431192165\nplayerName : Bryan Smith\nplayerCharacter : Luca Morel\nplayerId : 338618\nvehiclePlate : EO3801SO\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Luca Morel",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "7041",
+    "playerdiscord": "1235992156431192165",
+    "playername": "Bryan Smith",
+    "playercharacter": "Luca Morel",
+    "playerid": "338618",
+    "vehicleplate": "EO3801SO",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
+  {
+   "id": "1587096950136774668",
+   "t": "2026-12-28T13:16:39.748000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 466x Pétrole Raffiné pour 4660$ par Hector Reyes. 2330$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 466,
+   "montant": 4660,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587095185991405634-0",
    "t": "2026-12-28T13:09:39.143000+00:00",
@@ -94238,78 +94296,6 @@
     "playername": "LoudBat8434",
     "playercharacter": "Maruis Caplant",
     "playerid": "385893",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586414346949627973-2",
-   "t": "2026-12-26T16:04:14.466000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 75x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.65, 6815.88, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 730\nplayerDiscord : 815269689857015828\nplayerName : PaleFish1816\nplayerCharacter : Jeffrey Dreepy\nplayerId : 388578\nitemId : oil",
-   "nom": "Jeffrey Dreepy",
-   "quantite": 75,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3085.65, 6815.88, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "730",
-    "playerdiscord": "815269689857015828",
-    "playername": "PaleFish1816",
-    "playercharacter": "Jeffrey Dreepy",
-    "playerid": "388578",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586414346949627973-3",
-   "t": "2026-12-26T16:04:14.466000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 61x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.79, 6815.64, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 628\nplayerDiscord : 410157854855528449\nplayerName : QuietAnt0151\nplayerCharacter : Flavio Bellini\nplayerId : 386426\nitemId : oil",
-   "nom": "Flavio Bellini",
-   "quantite": 61,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3085.79, 6815.64, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "628",
-    "playerdiscord": "410157854855528449",
-    "playername": "QuietAnt0151",
-    "playercharacter": "Flavio Bellini",
-    "playerid": "386426",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586414346949627973-4",
-   "t": "2026-12-26T16:04:14.466000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 6x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.65, 6815.54, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 628\nplayerDiscord : 410157854855528449\nplayerName : QuietAnt0151\nplayerCharacter : Flavio Bellini\nplayerId : 386426\nitemId : oil",
-   "nom": "Flavio Bellini",
-   "quantite": 6,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3085.65, 6815.54, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "628",
-    "playerdiscord": "410157854855528449",
-    "playername": "QuietAnt0151",
-    "playercharacter": "Flavio Bellini",
-    "playerid": "386426",
     "itemid": "oil"
    }
   }
