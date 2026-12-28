@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T14:16:34.233307+00:00",
+ "maj": "2026-12-28T14:18:37.072173+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,22 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587112051593969867",
+   "t": "2026-12-28T14:16:40.216000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 298x Pétrole Raffiné pour 2980$ par Logan Reed. 1490$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 298,
+   "montant": 2980,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587111803010293865",
    "t": "2026-12-28T14:15:40.949000+00:00",
@@ -94199,30 +94215,6 @@
     "playername": "ShySpider2463",
     "playercharacter": "Laurent Roquel",
     "playerid": "282695",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1586418636149756105-6",
-   "t": "2026-12-26T16:21:17.091000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 10x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13840)\nposition : -1843.46, 6517.89, 16.73\ntargetPosition : -1843.83, 6518.10, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 256\nplayerDiscord : 221821522225004544\nplayerName : LoudBat8434\nplayerCharacter : Maruis Caplant\nplayerId : 385893\nitemId : refinedoil",
-   "nom": "Maruis Caplant",
-   "quantite": 10,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13840)",
-   "champs": {
-    "position": "-1843.46, 6517.89, 16.73",
-    "targetposition": "-1843.83, 6518.10, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "256",
-    "playerdiscord": "221821522225004544",
-    "playername": "LoudBat8434",
-    "playercharacter": "Maruis Caplant",
-    "playerid": "385893",
     "itemid": "refinedoil"
    }
   }
