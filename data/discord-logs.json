@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T16:04:35.274668+00:00",
+ "maj": "2026-12-28T16:08:35.600962+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,46 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587139432186904599",
+   "t": "2026-12-28T16:05:28.258000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 738x Pétrole Raffiné pour 7380$ par Hugo Dumont. 3690$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 738,
+   "montant": 7380,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
+  {
+   "id": "1587139424460742687",
+   "t": "2026-12-28T16:05:26.416000+00:00",
+   "auteur": "Logs - Coffre",
+   "texte": "Coffre\na retiré 1x Bidon d'essence du coffre de l'entreprise (Oil RoxWood) (13841)\nposition : -1848.38, 6498.37, 16.00\ntargetPosition : -1849.11, 6498.65, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 718\nplayerDiscord : 593431852291850281\nplayerName : BoldFish7448\nplayerCharacter : Tyler Collins\nplayerId : 209236\nitemId : weapon_petrolcan",
+   "nom": "Tyler Collins",
+   "quantite": 1,
+   "montant": null,
+   "type": "coffre_retrait",
+   "salon": "1245400913066066099",
+   "coffre": "entreprise (Oil RoxWood) (13841)",
+   "champs": {
+    "position": "-1848.38, 6498.37, 16.00",
+    "targetposition": "-1849.11, 6498.65, 15.75",
+    "jobid": "76",
+    "jobname": "Oil RoxWood",
+    "playernetid": "718",
+    "playerdiscord": "593431852291850281",
+    "playername": "BoldFish7448",
+    "playercharacter": "Tyler Collins",
+    "playerid": "209236",
+    "itemid": "weapon_petrolcan"
+   }
+  },
   {
    "id": "1587138394922684651",
    "t": "2026-12-28T16:01:20.955000+00:00",
@@ -94117,54 +94157,6 @@
     "playername": "SoggyNewt5695",
     "playercharacter": "Luca Morel",
     "playerid": "338618",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586423909513822394-0",
-   "t": "2026-12-26T16:42:14.359000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 61x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.64, 6815.01, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 628\nplayerDiscord : 410157854855528449\nplayerName : QuietAnt0151\nplayerCharacter : Flavio Bellini\nplayerId : 386426\nitemId : oil",
-   "nom": "Flavio Bellini",
-   "quantite": 61,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3085.64, 6815.01, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "628",
-    "playerdiscord": "410157854855528449",
-    "playername": "QuietAnt0151",
-    "playercharacter": "Flavio Bellini",
-    "playerid": "386426",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586423909513822394-1",
-   "t": "2026-12-26T16:42:14.359000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 80x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3084.04, 6815.46, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 256\nplayerDiscord : 221821522225004544\nplayerName : LoudBat8434\nplayerCharacter : Maruis Caplant\nplayerId : 385893\nitemId : oil",
-   "nom": "Maruis Caplant",
-   "quantite": 80,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3084.04, 6815.46, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "256",
-    "playerdiscord": "221821522225004544",
-    "playername": "LoudBat8434",
-    "playercharacter": "Maruis Caplant",
-    "playerid": "385893",
     "itemid": "oil"
    }
   }
