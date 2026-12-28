@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T01:08:37.474773+00:00",
+ "maj": "2026-12-28T01:10:33.901588+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,22 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1586914004205314119",
+   "t": "2026-12-28T01:09:42.039000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 653x Pétrole Raffiné pour 6530$ par Nico Whites. 3265$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 653,
+   "montant": 6530,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1586909460427968719-0",
    "t": "2026-12-28T00:51:38.718000+00:00",
@@ -94108,30 +94124,6 @@
     "playercharacter": "Diego Herrera",
     "playerid": "231487",
     "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586317419612471410-0",
-   "t": "2026-12-26T09:39:05.188000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 157x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13849)\nposition : -1844.11, 6515.29, 16.73\ntargetPosition : -1844.79, 6516.31, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 4624\nplayerDiscord : 818752108361678878\nplayerName : BluntDuck7115\nplayerCharacter : Soren Valteris\nplayerId : 24575\nitemId : refinedoil",
-   "nom": "Soren Valteris",
-   "quantite": 157,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13849)",
-   "champs": {
-    "position": "-1844.11, 6515.29, 16.73",
-    "targetposition": "-1844.79, 6516.31, 15.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "4624",
-    "playerdiscord": "818752108361678878",
-    "playername": "BluntDuck7115",
-    "playercharacter": "Soren Valteris",
-    "playerid": "24575",
-    "itemid": "refinedoil"
    }
   }
  ]
