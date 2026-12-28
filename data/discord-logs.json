@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T13:20:33.477606+00:00",
+ "maj": "2026-12-28T13:22:32.330714+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,51 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587097951346499676",
+   "t": "2026-12-28T13:20:38.455000+00:00",
+   "auteur": "Logs - Coffre",
+   "texte": "Coffre\ndépot de 67x Pétrole Brut dans le coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3090.20, 6815.04, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 7041\nplayerDiscord : 1235992156431192165\nplayerName : Bryan Smith\nplayerCharacter : Luca Morel\nplayerId : 338618\nitemId : oil",
+   "nom": "Luca Morel",
+   "quantite": 67,
+   "montant": null,
+   "type": "coffre_depot",
+   "salon": "1245400913066066099",
+   "coffre": "entreprise (Oil RoxWood) (13847)",
+   "champs": {
+    "position": "-3090.20, 6815.04, 44.73",
+    "targetposition": "-3089.68, 6814.50, 43.75",
+    "jobid": "76",
+    "jobname": "Oil RoxWood",
+    "playernetid": "7041",
+    "playerdiscord": "1235992156431192165",
+    "playername": "Bryan Smith",
+    "playercharacter": "Luca Morel",
+    "playerid": "338618",
+    "itemid": "oil"
+   }
+  },
+  {
+   "id": "1587097949777961065",
+   "t": "2026-12-28T13:20:38.081000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 7088\nplayerDiscord : 198789252329373706\nplayerName : DustyBat1471\nplayerCharacter : Jack Berthier\nplayerId : 276642\nvehiclePlate : CT2926BI\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Jack Berthier",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "7088",
+    "playerdiscord": "198789252329373706",
+    "playername": "DustyBat1471",
+    "playercharacter": "Jack Berthier",
+    "playerid": "276642",
+    "vehicleplate": "CT2926BI",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587097200427536469-0",
    "t": "2026-12-28T13:17:39.422000+00:00",
@@ -94248,54 +94293,6 @@
     "playername": "PaleFish1816",
     "playercharacter": "Jeffrey Dreepy",
     "playerid": "388578",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586414346949627973-0",
-   "t": "2026-12-26T16:04:14.466000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 61x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3084.78, 6814.29, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 628\nplayerDiscord : 410157854855528449\nplayerName : QuietAnt0151\nplayerCharacter : Flavio Bellini\nplayerId : 386426\nitemId : oil",
-   "nom": "Flavio Bellini",
-   "quantite": 61,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3084.78, 6814.29, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "628",
-    "playerdiscord": "410157854855528449",
-    "playername": "QuietAnt0151",
-    "playercharacter": "Flavio Bellini",
-    "playerid": "386426",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586414346949627973-1",
-   "t": "2026-12-26T16:04:14.466000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 10x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3083.62, 6815.60, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 256\nplayerDiscord : 221821522225004544\nplayerName : LoudBat8434\nplayerCharacter : Maruis Caplant\nplayerId : 385893\nitemId : oil",
-   "nom": "Maruis Caplant",
-   "quantite": 10,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3083.62, 6815.60, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "256",
-    "playerdiscord": "221821522225004544",
-    "playername": "LoudBat8434",
-    "playercharacter": "Maruis Caplant",
-    "playerid": "385893",
     "itemid": "oil"
    }
   }
