@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T14:20:32.019307+00:00",
+ "maj": "2026-12-28T14:22:36.568970+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,27 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587113049800581292",
+   "t": "2026-12-28T14:20:38.207000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 6953\nplayerDiscord : 1580693172974260458\nplayerName : FuzzyFrog6969\nplayerCharacter : Logan Reed\nplayerId : 389219\nvehiclePlate : DO6888RF\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Logan Reed",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "6953",
+    "playerdiscord": "1580693172974260458",
+    "playername": "FuzzyFrog6969",
+    "playercharacter": "Logan Reed",
+    "playerid": "389219",
+    "vehicleplate": "DO6888RF",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587112051593969867",
    "t": "2026-12-28T14:16:40.216000+00:00",
@@ -94192,30 +94213,6 @@
     "playercharacter": "Laurent Roquel",
     "playerid": "282695",
     "itemid": "iron"
-   }
-  },
-  {
-   "id": "1586418636149756105-5",
-   "t": "2026-12-26T16:21:17.091000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 60x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13843)\nposition : -1811.51, 6570.37, 16.91\ntargetPosition : -1815.66, 6565.56, 15.98\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 591\nplayerDiscord : 707695913187016785\nplayerName : ShySpider2463\nplayerCharacter : Laurent Roquel\nplayerId : 282695\nitemId : refinedoil",
-   "nom": "Laurent Roquel",
-   "quantite": 60,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13843)",
-   "champs": {
-    "position": "-1811.51, 6570.37, 16.91",
-    "targetposition": "-1815.66, 6565.56, 15.98",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "591",
-    "playerdiscord": "707695913187016785",
-    "playername": "ShySpider2463",
-    "playercharacter": "Laurent Roquel",
-    "playerid": "282695",
-    "itemid": "refinedoil"
    }
   }
  ]
