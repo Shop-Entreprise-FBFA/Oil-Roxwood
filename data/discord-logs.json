@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T13:34:36.131695+00:00",
+ "maj": "2026-12-28T13:38:32.158086+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,22 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587102224473923661",
+   "t": "2026-12-28T13:37:37.248000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 430x Pétrole Raffiné pour 4300$ par Flavio Bellini. 2150$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 430,
+   "montant": 4300,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587101226812711078",
    "t": "2026-12-28T13:33:39.387000+00:00",
@@ -94258,30 +94274,6 @@
     "playername": "DustyAnt8294",
     "playercharacter": "Spike Roosvelt",
     "playerid": "332300",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1586415357407531164-0",
-   "t": "2026-12-26T16:08:15.378000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 121x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13840)\nposition : -1843.54, 6518.68, 16.73\ntargetPosition : -1843.83, 6518.10, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 13\nplayerDiscord : 670750121880977425\nplayerName : BluntToad9317\nplayerCharacter : Hugo Dumont\nplayerId : 222789\nitemId : refinedoil",
-   "nom": "Hugo Dumont",
-   "quantite": 121,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13840)",
-   "champs": {
-    "position": "-1843.54, 6518.68, 16.73",
-    "targetposition": "-1843.83, 6518.10, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "13",
-    "playerdiscord": "670750121880977425",
-    "playername": "BluntToad9317",
-    "playercharacter": "Hugo Dumont",
-    "playerid": "222789",
     "itemid": "refinedoil"
    }
   }
