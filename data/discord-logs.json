@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T13:50:36.055765+00:00",
+ "maj": "2026-12-28T13:52:35.876822+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,22 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587105512133230687",
+   "t": "2026-12-28T13:50:41.087000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 314x Pétrole Raffiné pour 3140$ par Theo Brichet. 1570$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 314,
+   "montant": 3140,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587105247602409645-0",
    "t": "2026-12-28T13:49:38.018000+00:00",
@@ -94223,30 +94239,6 @@
    "coffre": "entreprise (Oil RoxWood) (13846)",
    "champs": {
     "position": "-3084.58, 6815.45, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "292",
-    "playerdiscord": "211569325314801664",
-    "playername": "DustyAnt8294",
-    "playercharacter": "Spike Roosvelt",
-    "playerid": "332300",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586416616533524556-1",
-   "t": "2026-12-26T16:13:15.577000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 71x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3083.92, 6815.53, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 292\nplayerDiscord : 211569325314801664\nplayerName : DustyAnt8294\nplayerCharacter : Spike Roosvelt\nplayerId : 332300\nitemId : oil",
-   "nom": "Spike Roosvelt",
-   "quantite": 71,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3083.92, 6815.53, 44.73",
     "targetposition": "-3084.39, 6815.87, 43.75",
     "jobid": "76",
     "jobname": "Oil RoxWood",
