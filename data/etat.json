@@ -312,7 +312,7 @@
    "id": 1797082446196,
    "nom": "Victor White",
    "discord": "",
-   "grade": 2,
+   "grade": 3,
    "barils": 0,
    "total": 8638,
    "runs": [],
@@ -382,7 +382,7 @@
    "id": 1797183765027,
    "nom": "Martin Dubos",
    "discord": "",
-   "grade": 2,
+   "grade": 3,
    "barils": 0,
    "total": 26638,
    "runs": [],
@@ -452,7 +452,7 @@
    "id": 1797431963007,
    "nom": "Lune Kuutar",
    "discord": "",
-   "grade": 1,
+   "grade": 0,
    "barils": 1130,
    "total": 15087,
    "runs": [],
@@ -746,7 +746,7 @@
    "id": 1798050315485,
    "nom": "Spike Roosvelt",
    "discord": "",
-   "grade": 1,
+   "grade": 0,
    "barils": 636,
    "total": 9464,
    "runs": [],
@@ -11237,7 +11237,7 @@
    },
    {
     "nom": "Spike Roosvelt",
-    "grade": "Raffineur",
+    "grade": "Intérimaire",
     "tel": "555-195159",
     "rib": "499633",
     "idU": "332300",
@@ -11760,7 +11760,7 @@
    },
    {
     "nom": "Victor White",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "tel": "555776942",
     "rib": "570503",
     "idU": "386329",
@@ -12227,7 +12227,7 @@
    },
    {
     "nom": "Lune Kuutar",
-    "grade": "Raffineur",
+    "grade": "Intérimaire",
     "tel": "555-297-440",
     "rib": "569042",
     "idU": "385198",
@@ -12269,7 +12269,7 @@
    },
    {
     "nom": "Martin Dubos",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "tel": "555-576-236",
     "rib": "572689",
     "idU": "388018",
@@ -27243,6 +27243,14 @@
    "role": "rh",
    "auto": true,
    "avatar": "https://cdn.discordapp.com/avatars/612206513200562196/736543edbd5ae57be6130d371f8afb94.png"
+  },
+  {
+   "id": 1798470681273,
+   "user": "Aiden Zéphyr",
+   "did": "833353032388837406",
+   "role": "rh",
+   "auto": true,
+   "avatar": "https://cdn.discordapp.com/avatars/833353032388837406/a_f96dbdb4733cd66a98ceacb0b2bb38ca.png"
   }
  ],
  "profils": {
@@ -83430,6 +83438,34 @@
    "nom": "Gérard Smith",
    "type": "grade",
    "txt": "Montée : Intérimaire → Raffineur Expert (tablette)"
+  },
+  {
+   "t": 1798499766348,
+   "d": "2026-12-29",
+   "nom": "Victor White",
+   "type": "grade",
+   "txt": "Montée : Raffineur Confirmé → Raffineur Expert (tablette)"
+  },
+  {
+   "t": 1798499766348,
+   "d": "2026-12-29",
+   "nom": "Martin Dubos",
+   "type": "grade",
+   "txt": "Montée : Raffineur Confirmé → Raffineur Expert (tablette)"
+  },
+  {
+   "t": 1798499766349,
+   "d": "2026-12-29",
+   "nom": "Lune Kuutar",
+   "type": "grade",
+   "txt": "Descente : Raffineur → Intérimaire (tablette)"
+  },
+  {
+   "t": 1798499766349,
+   "d": "2026-12-29",
+   "nom": "Spike Roosvelt",
+   "type": "grade",
+   "txt": "Descente : Raffineur → Intérimaire (tablette)"
   }
  ],
  "settings": {
@@ -83686,62 +83722,67 @@
    "sem": 51
   }
  },
- "_cid": "u7hgtiq0ni",
- "_maj": 1798499893584,
- "_rev": "9q5tskmeh6a-my7welr3",
+ "_cid": "okzdigyhnu",
+ "_maj": 1798499918204,
+ "_rev": "05hz7qd0mapl-my7wfxjj",
  "_majSec": {
-  "fer": 1798411111584,
+  "fer": 1798470681093,
   "fact": 1798475991212,
-  "users": 1798387371945,
-  "weeks": 1798414205784,
-  "sheets": 1798494981896,
-  "_qcFix1": 1798387371919,
-  "_wkFix1": 1798387371919,
-  "journal": 1798494981896,
-  "pending": 1798387371919,
-  "prodDer": 1798387371919,
-  "runners": 1798494859609,
-  "absences": 1798412814214,
-  "imported": 1798387371919,
-  "settings": 1798414205784,
-  "closeUndo": 1798414205784,
-  "quotasCom": 1798419790027,
-  "bilanExtra": 1798387371919,
+  "users": 1798499764726,
+  "weeks": 1798470681093,
+  "sheets": 1798499765966,
+  "_qcFix1": 1798470681093,
+  "_wkFix1": 1798470681093,
+  "journal": 1798499764928,
+  "pending": 1798470681093,
+  "prodDer": 1798470681093,
+  "runners": 1798499765966,
+  "absences": 1798470681093,
+  "imported": 1798470681093,
+  "settings": 1798470681093,
+  "closeUndo": 1798470681093,
+  "quotasCom": 1798470681093,
+  "bilanExtra": 1798470681093,
   "bilanForce": 1796408983490,
-  "primesExtra": 1798387371919,
-  "quotasComHist": 1798414205784,
+  "primesExtra": 1798470681093,
+  "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798499893584,
-  "_permsFix1": 1798387371919,
+  "_tables": 1798499918204,
+  "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
-  "_rolesFix77": 1798387371919,
-  "affiches": 1798387371919,
-  "_affFix1": 1798387371919,
-  "produits": 1798387371919,
-  "_prodFix1": 1798387371919,
+  "_rolesFix77": 1798470681093,
+  "affiches": 1798470681093,
+  "_affFix1": 1798470681093,
+  "produits": 1798470681093,
+  "_prodFix1": 1798470681093,
   "_recruesIgnore": 1798494855456,
   "ventesAlias": 1796408983490,
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
-  "_signeVus": 1798461925967,
+  "_signeVus": 1798470681093,
   "sanctions": 1798494976813,
-  "_sancFix1": 1798387371919,
-  "historique": 1798470224719,
-  "_evtFix1": 1798387371919,
-  "_stkFix1": 1798387371919,
-  "stocks": 1798387371919,
-  "botcfg": 1798387371919,
-  "_botFix1": 1798387371919,
-  "evtFermes": 1798387371919,
-  "_ctrFix1": 1798387371919,
-  "contratsEnt": 1798387371919,
-  "devDraft": 1798387371919,
-  "dev": 1798387371919,
-  "devHist": 1798387371919
+  "_sancFix1": 1798470681093,
+  "historique": 1798499765966,
+  "_evtFix1": 1798470681093,
+  "_stkFix1": 1798470681093,
+  "stocks": 1798470681093,
+  "botcfg": 1798470681093,
+  "_botFix1": 1798470681093,
+  "evtFermes": 1798470681093,
+  "_ctrFix1": 1798470681093,
+  "contratsEnt": 1798470681093,
+  "devDraft": 1798470681093,
+  "dev": 1798470681093,
+  "devHist": 1798470681093
  },
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798499765185,
+   "u": "?",
+   "a": "Compte d'accès resynchronisé : « ζKatsu » → « Aiden Zéphyr » (nom RP trouvé en fiche RH)"
+  },
   {
    "t": 1798494983223,
    "u": "Diego Herrera",
@@ -85236,11 +85277,6 @@
    "t": 1796510081377,
    "u": "Diego Herrera",
    "a": "Absence déclarée : Diego Sypher du 30/11/2026 au 06/12/2026"
-  },
-  {
-   "t": 1796500804262,
-   "u": "Diego Herrera",
-   "a": "⚠️ Facture n°253245 (Concess Auto) : aucune ligne reconnue comme bidon, rien ajouté aux Ventes de la semaine"
   }
  ],
  "prodDer": {
@@ -87479,7 +87515,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-28T23:18:21.856Z",
+  "maj": "2026-12-28T23:19:23.792Z",
   "semaine": 53,
   "totalBarils": 71199,
   "ca": 355995,
@@ -87847,6 +87883,13 @@
     "role": "rh",
     "vu": "2026-12-27T16:02:51.974Z",
     "id": 1798387372436
+   },
+   {
+    "uid": "833353032388837406",
+    "nom": "Aiden Zéphyr",
+    "role": "rh",
+    "vu": "2026-12-28T23:18:38.104Z",
+    "id": 1798499919158
    }
   ],
   "oilroxwood_demandes": [],
