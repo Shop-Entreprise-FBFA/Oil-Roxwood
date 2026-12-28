@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T16:00:34.879059+00:00",
+ "maj": "2026-12-28T16:02:36.234550+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,27 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587138394922684651",
+   "t": "2026-12-28T16:01:20.955000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 18\nplayerDiscord : 833353032388837406\nplayerName : JumpyTurtle1150\nplayerCharacter : Aiden Zéphyr\nplayerId : 82429\nvehiclePlate : FE3726MZ\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Aiden Zéphyr",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "18",
+    "playerdiscord": "833353032388837406",
+    "playername": "JumpyTurtle1150",
+    "playercharacter": "Aiden Zéphyr",
+    "playerid": "82429",
+    "vehicleplate": "FE3726MZ",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587136144066224305",
    "t": "2026-12-28T15:52:24.309000+00:00",
@@ -94144,30 +94165,6 @@
     "playername": "LoudBat8434",
     "playercharacter": "Maruis Caplant",
     "playerid": "385893",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586423856606871704-0",
-   "t": "2026-12-26T16:42:01.745000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 61x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.49, 6814.83, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 628\nplayerDiscord : 410157854855528449\nplayerName : QuietAnt0151\nplayerCharacter : Flavio Bellini\nplayerId : 386426\nitemId : oil",
-   "nom": "Flavio Bellini",
-   "quantite": 61,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3085.49, 6814.83, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "628",
-    "playerdiscord": "410157854855528449",
-    "playername": "QuietAnt0151",
-    "playercharacter": "Flavio Bellini",
-    "playerid": "386426",
     "itemid": "oil"
    }
   }
