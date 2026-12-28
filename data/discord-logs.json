@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-28T13:00:37.423395+00:00",
+ "maj": "2026-12-28T13:02:37.684058+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -19,6 +19,22 @@
   "entreprise (Oil RoxWood) (13850)"
  ],
  "messages": [
+  {
+   "id": "1587092924364095580",
+   "t": "2026-12-28T13:00:39.929000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 453x Pétrole Raffiné pour 4530$ par Flavio Bellini. 2265$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 453,
+   "montant": 4530,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587092674878513186-0",
    "t": "2026-12-28T12:59:40.447000+00:00",
@@ -94302,30 +94318,6 @@
     "playername": "QuietAnt0151",
     "playercharacter": "Flavio Bellini",
     "playerid": "386426",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1586414092518690946-1",
-   "t": "2026-12-26T16:03:13.805000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 46x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3084.37, 6815.54, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 551\nplayerDiscord : 1235992156431192165\nplayerName : SoggyNewt5695\nplayerCharacter : Luca Morel\nplayerId : 338618\nitemId : oil",
-   "nom": "Luca Morel",
-   "quantite": 46,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3084.37, 6815.54, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "551",
-    "playerdiscord": "1235992156431192165",
-    "playername": "SoggyNewt5695",
-    "playercharacter": "Luca Morel",
-    "playerid": "338618",
     "itemid": "oil"
    }
   }
