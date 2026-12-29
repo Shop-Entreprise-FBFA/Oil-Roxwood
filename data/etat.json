@@ -20633,7 +20633,14 @@
     "ht": 45000,
     "ttc": 45000,
     "poids": 500,
-    "statut": "attente"
+    "statut": "attente",
+    "envoi": {
+     "t": 1798547635508,
+     "par": "Stella Collins",
+     "statut": "en_cours",
+     "ordre": 1798547633671,
+     "rapport": ""
+    }
    },
    {
     "num": 253275,
@@ -83784,11 +83791,11 @@
   }
  },
  "_cid": "m2x2qcur2x",
- "_maj": 1798547634781,
- "_rev": "wuxrfoyuzp-my8otn1r",
+ "_maj": 1798547635508,
+ "_rev": "jgir3f4u478-my8otrnn",
  "_majSec": {
   "fer": 1798470681093,
-  "fact": 1798547634755,
+  "fact": 1798547635508,
   "users": 1798499764726,
   "weeks": 1798470681093,
   "sheets": 1798547634755,
@@ -83808,7 +83815,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798547634755,
+  "_tables": 1798547635478,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -87576,7 +87583,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-29T12:33:52.623Z",
+  "maj": "2026-12-29T12:33:58.595Z",
   "semaine": 53,
   "totalBarils": 71199,
   "ca": 355995,
@@ -99264,6 +99271,48 @@
      "convocation": ""
     },
     "id": 1798539518807
+   },
+   {
+    "type": "facture_ticket",
+    "payload": {
+     "num": 253276,
+     "salon": "1501235039860559922",
+     "reedition": false,
+     "facture": {
+      "num": 253276,
+      "date": "2026-12-29",
+      "client": "Mairie San Andreas",
+      "emetteur": "Stella Collins",
+      "postop": false,
+      "lignes": [
+       {
+        "ref": "CMD",
+        "qte": 250,
+        "tva": 0,
+        "pu": 180,
+        "ht": 45000,
+        "ttc": 45000,
+        "desc": "bidons d'essence "
+       }
+      ],
+      "offert": 0,
+      "ht": 45000,
+      "ttc": 45000,
+      "poids": 500,
+      "statut": "attente"
+     },
+     "client": {
+      "nom": "Mairie San Andreas",
+      "rib": "",
+      "tel": "",
+      "adresse": "Paleto",
+      "lastCmd": "2026-12-29",
+      "type": "entreprise",
+      "salon": "1501235039860559922"
+     },
+     "par": "Stella Collins"
+    },
+    "id": 1798547633671
    }
   ],
   "oilroxwood_coffres": [
