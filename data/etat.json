@@ -17893,6 +17893,13 @@
     "client": "Employé — Sofian Magamadov ⚡",
     "quantite": 10,
     "qui": "Diego Herrera"
+   },
+   {
+    "date": "2026-12-29",
+    "client": "Mairie San Andreas",
+    "quantite": 250,
+    "qui": "Stella Collins",
+    "fact": 253276
    }
   ],
   "collection": [
@@ -20222,7 +20229,7 @@
     "rib": "",
     "tel": "",
     "adresse": "Paleto",
-    "lastCmd": "2026-11-27",
+    "lastCmd": "2026-12-29",
     "type": "entreprise",
     "salon": "1501235039860559922"
    },
@@ -20603,8 +20610,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253276,
+  "compteur": 253277,
   "factures": [
+   {
+    "num": 253276,
+    "date": "2026-12-29",
+    "client": "Mairie San Andreas",
+    "emetteur": "Stella Collins",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 250,
+      "tva": 0,
+      "pu": 180,
+      "ht": 45000,
+      "ttc": 45000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 45000,
+    "ttc": 45000,
+    "poids": 500,
+    "statut": "attente"
+   },
    {
     "num": 253275,
     "date": "2026-12-28",
@@ -83754,14 +83784,14 @@
   }
  },
  "_cid": "m2x2qcur2x",
- "_maj": 1798547606234,
- "_rev": "8erujb1jqsg-my8ot3ed",
+ "_maj": 1798547634781,
+ "_rev": "wuxrfoyuzp-my8otn1r",
  "_majSec": {
   "fer": 1798470681093,
-  "fact": 1798475991212,
+  "fact": 1798547634755,
   "users": 1798499764726,
   "weeks": 1798470681093,
-  "sheets": 1798541515741,
+  "sheets": 1798547634755,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
   "journal": 1798539518262,
@@ -83778,7 +83808,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798547606234,
+  "_tables": 1798547634755,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -87546,13 +87576,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-29T12:33:27.157Z",
+  "maj": "2026-12-29T12:33:52.623Z",
   "semaine": 53,
   "totalBarils": 71199,
   "ca": 355995,
   "objectif": 375000,
   "effectif": 90,
-  "clientsServis": 258,
+  "clientsServis": 259,
   "theme": "",
   "top3": [
    {
