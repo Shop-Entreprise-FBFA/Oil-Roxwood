@@ -69302,6 +69302,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798539518903,
+    "nom": "Max Bennett",
+    "discord": "325261027191160832",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2026-12-29",
+    "motif": "Le camion est abandonné sur la voie ferrée.",
+    "par": "Aiden Zéphyr",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1798494978763,
     "nom": "Eva Silva",
     "discord": "1552344457851048098",
@@ -73678,6 +73693,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798539518531,
+    "u": "Aiden Zéphyr",
+    "a": "Rappel oral · Conduite inappropriée — « Le camion est abandonné sur la voie ferrée. »",
+    "nom": "Max Bennett",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1798539518903
+   },
    {
     "t": 1798494978397,
     "u": "Diego Herrera",
@@ -83729,8 +83754,8 @@
   }
  },
  "_cid": "ri0obnn5mp",
- "_maj": 1798539472801,
- "_rev": "9eqqknyxsp-my8jyv4j",
+ "_maj": 1798539518298,
+ "_rev": "f71l94ux8sk-my8jzr2a",
  "_majSec": {
   "fer": 1798470681093,
   "fact": 1798475991212,
@@ -83739,7 +83764,7 @@
   "sheets": 1798500664451,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
-  "journal": 1798500645685,
+  "journal": 1798539518262,
   "pending": 1798470681093,
   "prodDer": 1798470681093,
   "runners": 1798499765966,
@@ -83753,7 +83778,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798539472801,
+  "_tables": 1798539518298,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -83766,7 +83791,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1798470681093,
-  "sanctions": 1798494976813,
+  "sanctions": 1798539518262,
   "_sancFix1": 1798470681093,
   "historique": 1798499765966,
   "_evtFix1": 1798470681093,
@@ -83784,6 +83809,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798539518531,
+   "u": "Aiden Zéphyr",
+   "a": "Sanction : Max Bennett — Rappel oral (Conduite inappropriée)"
+  },
   {
    "t": 1798500646313,
    "u": "Aiden Zéphyr",
@@ -85278,11 +85308,6 @@
    "t": 1796558685798,
    "u": "Emma Collins-rodriguez",
    "a": "Rôle aligné depuis Discord (relevé du bot) : Emma Collins-rodriguez · Responsable commercial → Commercial"
-  },
-  {
-   "t": 1796558685650,
-   "u": "?",
-   "a": "Rôle aligné sur Discord : Emma Collins-rodriguez · Commercial → Responsable commercial"
   }
  ],
  "prodDer": {
@@ -87521,7 +87546,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-29T10:17:58.291Z",
+  "maj": "2026-12-29T10:18:39.682Z",
   "semaine": 53,
   "totalBarils": 71199,
   "ca": 355995,
@@ -99193,6 +99218,22 @@
      "convocation": ""
     },
     "id": 1798494978986
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "325261027191160832",
+     "nom": "Max Bennett",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "R",
+     "etape": "Rappel oral",
+     "rappel": true,
+     "motif": "Le camion est abandonné sur la voie ferrée.",
+     "par": "Aiden Zéphyr",
+     "convocation": ""
+    },
+    "id": 1798539518807
    }
   ],
   "oilroxwood_coffres": [
