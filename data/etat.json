@@ -312,7 +312,7 @@
    "id": 1797082446196,
    "nom": "Victor White",
    "discord": "",
-   "grade": 2,
+   "grade": 3,
    "barils": 0,
    "total": 8638,
    "runs": [],
@@ -382,7 +382,7 @@
    "id": 1797183765027,
    "nom": "Martin Dubos",
    "discord": "",
-   "grade": 2,
+   "grade": 3,
    "barils": 0,
    "total": 26638,
    "runs": [],
@@ -452,7 +452,7 @@
    "id": 1797431963007,
    "nom": "Lune Kuutar",
    "discord": "",
-   "grade": 1,
+   "grade": 0,
    "barils": 1130,
    "total": 15087,
    "runs": [],
@@ -746,7 +746,7 @@
    "id": 1798050315485,
    "nom": "Spike Roosvelt",
    "discord": "",
-   "grade": 1,
+   "grade": 0,
    "barils": 636,
    "total": 9464,
    "runs": [],
@@ -11237,7 +11237,7 @@
    },
    {
     "nom": "Spike Roosvelt",
-    "grade": "Raffineur",
+    "grade": "Intérimaire",
     "tel": "555-195159",
     "rib": "499633",
     "idU": "332300",
@@ -11764,7 +11764,7 @@
    },
    {
     "nom": "Victor White",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "tel": "555776942",
     "rib": "570503",
     "idU": "386329",
@@ -12231,7 +12231,7 @@
    },
    {
     "nom": "Lune Kuutar",
-    "grade": "Raffineur",
+    "grade": "Intérimaire",
     "tel": "555-297-440",
     "rib": "569042",
     "idU": "385198",
@@ -12273,7 +12273,7 @@
    },
    {
     "nom": "Martin Dubos",
-    "grade": "Raffineur Confirmé",
+    "grade": "Raffineur Expert",
     "tel": "555-576-236",
     "rib": "572689",
     "idU": "388018",
@@ -27489,14 +27489,6 @@
    "public": true,
    "maj": "2026-09-12T12:21:43.292Z"
   },
-  "william rodriguez-collins": {
-   "nom": "William Rodriguez-collins",
-   "photo": "",
-   "titre": "",
-   "bio": "",
-   "public": true,
-   "maj": "2026-09-12T20:11:53.537Z"
-  },
   "laurent roquel": {
    "nom": "Laurent Roquel",
    "photo": "",
@@ -27520,6 +27512,14 @@
    "bio": "",
    "public": true,
    "maj": "2026-09-12T00:06:23.240Z"
+  },
+  "william rodriguez-collins": {
+   "nom": "William Rodriguez-collins",
+   "photo": "",
+   "titre": "",
+   "bio": "",
+   "public": true,
+   "maj": "2026-09-12T20:11:53.537Z"
   },
   "thomas boyer": {
    "nom": "Thomas Boyer",
@@ -83695,6 +83695,34 @@
    "nom": "Spike Roosvelt",
    "type": "grade",
    "txt": "Descente : Raffineur → Intérimaire (tablette)"
+  },
+  {
+   "t": 1798579661847,
+   "d": "2026-12-29",
+   "nom": "Victor White",
+   "type": "grade",
+   "txt": "Montée : Raffineur Confirmé → Raffineur Expert (tablette)"
+  },
+  {
+   "t": 1798579661847,
+   "d": "2026-12-29",
+   "nom": "Martin Dubos",
+   "type": "grade",
+   "txt": "Montée : Raffineur Confirmé → Raffineur Expert (tablette)"
+  },
+  {
+   "t": 1798579661847,
+   "d": "2026-12-29",
+   "nom": "Lune Kuutar",
+   "type": "grade",
+   "txt": "Descente : Raffineur → Intérimaire (tablette)"
+  },
+  {
+   "t": 1798579661848,
+   "d": "2026-12-29",
+   "nom": "Spike Roosvelt",
+   "type": "grade",
+   "txt": "Descente : Raffineur → Intérimaire (tablette)"
   }
  ],
  "settings": {
@@ -83951,21 +83979,21 @@
    "sem": 51
   }
  },
- "_cid": "4a9slm7mdld",
- "_maj": 1798579617631,
- "_rev": "ul8xt5bqara-my97vefs",
+ "_cid": "kklrmzzjotj",
+ "_maj": 1798579661441,
+ "_rev": "b2hi4wsoxel-my97w6le",
  "_majSec": {
   "fer": 1798470681093,
   "fact": 1798556014839,
   "users": 1798499764726,
   "weeks": 1798470681093,
-  "sheets": 1798577009271,
+  "sheets": 1798579661441,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
   "journal": 1798577009271,
   "pending": 1798470681093,
   "prodDer": 1798554279739,
-  "runners": 1798576854537,
+  "runners": 1798579661441,
   "absences": 1798470681093,
   "imported": 1798470681093,
   "settings": 1798470681093,
@@ -83976,7 +84004,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798579617631,
+  "_tables": 1798579661372,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -83990,8 +84018,8 @@
   "_avertVus": 1796408983490,
   "_signeVus": 1798470681093,
   "sanctions": 1798539518262,
-  "historique": 1798499765966,
   "_sancFix1": 1798470681093,
+  "historique": 1798579661441,
   "_evtFix1": 1798470681093,
   "_stkFix1": 1798470681093,
   "stocks": 1798470681093,
@@ -87756,7 +87784,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2026-12-29T21:27:07.481Z",
+  "maj": "2026-12-29T21:27:43.970Z",
   "semaine": 53,
   "totalBarils": 71199,
   "ca": 355995,
