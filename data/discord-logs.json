@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T16:45:26.311466+00:00",
+ "maj": "2026-12-30T16:47:26.951013+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,27 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587874479533592709",
+   "t": "2026-12-30T16:46:17.202000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 1138\nplayerDiscord : 1367912293597446234\nplayerName : BoldFrog4028\nplayerCharacter : Clara Soulès\nplayerId : 388432\nvehiclePlate : GB1899JF\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Clara Soulès",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "1138",
+    "playerdiscord": "1367912293597446234",
+    "playername": "BoldFrog4028",
+    "playercharacter": "Clara Soulès",
+    "playerid": "388432",
+    "vehicleplate": "GB1899JF",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587873738043564143",
    "t": "2026-12-30T16:43:20.417000+00:00",
@@ -94560,30 +94581,6 @@
    "texte": "Coffre\ndépot de 132x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1845.97, 6514.56, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1935\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
    "nom": "Fabrice Dumont",
    "quantite": 132,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13837)",
-   "champs": {
-    "position": "-1845.97, 6514.56, 16.73",
-    "targetposition": "-1845.91, 6514.70, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "1935",
-    "playerdiscord": "586994127158116393",
-    "playername": "BoldCrab7923",
-    "playercharacter": "Fabrice Dumont",
-    "playerid": "336755",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587230774447571009-2",
-   "t": "2026-12-28T22:08:25.950000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 102x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1845.97, 6514.56, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1935\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
-   "nom": "Fabrice Dumont",
-   "quantite": 102,
    "montant": null,
    "type": "coffre_depot",
    "salon": "1245400913066066099",
