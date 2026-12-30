@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T17:31:26.256653+00:00",
+ "maj": "2026-12-30T17:33:27.305599+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,27 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587885804892463308",
+   "t": "2026-12-30T17:31:17.378000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 888\nplayerDiscord : 1440082416428384296\nplayerName : ShyDuck9146\nplayerCharacter : Dylan Cooper\nplayerId : 380463\nvehiclePlate : FE3726MZ\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Dylan Cooper",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "888",
+    "playerdiscord": "1440082416428384296",
+    "playername": "ShyDuck9146",
+    "playercharacter": "Dylan Cooper",
+    "playerid": "380463",
+    "vehicleplate": "FE3726MZ",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587885561732137122",
    "t": "2026-12-30T17:30:19.404000+00:00",
@@ -94623,22 +94644,6 @@
    "nom": null,
    "quantite": 310,
    "montant": 3100,
-   "type": "vente",
-   "salon": "1245400913473179729",
-   "champs": {
-    "itemid": "refinedoil",
-    "jobid": "76",
-    "jobname": "Oil RoxWood"
-   }
-  },
-  {
-   "id": "1587296946513649921-0",
-   "t": "2026-12-29T02:31:22.600000+00:00",
-   "auteur": "Logs - Vente run",
-   "texte": "Vente run\nVente de 651x Pétrole Raffiné pour 6510$ par Max Bennett. 3255$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
-   "nom": null,
-   "quantite": 651,
-   "montant": 6510,
    "type": "vente",
    "salon": "1245400913473179729",
    "champs": {
