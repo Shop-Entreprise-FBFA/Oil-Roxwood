@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T22:43:24.781359+00:00",
+ "maj": "2026-12-30T22:45:23.403096+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,70 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587964586240385118",
+   "t": "2026-12-30T22:44:20.315000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 510x Pétrole Raffiné pour 5100$ par Dylan Cooper. 2550$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 510,
+   "montant": 5100,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
+  {
+   "id": "1587964332527063157-0",
+   "t": "2026-12-30T22:43:19.825000+00:00",
+   "auteur": "Logs - Coffre",
+   "texte": "Coffre\ndépot de 16x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13838)\nposition : -1842.54, 6520.98, 16.73\ntargetPosition : -1842.58, 6521.16, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2354\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nitemId : refinedoil",
+   "nom": "Carter Collins",
+   "quantite": 16,
+   "montant": null,
+   "type": "coffre_depot",
+   "salon": "1245400913066066099",
+   "coffre": "entreprise (Oil RoxWood) (13838)",
+   "champs": {
+    "position": "-1842.54, 6520.98, 16.73",
+    "targetposition": "-1842.58, 6521.16, 15.75",
+    "jobid": "76",
+    "jobname": "Oil RoxWood",
+    "playernetid": "2354",
+    "playerdiscord": "1062350711695888444",
+    "playername": "BluntFish7744",
+    "playercharacter": "Carter Collins",
+    "playerid": "186233",
+    "itemid": "refinedoil"
+   }
+  },
+  {
+   "id": "1587964332527063157-1",
+   "t": "2026-12-30T22:43:19.825000+00:00",
+   "auteur": "Logs - Coffre",
+   "texte": "Coffre\na retiré 17x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13838)\nposition : -1842.54, 6520.98, 16.73\ntargetPosition : -1842.58, 6521.16, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2354\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nitemId : oil",
+   "nom": "Carter Collins",
+   "quantite": 17,
+   "montant": null,
+   "type": "coffre_retrait",
+   "salon": "1245400913066066099",
+   "coffre": "entreprise (Oil RoxWood) (13838)",
+   "champs": {
+    "position": "-1842.54, 6520.98, 16.73",
+    "targetposition": "-1842.58, 6521.16, 15.75",
+    "jobid": "76",
+    "jobname": "Oil RoxWood",
+    "playernetid": "2354",
+    "playerdiscord": "1062350711695888444",
+    "playername": "BluntFish7744",
+    "playercharacter": "Carter Collins",
+    "playerid": "186233",
+    "itemid": "oil"
+   }
+  },
   {
    "id": "1587964074136965273-0",
    "t": "2026-12-30T22:42:18.220000+00:00",
@@ -95086,78 +95150,6 @@
     "itemid": "refinedoil",
     "jobid": "76",
     "jobname": "Oil RoxWood"
-   }
-  },
-  {
-   "id": "1587564438070894717-0",
-   "t": "2026-12-29T20:14:17.557000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 136x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1846.31, 6514.17, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1516\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
-   "nom": "Fabrice Dumont",
-   "quantite": 136,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13837)",
-   "champs": {
-    "position": "-1846.31, 6514.17, 16.73",
-    "targetposition": "-1845.91, 6514.70, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "1516",
-    "playerdiscord": "586994127158116393",
-    "playername": "BoldCrab7923",
-    "playercharacter": "Fabrice Dumont",
-    "playerid": "336755",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587564438070894717-1",
-   "t": "2026-12-29T20:14:17.557000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 136x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1845.11, 6514.22, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1516\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
-   "nom": "Fabrice Dumont",
-   "quantite": 136,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13837)",
-   "champs": {
-    "position": "-1845.11, 6514.22, 16.73",
-    "targetposition": "-1845.91, 6514.70, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "1516",
-    "playerdiscord": "586994127158116393",
-    "playername": "BoldCrab7923",
-    "playercharacter": "Fabrice Dumont",
-    "playerid": "336755",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587564438070894717-2",
-   "t": "2026-12-29T20:14:17.557000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 49x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1845.11, 6514.22, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1516\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
-   "nom": "Fabrice Dumont",
-   "quantite": 49,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13837)",
-   "champs": {
-    "position": "-1845.11, 6514.22, 16.73",
-    "targetposition": "-1845.91, 6514.70, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "1516",
-    "playerdiscord": "586994127158116393",
-    "playername": "BoldCrab7923",
-    "playercharacter": "Fabrice Dumont",
-    "playerid": "336755",
-    "itemid": "refinedoil"
    }
   }
  ]
