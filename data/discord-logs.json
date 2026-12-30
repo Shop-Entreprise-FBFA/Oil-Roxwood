@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T08:16:41.226010+00:00",
+ "maj": "2026-12-30T08:18:41.411584+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587746383635677195",
+   "t": "2026-12-30T08:17:16.760000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 387x Pétrole Raffiné pour 3870$ par Aiden Zéphyr. 1935$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 387,
+   "montant": 3870,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587744121601265758-0",
    "t": "2026-12-30T08:08:17.449000+00:00",
@@ -94596,27 +94612,6 @@
     "playercharacter": "Soren Valteris",
     "playerid": "24575",
     "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587092415746023457",
-   "t": "2026-12-28T12:58:38.665000+00:00",
-   "auteur": "Logs- Spawn un véhicule",
-   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 6953\nplayerDiscord : 1580693172974260458\nplayerName : FuzzyFrog6969\nplayerCharacter : Logan Reed\nplayerId : 389219\nvehiclePlate : IL4818AV\njobId : 76\njobName : Oil RoxWood",
-   "nom": "Logan Reed",
-   "quantite": null,
-   "montant": null,
-   "type": "vehicule_spawn",
-   "salon": "1245400913473179732",
-   "champs": {
-    "playernetid": "6953",
-    "playerdiscord": "1580693172974260458",
-    "playername": "FuzzyFrog6969",
-    "playercharacter": "Logan Reed",
-    "playerid": "389219",
-    "vehicleplate": "IL4818AV",
-    "jobid": "76",
-    "jobname": "Oil RoxWood"
    }
   }
  ]
