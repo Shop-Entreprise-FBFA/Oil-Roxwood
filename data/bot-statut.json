@@ -1,9 +1,9 @@
 {
- "t": "2026-12-30T12:49:27+00:00",
+ "t": "2026-12-30T12:57:26+00:00",
  "en_ligne": true,
  "version_cfg": 3,
  "latence_ms": 106,
- "uptime_s": 21670,
+ "uptime_s": 23,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1680,
  "cogs": [
@@ -39,6 +39,7 @@
   "Organigramme",
   "PanneauCog",
   "PannesCog",
+  "PointsCog",
   "PronosticsCog",
   "RHEvenementsCog",
   "RHGradesCog",
@@ -61,17 +62,8 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 3,
- "top_cmds": [
-  [
-   "info",
-   2
-  ],
-  [
-   "mes-stats",
-   1
-  ]
- ],
+ "cmds24h": 0,
+ "top_cmds": [],
  "erreurs24h": 0,
  "erreurs": [],
  "commandes": [
@@ -829,6 +821,12 @@
    "type": "texte"
   },
   {
+   "id": "1587771348435075245",
+   "nom": "⛽blabla-station",
+   "cat": "⛽Station Service",
+   "type": "texte"
+  },
+  {
    "id": "1581697800905687060",
    "nom": "🟢-ethan-fox",
    "cat": "╭─ 📁 DOSSIERS ・ INTÉRIMAIRES ─╮",
@@ -899,6 +897,12 @@
    "nom": "logs-craft",
    "cat": "╭─ ⚙️ LOGS JEU⚙️ ─╮",
    "type": "texte"
+  },
+  {
+   "id": "1587771438234865796",
+   "nom": "⛽vocal station",
+   "cat": "⛽Station Service",
+   "type": "vocal"
   },
   {
    "id": "1288236074589749369",
@@ -2405,18 +2409,6 @@
    "nom": "👨‍👩‍👧‍👦✅・chernyy-volk",
    "cat": "╭─ 👪 CLIENTS ・ FAMILLES 👪─╮",
    "type": "texte"
-  },
-  {
-   "id": "1587771348435075245",
-   "nom": "⛽blabla-station",
-   "cat": "⛽Station Service",
-   "type": "texte"
-  },
-  {
-   "id": "1587771438234865796",
-   "nom": "⛽vocal station",
-   "cat": "⛽Station Service",
-   "type": "vocal"
   }
  ],
  "categories": [
