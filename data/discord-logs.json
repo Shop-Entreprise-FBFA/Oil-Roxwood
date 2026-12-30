@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T19:47:27.565486+00:00",
+ "maj": "2026-12-30T19:49:26.996142+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587920313121898717",
+   "t": "2026-12-30T19:48:24.781000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 648x Pétrole Raffiné pour 6480$ par Jeff Beaumont. 3240$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 648,
+   "montant": 6480,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587918798332235839",
    "t": "2026-12-30T19:42:23.627000+00:00",
@@ -95086,30 +95102,6 @@
     "playercharacter": "Laurent Roquel",
     "playerid": "282695",
     "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587524932840067145-0",
-   "t": "2026-12-29T17:37:18.776000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 152x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13840)\nposition : -1844.12, 6519.09, 16.73\ntargetPosition : -1843.83, 6518.10, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 97\nplayerDiscord : 670750121880977425\nplayerName : BluntToad9317\nplayerCharacter : Hugo Dumont\nplayerId : 222789\nitemId : refinedoil",
-   "nom": "Hugo Dumont",
-   "quantite": 152,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13840)",
-   "champs": {
-    "position": "-1844.12, 6519.09, 16.73",
-    "targetposition": "-1843.83, 6518.10, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "97",
-    "playerdiscord": "670750121880977425",
-    "playername": "BluntToad9317",
-    "playercharacter": "Hugo Dumont",
-    "playerid": "222789",
-    "itemid": "refinedoil"
    }
   }
  ]
