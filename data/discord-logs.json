@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T16:23:26.099943+00:00",
+ "maj": "2026-12-30T16:25:27.167494+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,51 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587868954779451413",
+   "t": "2026-12-30T16:24:19.998000+00:00",
+   "auteur": "Logs - Coffre",
+   "texte": "Coffre\ndépot de 68x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13848)\nposition : -1850.48, 6514.65, 16.73\ntargetPosition : -1850.63, 6515.15, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 134\nplayerDiscord : 1446850797768802459\nplayerName : ShyMoth3126\nplayerCharacter : Leo Petrova\nplayerId : 341386\nitemId : refinedoil",
+   "nom": "Leo Petrova",
+   "quantite": 68,
+   "montant": null,
+   "type": "coffre_depot",
+   "salon": "1245400913066066099",
+   "coffre": "entreprise (Oil RoxWood) (13848)",
+   "champs": {
+    "position": "-1850.48, 6514.65, 16.73",
+    "targetposition": "-1850.63, 6515.15, 15.75",
+    "jobid": "76",
+    "jobname": "Oil RoxWood",
+    "playernetid": "134",
+    "playerdiscord": "1446850797768802459",
+    "playername": "ShyMoth3126",
+    "playercharacter": "Leo Petrova",
+    "playerid": "341386",
+    "itemid": "refinedoil"
+   }
+  },
+  {
+   "id": "1587868941978439902",
+   "t": "2026-12-30T16:24:16.946000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbesperta\nplayerNetId : 425\nplayerDiscord : 1555992056470704230\nplayerName : LazyBat8048\nplayerCharacter : Yazuna Danger\nplayerId : 389688\nvehiclePlate : HR1235KA\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Yazuna Danger",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "425",
+    "playerdiscord": "1555992056470704230",
+    "playername": "LazyBat8048",
+    "playercharacter": "Yazuna Danger",
+    "playerid": "389688",
+    "vehicleplate": "HR1235KA",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587868456320114831",
    "t": "2026-12-30T16:22:21.156000+00:00",
@@ -94480,46 +94525,6 @@
     "playercharacter": "Maruis Caplant",
     "playerid": "385893",
     "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587195542725722187-3",
-   "t": "2026-12-28T19:48:26.053000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 160x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13840)\nposition : -1843.58, 6517.99, 16.73\ntargetPosition : -1843.83, 6518.10, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2203\nplayerDiscord : 221821522225004544\nplayerName : LoudBat8434\nplayerCharacter : Maruis Caplant\nplayerId : 385893\nitemId : refinedoil",
-   "nom": "Maruis Caplant",
-   "quantite": 160,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13840)",
-   "champs": {
-    "position": "-1843.58, 6517.99, 16.73",
-    "targetposition": "-1843.83, 6518.10, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "2203",
-    "playerdiscord": "221821522225004544",
-    "playername": "LoudBat8434",
-    "playercharacter": "Maruis Caplant",
-    "playerid": "385893",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587194795460264028",
-   "t": "2026-12-28T19:45:27.891000+00:00",
-   "auteur": "Logs - Vente run",
-   "texte": "Vente run\nVente de 660x Pétrole Raffiné pour 6600$ par Maruis Caplant. 3300$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
-   "nom": null,
-   "quantite": 660,
-   "montant": 6600,
-   "type": "vente",
-   "salon": "1245400913473179729",
-   "champs": {
-    "itemid": "refinedoil",
-    "jobid": "76",
-    "jobname": "Oil RoxWood"
    }
   }
  ]
