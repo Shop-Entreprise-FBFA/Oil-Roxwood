@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T03:55:34.146641+00:00",
+ "maj": "2026-12-30T03:57:34.733930+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587680456252461118",
+   "t": "2026-12-30T03:55:18.447000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 334x Pétrole Raffiné pour 3340$ par Madox Wallace. 1670$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 334,
+   "montant": 3340,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587672157364945118",
    "t": "2026-12-30T03:22:19.838000+00:00",
@@ -94559,30 +94575,6 @@
    "texte": "Coffre\na retiré 52x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13838)\nposition : -1842.66, 6520.79, 16.73\ntargetPosition : -1842.58, 6521.16, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 6286\nplayerDiscord : 707695913187016785\nplayerName : ShySpider2463\nplayerCharacter : Laurent Roquel\nplayerId : 282695\nitemId : oil",
    "nom": "Laurent Roquel",
    "quantite": 52,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13838)",
-   "champs": {
-    "position": "-1842.66, 6520.79, 16.73",
-    "targetposition": "-1842.58, 6521.16, 15.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "6286",
-    "playerdiscord": "707695913187016785",
-    "playername": "ShySpider2463",
-    "playercharacter": "Laurent Roquel",
-    "playerid": "282695",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587079834561937500",
-   "t": "2026-12-28T12:08:39.077000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 29x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13838)\nposition : -1842.66, 6520.79, 16.73\ntargetPosition : -1842.58, 6521.16, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 6286\nplayerDiscord : 707695913187016785\nplayerName : ShySpider2463\nplayerCharacter : Laurent Roquel\nplayerId : 282695\nitemId : oil",
-   "nom": "Laurent Roquel",
-   "quantite": 29,
    "montant": null,
    "type": "coffre_retrait",
    "salon": "1245400913066066099",
