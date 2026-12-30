@@ -1,9 +1,9 @@
 {
- "t": "2026-12-30T20:58:34+00:00",
+ "t": "2026-12-30T21:13:36+00:00",
  "en_ligne": true,
  "version_cfg": 3,
  "latence_ms": 105,
- "uptime_s": 28891,
+ "uptime_s": 29792,
  "serveur": "Oil Roxwood | FlashbackFA",
  "membres": 1684,
  "cogs": [
@@ -62,15 +62,28 @@
   "WebhooksActiviteCog",
   "WebhooksLogsSupplementairesCog"
  ],
- "cmds24h": 3,
+ "cmds24h": 6,
  "top_cmds": [
   [
    "info",
    3
+  ],
+  [
+   "nouvelle-commande",
+   3
   ]
  ],
- "erreurs24h": 0,
- "erreurs": [],
+ "erreurs24h": 2,
+ "erreurs": [
+  {
+   "t": 1798665021711,
+   "txt": "/nouvelle-commande : CommandInvokeError(\"Command 'nouvelle-commande' raised an exception: Forbidden: 403 Forbidden (error code: 50001): Missing Access\")"
+  },
+  {
+   "t": 1798665083599,
+   "txt": "/nouvelle-commande : CommandInvokeError(\"Command 'nouvelle-commande' raised an exception: Forbidden: 403 Forbidden (error code: 50001): Missing Access\")"
+  }
+ ],
  "commandes": [
   {
    "nom": "add",
@@ -2432,6 +2445,12 @@
    "nom": "🔵-bobby-rousseau",
    "cat": "╭─ 📁 DOSSIERS ・ RAFFINEURS ─╮",
    "type": "texte"
+  },
+  {
+   "id": "1587940349513568256",
+   "nom": "arthémis-counsel",
+   "cat": "╭─ 🏭 CLIENTS ・ ENTREPRISES 🏭─╮",
+   "type": "texte"
   }
  ],
  "categories": [
@@ -3113,6 +3132,11 @@
    "id": "1587770792895062117",
    "nom": "Station Service",
    "couleur": "#ff0000"
+  },
+  {
+   "id": "1587940078800605244",
+   "nom": "Arthémis counsel",
+   "couleur": "#71368a"
   }
  ],
  "avertissements": [],
