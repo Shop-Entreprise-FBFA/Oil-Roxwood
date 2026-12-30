@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T20:03:30.085968+00:00",
+ "maj": "2026-12-30T20:05:27.792338+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587924334054477910",
+   "t": "2026-12-30T20:04:23.446000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 643x Pétrole Raffiné pour 6430$ par Jack Berthier. 3215$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 643,
+   "montant": 6430,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587921539183943771",
    "t": "2026-12-30T19:53:17.097000+00:00",
@@ -95074,30 +95090,6 @@
     "playername": "DustyBat1471",
     "playercharacter": "Jack Berthier",
     "playerid": "276642",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587527958963163334-3",
-   "t": "2026-12-29T17:49:20.260000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 161x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13840)\nposition : -1843.41, 6518.14, 16.73\ntargetPosition : -1843.83, 6518.10, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 556\nplayerDiscord : 221821522225004544\nplayerName : LoudBat8434\nplayerCharacter : Maruis Caplant\nplayerId : 385893\nitemId : refinedoil",
-   "nom": "Maruis Caplant",
-   "quantite": 161,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13840)",
-   "champs": {
-    "position": "-1843.41, 6518.14, 16.73",
-    "targetposition": "-1843.83, 6518.10, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "556",
-    "playerdiscord": "221821522225004544",
-    "playername": "LoudBat8434",
-    "playercharacter": "Maruis Caplant",
-    "playerid": "385893",
     "itemid": "refinedoil"
    }
   }
