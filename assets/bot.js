@@ -43,7 +43,7 @@ const BOT_MODULES = [
 const BOT_JETONS = [['tous', 'Tous'], ['staff', 'Staff'], ['resprunner', 'Resp. Runner'], ['drh', 'DRH'], ['direction', 'Direction']];
 const BOT_VARS = ['{membre}', '{serveur}', '{nb_membres}', '{date}', '{nom}'];
 const BOT_JOURS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-const BOT_HIDE = ['actions', 'retours', 'historique'];
+const BOT_HIDE = ['actions', 'retours', 'historique', 'points'];   // points : géré par assets/points.js
 
 let BOT_TAB = 'apercu', BOT_D = null, BOT_ST = null, BOT_STATS = null, BOT_MSG = null, BOT_MSG_LIGNES = null, BOT_MSG_ERR = '';
 let BOT_MSG_TAB = 'imp', BOT_MSG_Q = '', BOT_STAT_P = 'sem', BOT_CMD_Q = '', BOT_CHARGE = 0, BOT_NOUV = null;
@@ -132,6 +132,7 @@ function botEnregistrer() {
   if (!ch.length) return toast('Rien à enregistrer');
   const nv = bClone(BOT_D), cu = currentUser(), qui = (cu && cu.user) || sessionStorage.getItem('orx_user') || '';
   nv.actions = avant.actions || []; nv.retours = avant.retours || [];
+  if (avant.points) nv.points = avant.points;
   nv.v = (avant.v || 0) + 1; nv.maj = Date.now(); nv.par = qui;
   const hist = (avant.historique || []).slice(-11);
   hist.push({ v: nv.v, t: nv.maj, par: qui, n: ch.length, ch: ch.slice(0, 6), snap: bStrip(BOT_D) });

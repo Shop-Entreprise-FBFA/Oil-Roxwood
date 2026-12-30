@@ -34,7 +34,7 @@ window.ROXWOOD_CFG = {
 <link rel="stylesheet" href="assets/roxwood-app.css?v=C-119">
 <link rel="stylesheet" href="assets/roxwood-refonte.css?v=R-21">
 <link rel="stylesheet" href="assets/roxwood-portail.css?v=1">
-<link rel="stylesheet" href="assets/roxwood-vues.css?v=3">
+<link rel="stylesheet" href="assets/roxwood-vues.css?v=5">
 <link rel="stylesheet" href="assets/dev.css?v=4">
 </head>
 <body>
@@ -43,7 +43,9 @@ window.ROXWOOD_CFG = {
 <script src="assets/evenements.js?v=5"></script>
 <script src="assets/stocks.js?v=1"></script>
 <script src="assets/contrats.js?v=4"></script>
-<script src="assets/bot.js?v=1"></script>
+<script src="assets/bot.js?v=2"></script>
+<script src="assets/points.js?v=1"></script>
+<script src="assets/navigation.js?v=1"></script>
 <div id="noelNeige" aria-hidden="true"></div>
 <div id="noelGuirlande" aria-hidden="true"></div>
 
@@ -163,6 +165,7 @@ window.ROXWOOD_CFG = {
     <button class="nav-item" data-view="dlogs">📡 <span class="txt">Logs en direct</span></button>
     <button class="nav-item" data-view="journal">📜 <span class="txt">Journal</span></button>
     <button class="nav-item" data-view="bot">🤖 <span class="txt">Gestion du bot</span></button>
+    <button class="nav-item" data-view="points">⭐ <span class="txt">Points</span></button>
     <button class="nav-item" data-view="maj">🆕 <span class="txt">Mises à jour</span></button>
     </div>
     <div class="spacer"></div>
@@ -1000,7 +1003,7 @@ const PERMS={
              'overview','felig','historique',
              'quotashist',
              'profil','moi','agenda','affiches',
-             'dlogs','journal','params','maj','bot'],
+             'dlogs','journal','params','maj','bot','points'],
 
   // RH : les personnes et ce qu'on leur doit. Ni compta, ni facturation.
   //      La semaine reste ouverte : c'est là qu'ils lisent les salaires à payer.
@@ -1062,6 +1065,13 @@ function migrerPermsCtr(){      // « Contrats entreprises » : ouvert aux rôle
   S._ctrFix1=true;
   const c=S.settings&&S.settings.permsCustom;
   if(c) Object.keys(c).forEach(r=>{ if(Array.isArray(c[r])&&c[r].includes('prodder')&&['direction','assistdir','respcom','commercial'].includes(r)&&!c[r].includes('contrats')) c[r].push('contrats'); });
+  return true;
+}
+function migrerPermsPoints(){      // « Points » : Direction seulement
+  if(S._ptFix1) return false;
+  S._ptFix1=true;
+  const c=S.settings&&S.settings.permsCustom;
+  if(c&&Array.isArray(c.direction)&&!c.direction.includes('points')) c.direction.push('points');
   return true;
 }
 function migrerPermsBot(){      // « Gestion du bot » : Direction seulement
@@ -1289,7 +1299,7 @@ function actKey(e){
 function applyPerms(){
   const al=allowedViews();
   /* Menu du haut : un bouton non autorisé disparaît, comme avant dans la barre latérale. */
-  document.querySelectorAll('#navTop .nav-item[data-view]').forEach(b=>{ b.style.display=(al.includes(b.dataset.view)||(b.dataset.view==='params'&&['dlogs','journal','maj','bot'].some(x=>al.includes(x))))?'':'none'; });
+  document.querySelectorAll('#navTop .nav-item[data-view]').forEach(b=>{ b.style.display=(al.includes(b.dataset.view)||(b.dataset.view==='params'&&['dlogs','journal','maj','bot','points'].some(x=>al.includes(x))))?'':'none'; });
   /* Menu « Plus » : mêmes règles qu'avant — un titre de section sans aucun onglet autorisé est masqué.
      Plus de sections repliables : le menu est déjà un tiroir qu'on ouvre et referme. */
   document.querySelectorAll('#navMore .nav-sec').forEach(h=>{
@@ -1428,7 +1438,7 @@ function logout(){
 }
 
 /* ---- Canari de version : prévient les onglets restés sur une vieille version ---- */
-const APP_VERSION='C-163';
+const APP_VERSION='C-164';
 /* Le bandeau ne doit dire qu'une chose : « une version plus récente existe ».
    Il comparait deux chaînes avec !==, donc il s'allumait aussi dans l'autre
    sens — quand la page ouverte était PLUS récente que version.json, ce qui
@@ -1868,7 +1878,7 @@ function show(v){
   appliquerGrades();   // une synchro a pu changer les barèmes depuis le dernier rendu
   if(purgeSupprimees()&&!isMembre()){ save(); sbQueue(); }   // rubriques supprimées : leurs données ne reviennent pas
   if(migrerPerms()&&!isMembre()){ save(); sbQueue(); }
-  if((migrerPermsSanc()|migrerPermsEvt()|migrerPermsStk()|migrerPermsCtr()|migrerPermsBot())&&!isMembre()){ save(); sbQueue(); }       // listes de permissions citant d'anciennes rubriques
+  if((migrerPermsSanc()|migrerPermsEvt()|migrerPermsStk()|migrerPermsCtr()|migrerPermsBot()|migrerPermsPoints())&&!isMembre()){ save(); sbQueue(); }       // listes de permissions citant d'anciennes rubriques
   if(migrerAffiches()&&!isMembre()){ save(); sbQueue(); }    // rubrique Affiches ajoutée après coup
   if(migrerAccueil()&&!isMembre()){ save(); sbQueue(); }     // page Accueil + hubs de pôle, idem
   if(!isMembre()){                                           // sanctions données avec /avertissement sur Discord
@@ -1888,11 +1898,11 @@ function show(v){
   const repere=memeVue?repereEcran():null;
   REDESSIN=memeVue; majFini();
   VIEW=v;
-  const sysV=['dlogs','journal','maj'].includes(v);
+  const sysV=['dlogs','journal','maj','points'].includes(v);
   document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v||((sysV||v==='bot')&&!!b.closest('#navTop')&&b.dataset.view==='params')));
   if(v!=='params') delete $('#main').dataset.ptab;
   destroyCharts();
-  ({accueil,rh,commercial,comptable,overview,effectif,semaine,historique,cloture,ftablette,felig,fventes,frh,integration,fcompta,factures,relances,bilan,prodder,quotascom,frecues,moi,profil,quotashist,agenda,affiches,maj,dlogs,journal,params,avertissements,evenements,stocks,contrats,bot})[v]();
+  ({accueil,rh,commercial,comptable,overview,effectif,semaine,historique,cloture,ftablette,felig,fventes,frh,integration,fcompta,factures,relances,bilan,prodder,quotascom,frecues,moi,profil,quotashist,agenda,affiches,maj,dlogs,journal,params,avertissements,evenements,stocks,contrats,bot,points})[v]();
   if(sysV) $('#main').insertAdjacentHTML('afterbegin',paramsTabsHTML(v));
   try{ applyRO(); }catch(e){}
   restaureEcran(repere);
@@ -5745,6 +5755,13 @@ function ferDel(id){
 
 /* ================== MISES À JOUR (changelog) ================== */
 const CHANGELOG=[
+ {v:'C-164',d:'30/12/2026',t:'Points : règles, niveaux, boutique et objectifs',items:[
+  ['⭐','Nouvelle rubrique « Points » (Direction)','Dans Paramètres, à côté de Gestion du bot. Vous écrivez les règles de gain (quelle activité rapporte combien, pour quels grades, quels jours, avec quels plafonds), les niveaux, la boutique et les objectifs. Le bot attribue les points tout seul, annonce les niveaux et les objectifs, et les employés consultent leurs points, la boutique et leur classement dans leurs stats sur Discord.'],
+  ['🎁','Donner ou retirer des points','À une ou plusieurs personnes, ou à tout un grade, avec un motif ; journal complet des mouvements et export en tableur.'],
+  ['📦','Achats de la boutique','Validation, remise ou refus (avec remboursement) depuis le site.'],
+  ['🧭','Fil d’Ariane, favoris et état de la synchro','Une barre sous l’en-tête montre où vous êtes (Accueil › Section › Page), une étoile ajoute la page aux favoris, et l’état de la synchro est écrit en clair. Ctrl K montre d’abord vos favoris puis vos pages récentes. Une pastille « Nouveautés » apparaît quand une version n’a pas été lue.'],
+  ['✨','Finitions','Anneau de focus visible au clavier, boutons désactivés plus lisibles, états vides illustrés.'],
+ ]},
  {v:'C-163',d:'14/12/2026',t:'Déclaration : salaire au 1/4 h',items:[
   ['🕒','Colonne « Salaire au 1/4 h »','Ajoutée dans le détail par employé de Déclaration, entre Ventes et CA total ; elle affiche 0 $ pour tout le monde, aussi dans « Copier tout ».'],
  ]},
@@ -9375,7 +9392,7 @@ function enteteRepliable(cle,titre,extra){
    Journal et Mises à jour sont des pages à part, rattachées à la même barre d'onglets. */
 let PARAM_TAB='eco', PARAM_HUB=true, PARAM_KEEP=false;   // PARAM_HUB : on montre les tuiles ; PARAM_KEEP : navigation interne à Paramètres, on ne revient pas aux tuiles
 const PARAM_ONGLETS=[['eco','💼 Économie'],['apparence','🖼️ Apparence'],['acces','🔐 Accès & permissions'],['grades','📐 Grades & barèmes'],['donnees','💾 Données & Discord']];
-const PARAM_SYS=[['dlogs','📡 Logs en direct'],['journal','📜 Journal'],['bot','🤖 Gestion du bot'],['maj','🆕 Mises à jour']];
+const PARAM_SYS=[['dlogs','📡 Logs en direct'],['journal','📜 Journal'],['bot','🤖 Gestion du bot'],['points','⭐ Points'],['maj','🆕 Mises à jour']];
 function paramsTabsHTML(actif){
   const al=allowedViews(), reglages=al.includes('params');
   const neuf=localStorage.getItem('orx_seenver')!==APP_VERSION;
@@ -9398,7 +9415,7 @@ function paramsHub(){
            ['donnees','💾','Données & Discord','Sauvegardes, webhooks, jeton d’écriture']];
   if(al.includes('params')) R.forEach(([k,e,t,sub])=>cartes.push({emoji:e,titre:t,sub,view:'params',cle:'p_'+k,go:`paramGo('${k}')`,couleur:col}));
   const S2={dlogs:['📡','Logs en direct','Ce qui se passe sur Discord, en direct'],journal:['📜','Journal','Historique des modifications du dashboard'],
-            bot:['🤖','Gestion du bot','État, droits des commandes, messages, modération'],maj:['🆕','Mises à jour','Nouveautés de chaque version']};
+            bot:['🤖','Gestion du bot','État, droits des commandes, messages, modération'],points:['⭐','Points','Règles de gain, niveaux, boutique, objectifs'],maj:['🆕','Mises à jour','Nouveautés de chaque version']};
   PARAM_SYS.forEach(([v])=>{ if(al.includes(v)&&S2[v]) cartes.push({emoji:S2[v][0],titre:S2[v][1],sub:S2[v][2],view:v,couleur:col}); });
   $('#main').innerHTML=heroHTML('params','Paramètres','Configuration et administration')+cartesHTML(cartes);
 }
