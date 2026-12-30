@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-30T20:41:25.658620+00:00",
+ "maj": "2026-12-30T20:43:27.489435+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587933652363251846",
+   "t": "2026-12-30T20:41:25.104000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 641x Pétrole Raffiné pour 6410$ par Jack Berthier. 3205$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 641,
+   "montant": 6410,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587933140351979593",
    "t": "2026-12-30T20:39:23.031000+00:00",
@@ -95060,30 +95076,6 @@
    "texte": "Coffre\na retiré 132x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1845.02, 6514.38, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1516\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
    "nom": "Fabrice Dumont",
    "quantite": 132,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13837)",
-   "champs": {
-    "position": "-1845.02, 6514.38, 16.73",
-    "targetposition": "-1845.91, 6514.70, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "1516",
-    "playerdiscord": "586994127158116393",
-    "playername": "BoldCrab7923",
-    "playercharacter": "Fabrice Dumont",
-    "playerid": "336755",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587531725473587327-2",
-   "t": "2026-12-29T18:04:18.266000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 102x Pétrole Raffiné du coffre de l'entreprise (Oil RoxWood) (13837)\nposition : -1845.02, 6514.38, 16.73\ntargetPosition : -1845.91, 6514.70, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 1516\nplayerDiscord : 586994127158116393\nplayerName : BoldCrab7923\nplayerCharacter : Fabrice Dumont\nplayerId : 336755\nitemId : refinedoil",
-   "nom": "Fabrice Dumont",
-   "quantite": 102,
    "montant": null,
    "type": "coffre_retrait",
    "salon": "1245400913066066099",
