@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31T00:21:26.707770+00:00",
+ "maj": "2026-12-31T00:23:24.804277+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,27 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1587988983348994161",
+   "t": "2026-12-31T00:21:17.039000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 4600\nplayerDiscord : 280089186558803968\nplayerName : BoldOtter3478\nplayerCharacter : Raby Zkd\nplayerId : 135183\nvehiclePlate : GD7230WT\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Raby Zkd",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "4600",
+    "playerdiscord": "280089186558803968",
+    "playername": "BoldOtter3478",
+    "playercharacter": "Raby Zkd",
+    "playerid": "135183",
+    "vehicleplate": "GD7230WT",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1587988499749933109-0",
    "t": "2026-12-31T00:19:21.740000+00:00",
@@ -95097,30 +95118,6 @@
    "quantite": 145,
    "montant": null,
    "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13849)",
-   "champs": {
-    "position": "-1844.64, 6516.70, 16.73",
-    "targetposition": "-1844.79, 6516.31, 15.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "2488",
-    "playerdiscord": "377179662172028930",
-    "playername": "QuietAnt0438",
-    "playercharacter": "Jeff Beaumont",
-    "playerid": "382764",
-    "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587574511601983728-2",
-   "t": "2026-12-29T20:54:19.274000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 145x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13849)\nposition : -1844.64, 6516.70, 16.73\ntargetPosition : -1844.79, 6516.31, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2488\nplayerDiscord : 377179662172028930\nplayerName : QuietAnt0438\nplayerCharacter : Jeff Beaumont\nplayerId : 382764\nitemId : refinedoil",
-   "nom": "Jeff Beaumont",
-   "quantite": 145,
-   "montant": null,
-   "type": "coffre_depot",
    "salon": "1245400913066066099",
    "coffre": "entreprise (Oil RoxWood) (13849)",
    "champs": {
