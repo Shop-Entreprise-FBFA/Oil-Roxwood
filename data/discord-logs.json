@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-31T23:51:25.321930+00:00",
+ "maj": "2026-12-31T23:53:27.184504+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -17,6 +17,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588343881177501868",
+   "t": "2026-12-31T23:51:31.275000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 410x Pétrole Raffiné pour 4100$ par Lenn Kofi. 2050$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 410,
+   "montant": 4100,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588343621365792975-0",
    "t": "2026-12-31T23:50:29.331000+00:00",
@@ -94530,30 +94546,6 @@
    "texte": "Coffre\ndépot de 2x Pétrole Brut dans le coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.25, 6815.53, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 4354\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nitemId : oil",
    "nom": "Carter Collins",
    "quantite": 2,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3085.25, 6815.53, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "4354",
-    "playerdiscord": "1062350711695888444",
-    "playername": "BluntFish7744",
-    "playercharacter": "Carter Collins",
-    "playerid": "186233",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587634883155599463-6",
-   "t": "2026-12-30T00:54:12.974000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 5x Pétrole Brut dans le coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3085.25, 6815.53, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 4354\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nitemId : oil",
-   "nom": "Carter Collins",
-   "quantite": 5,
    "montant": null,
    "type": "coffre_depot",
    "salon": "1245400913066066099",
