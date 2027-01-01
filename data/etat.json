@@ -11315,7 +11315,7 @@
     "idU": "135183",
     "arrivee": "2026-12-31",
     "discord": "280089186558803968",
-    "avert": "1",
+    "avert": "2",
     "contrat": true,
     "recrut": "Aiden Zéphyr",
     "dernierService": "",
@@ -70009,6 +70009,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798829586412,
+    "nom": "Raby ZKD",
+    "discord": "280089186558803968",
+    "cat": "cond",
+    "st": "A2c",
+    "issue": "",
+    "date": "2027-01-01",
+    "motif": "Conduite Camion sans permis C",
+    "par": "Marco Bellini",
+    "conv": "a_planifier",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1798829545297,
     "nom": "Raby ZKD",
     "discord": "280089186558803968",
@@ -74449,6 +74464,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798829585833,
+    "u": "Marco Bellini",
+    "a": "Avert. 2 + convocation · Conduite inappropriée — « Conduite Camion sans permis C »",
+    "nom": "Raby ZKD",
+    "cat": "cond",
+    "st": "A2c",
+    "act": "ajout",
+    "sid": 1798829586412
+   },
    {
     "t": 1798829544454,
     "u": "Marco Bellini",
@@ -84595,18 +84620,18 @@
    "sem": 51
   }
  },
- "_cid": "95g39hb9ge",
- "_maj": 1798829578796,
- "_rev": "wcbfc91x55i-mydcor55",
+ "_cid": "4fwjnj9omib",
+ "_maj": 1798829590971,
+ "_rev": "0f0ur9a8kngk-mydcowgg",
  "_majSec": {
   "fer": 1798725025457,
   "fact": 1798824629411,
   "users": 1798499764726,
   "weeks": 1798470681093,
-  "sheets": 1798829549574,
+  "sheets": 1798829590953,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
-  "journal": 1798829549574,
+  "journal": 1798829590953,
   "pending": 1798470681093,
   "prodDer": 1798666446244,
   "runners": 1798794113827,
@@ -84620,7 +84645,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798829578796,
+  "_tables": 1798829590971,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -84633,7 +84658,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1798808387166,
-  "sanctions": 1798829549574,
+  "sanctions": 1798829590953,
   "_sancFix1": 1798470681093,
   "historique": 1798794113827,
   "_evtFix1": 1798470681093,
@@ -84651,6 +84676,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798829585833,
+   "u": "Marco Bellini",
+   "a": "Sanction : Raby ZKD — Avert. 2 + convocation (Conduite inappropriée)"
+  },
   {
    "t": 1798829544454,
    "u": "Marco Bellini",
@@ -86145,11 +86175,6 @@
    "t": 1796600958962,
    "u": "Diego Herrera",
    "a": "Sanction : Idris Nananao — Licenciement (Quota non fait)"
-  },
-  {
-   "t": 1796600958888,
-   "u": "Diego Herrera",
-   "a": "Sanction : Idhir Ramaoui — Licenciement (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -88427,7 +88452,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2027-01-01T18:53:00.137Z",
+  "maj": "2027-01-01T18:53:07.024Z",
   "semaine": 53,
   "totalBarils": 152228,
   "ca": 761140,
@@ -100275,6 +100300,22 @@
     "id": 1798829545395,
     "statut": "fait",
     "rapport": "Avert. 1 annoncé dans le ticket de rabyzkd."
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "280089186558803968",
+     "nom": "Raby ZKD",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "A2c",
+     "etape": "Avert. 2 + convocation",
+     "rappel": false,
+     "motif": "Conduite Camion sans permis C",
+     "par": "Marco Bellini",
+     "convocation": "à planifier"
+    },
+    "id": 1798829586624
    }
   ],
   "oilroxwood_coffres": [
@@ -107075,11 +107116,6 @@
  "_evtFix1": true,
  "_stkFix1": true,
  "_botFix1": true,
- "evtFermes": {
-  "g:1": 1796335643856,
-  "g:2": 1796335647072,
-  "g:4": 1796336061191
- },
  "_ctrFix1": true,
  "contratsEnt": {
   "base": {
@@ -107248,6 +107284,11 @@
    }
   ],
   "fact": {}
+ },
+ "evtFermes": {
+  "g:1": 1796335643856,
+  "g:2": 1796335647072,
+  "g:4": 1796336061191
  },
  "dev": {
   "cfg": {
