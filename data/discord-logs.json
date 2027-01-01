@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T13:37:29.312830+00:00",
+ "maj": "2027-01-01T13:39:33.075165+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,27 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588551728637288581",
+   "t": "2027-01-01T13:37:25.971000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 4605\nplayerDiscord : 1021802777170677830\nplayerName : Sora Fray/Shadow\nplayerCharacter : Lune Kuutar\nplayerId : 385198\nvehiclePlate : FE3726MZ\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Lune Kuutar",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "4605",
+    "playerdiscord": "1021802777170677830",
+    "playername": "Sora Fray/Shadow",
+    "playercharacter": "Lune Kuutar",
+    "playerid": "385198",
+    "vehicleplate": "FE3726MZ",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588551492024012972",
    "t": "2027-01-01T13:36:29.558000+00:00",
@@ -94381,30 +94402,6 @@
    "texte": "Coffre\na retiré 68x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3090.84, 6814.67, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 5854\nplayerDiscord : 707695913187016785\nplayerName : ShySpider2463\nplayerCharacter : Laurent Roquel\nplayerId : 282695\nitemId : oil",
    "nom": "Laurent Roquel",
    "quantite": 68,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13847)",
-   "champs": {
-    "position": "-3090.84, 6814.67, 44.73",
-    "targetposition": "-3089.68, 6814.50, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "5854",
-    "playerdiscord": "707695913187016785",
-    "playername": "ShySpider2463",
-    "playercharacter": "Laurent Roquel",
-    "playerid": "282695",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587775826269704269-2",
-   "t": "2026-12-30T10:14:16.431000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 28x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3090.84, 6814.67, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 5854\nplayerDiscord : 707695913187016785\nplayerName : ShySpider2463\nplayerCharacter : Laurent Roquel\nplayerId : 282695\nitemId : oil",
-   "nom": "Laurent Roquel",
-   "quantite": 28,
    "montant": null,
    "type": "coffre_retrait",
    "salon": "1245400913066066099",
