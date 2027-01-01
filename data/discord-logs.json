@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T18:23:28.138231+00:00",
+ "maj": "2027-01-01T18:25:29.103621+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,38 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588624124144783475",
+   "t": "2027-01-01T18:25:06.405000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 5x Pétrole Raffiné pour 50$ par Spike Roosvelt. 25$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 5,
+   "montant": 50,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
+  {
+   "id": "1588623865385328792",
+   "t": "2027-01-01T18:24:04.712000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 341x Pétrole Raffiné pour 3410$ par Nora Kennedy. 1705$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 341,
+   "montant": 3410,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588623595561558103-0",
    "t": "2027-01-01T18:23:00.381000+00:00",
@@ -94499,54 +94531,6 @@
     "playercharacter": "Yazuna Danger",
     "playerid": "389688",
     "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587873487736021064-1",
-   "t": "2026-12-30T16:42:20.739000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 74x Pétrole Brut dans le coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3089.80, 6814.52, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 775\nplayerDiscord : 1053366471574687844\nplayerName : SlowMouse3303\nplayerCharacter : Emma Collins-rodriguez\nplayerId : 227799\nitemId : oil",
-   "nom": "Emma Collins-rodriguez",
-   "quantite": 74,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13847)",
-   "champs": {
-    "position": "-3089.80, 6814.52, 44.73",
-    "targetposition": "-3089.68, 6814.50, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "775",
-    "playerdiscord": "1053366471574687844",
-    "playername": "SlowMouse3303",
-    "playercharacter": "Emma Collins-rodriguez",
-    "playerid": "227799",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587873235804881089-0",
-   "t": "2026-12-30T16:41:20.674000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 80x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13846)\nposition : -3084.13, 6815.45, 44.73\ntargetPosition : -3084.39, 6815.87, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 24\nplayerDiscord : 221821522225004544\nplayerName : LoudBat8434\nplayerCharacter : Maruis Caplant\nplayerId : 385893\nitemId : oil",
-   "nom": "Maruis Caplant",
-   "quantite": 80,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13846)",
-   "champs": {
-    "position": "-3084.13, 6815.45, 44.73",
-    "targetposition": "-3084.39, 6815.87, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "24",
-    "playerdiscord": "221821522225004544",
-    "playername": "LoudBat8434",
-    "playercharacter": "Maruis Caplant",
-    "playerid": "385893",
-    "itemid": "oil"
    }
   }
  ]
