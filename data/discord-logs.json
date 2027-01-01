@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T22:43:32.479940+00:00",
+ "maj": "2027-01-01T22:45:38.747130+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,27 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588689276504121489",
+   "t": "2027-01-01T22:43:59.938000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 1601\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nvehiclePlate : DO6888RF\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Carter Collins",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "1601",
+    "playerdiscord": "1062350711695888444",
+    "playername": "BluntFish7744",
+    "playercharacter": "Carter Collins",
+    "playerid": "186233",
+    "vehicleplate": "DO6888RF",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588689025248534642",
    "t": "2027-01-01T22:43:00.034000+00:00",
@@ -94428,30 +94449,6 @@
     "itemid": "refinedoil",
     "jobid": "76",
     "jobname": "Oil RoxWood"
-   }
-  },
-  {
-   "id": "1587946470697607312-0",
-   "t": "2026-12-30T21:32:21.233000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 141x Pétrole Raffiné dans le coffre de l'entreprise (Oil RoxWood) (13840)\nposition : -1844.78, 6518.65, 16.73\ntargetPosition : -1843.83, 6518.10, 15.74\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2599\nplayerDiscord : 198789252329373706\nplayerName : DustyBat1471\nplayerCharacter : Jack Berthier\nplayerId : 276642\nitemId : refinedoil",
-   "nom": "Jack Berthier",
-   "quantite": 141,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13840)",
-   "champs": {
-    "position": "-1844.78, 6518.65, 16.73",
-    "targetposition": "-1843.83, 6518.10, 15.74",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "2599",
-    "playerdiscord": "198789252329373706",
-    "playername": "DustyBat1471",
-    "playercharacter": "Jack Berthier",
-    "playerid": "276642",
-    "itemid": "refinedoil"
    }
   }
  ]
