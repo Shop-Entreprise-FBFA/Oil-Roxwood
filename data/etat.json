@@ -11315,7 +11315,7 @@
     "idU": "135183",
     "arrivee": "2026-12-31",
     "discord": "280089186558803968",
-    "avert": "",
+    "avert": "1",
     "contrat": true,
     "recrut": "Aiden Zéphyr",
     "dernierService": "",
@@ -70009,6 +70009,21 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798829545297,
+    "nom": "Raby ZKD",
+    "discord": "280089186558803968",
+    "cat": "cond",
+    "st": "A1",
+    "issue": "",
+    "date": "2027-01-01",
+    "motif": "Abandon de vehicule",
+    "par": "Marco Bellini",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null
+   },
+   {
     "id": 1798811355987,
     "srcId": "1798811153226",
     "nom": "Yazuna Danger",
@@ -74434,6 +74449,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798829544454,
+    "u": "Marco Bellini",
+    "a": "Avert. 1 · Conduite inappropriée — « Abandon de vehicule »",
+    "nom": "Raby ZKD",
+    "cat": "cond",
+    "st": "A1",
+    "act": "ajout",
+    "sid": 1798829545297
+   },
    {
     "t": 1798811355285,
     "u": "⚫ Tyler Collins (Discord)",
@@ -84571,17 +84596,17 @@
   }
  },
  "_cid": "4fwjnj9omib",
- "_maj": 1798829510452,
- "_rev": "rz6glnwpw7f-mydcn8dc",
+ "_maj": 1798829549591,
+ "_rev": "hnrppw6jct8-mydco0t5",
  "_majSec": {
   "fer": 1798725025457,
   "fact": 1798824629411,
   "users": 1798499764726,
   "weeks": 1798470681093,
-  "sheets": 1798829312064,
+  "sheets": 1798829549574,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
-  "journal": 1798829312064,
+  "journal": 1798829549574,
   "pending": 1798470681093,
   "prodDer": 1798666446244,
   "runners": 1798794113827,
@@ -84595,7 +84620,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798829510452,
+  "_tables": 1798829549591,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -84608,7 +84633,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1798808387166,
-  "sanctions": 1798808369275,
+  "sanctions": 1798829549574,
   "_sancFix1": 1798470681093,
   "historique": 1798794113827,
   "_evtFix1": 1798470681093,
@@ -84626,6 +84651,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798829544454,
+   "u": "Marco Bellini",
+   "a": "Sanction : Raby ZKD — Avert. 1 (Conduite inappropriée)"
+  },
   {
    "t": 1798829314314,
    "u": "Diego Herrera",
@@ -86120,11 +86150,6 @@
    "t": 1796600958888,
    "u": "Diego Herrera",
    "a": "Sanction : Idhir Ramaoui — Licenciement (Quota non fait)"
-  },
-  {
-   "t": 1796600958810,
-   "u": "Diego Herrera",
-   "a": "Sanction : Hervé JeanBenoit — Licenciement (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -88402,7 +88427,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2027-01-01T18:51:49.152Z",
+  "maj": "2027-01-01T18:52:26.009Z",
   "semaine": 53,
   "totalBarils": 152228,
   "ca": 761140,
@@ -100232,6 +100257,22 @@
     "id": 1798824600224,
     "statut": "fait",
     "rapport": "Facture n°253279 postee dans le salon 1332478013174190100."
+   },
+   {
+    "type": "sanction",
+    "payload": {
+     "discord": "280089186558803968",
+     "nom": "Raby ZKD",
+     "cat": "cond",
+     "catNom": "Conduite inappropriée",
+     "st": "A1",
+     "etape": "Avert. 1",
+     "rappel": false,
+     "motif": "Abandon de vehicule",
+     "par": "Marco Bellini",
+     "convocation": ""
+    },
+    "id": 1798829545395
    }
   ],
   "oilroxwood_coffres": [
