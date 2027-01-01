@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T12:25:34.155556+00:00",
+ "maj": "2027-01-01T12:27:32.943700+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,27 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588533861099241643",
+   "t": "2027-01-01T12:26:26.018000+00:00",
+   "auteur": "Logs- Spawn un véhicule",
+   "texte": "Spawn véhicule\nSpawn d'un véhicule appartenant à l'entreprise: gbvoyagerb\nplayerNetId : 4577\nplayerDiscord : 198789252329373706\nplayerName : DustyBat1471\nplayerCharacter : Jack Berthier\nplayerId : 276642\nvehiclePlate : CT2926BI\njobId : 76\njobName : Oil RoxWood",
+   "nom": "Jack Berthier",
+   "quantite": null,
+   "montant": null,
+   "type": "vehicule_spawn",
+   "salon": "1245400913473179732",
+   "champs": {
+    "playernetid": "4577",
+    "playerdiscord": "198789252329373706",
+    "playername": "DustyBat1471",
+    "playercharacter": "Jack Berthier",
+    "playerid": "276642",
+    "vehicleplate": "CT2926BI",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588533107139674263",
    "t": "2027-01-01T12:23:26.260000+00:00",
@@ -94432,30 +94453,6 @@
    "quantite": 1,
    "montant": null,
    "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13847)",
-   "champs": {
-    "position": "-3089.83, 6813.97, 44.73",
-    "targetposition": "-3089.68, 6814.50, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "5620",
-    "playerdiscord": "833353032388837406",
-    "playername": "JumpyTurtle1150",
-    "playercharacter": "Aiden Zéphyr",
-    "playerid": "82429",
-    "itemid": "tenue"
-   }
-  },
-  {
-   "id": "1587754182729801756-4",
-   "t": "2026-12-30T08:48:16.209000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 1x Tenue dans le coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3089.83, 6813.97, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 5620\nplayerDiscord : 833353032388837406\nplayerName : JumpyTurtle1150\nplayerCharacter : Aiden Zéphyr\nplayerId : 82429\nitemId : tenue",
-   "nom": "Aiden Zéphyr",
-   "quantite": 1,
-   "montant": null,
-   "type": "coffre_depot",
    "salon": "1245400913066066099",
    "coffre": "entreprise (Oil RoxWood) (13847)",
    "champs": {
