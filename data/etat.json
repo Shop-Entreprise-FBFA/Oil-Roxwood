@@ -69950,6 +69950,23 @@
  "sanctions": {
   "liste": [
    {
+    "id": 1798811355987,
+    "srcId": "1798811153226",
+    "nom": "Yazuna Danger",
+    "discord": "1555992056470704230",
+    "cat": "cond",
+    "st": "R",
+    "issue": "",
+    "date": "2027-01-01",
+    "motif": "véhicule abandonné",
+    "par": "⚫ Tyler Collins (Discord)",
+    "conv": "",
+    "convDate": "",
+    "retiree": null,
+    "exam": null,
+    "auto": true
+   },
+   {
     "id": 1798714709328,
     "srcId": "1798713367021",
     "nom": "Raby ZKD",
@@ -74358,6 +74375,16 @@
    }
   ],
   "log": [
+   {
+    "t": 1798811355285,
+    "u": "⚫ Tyler Collins (Discord)",
+    "a": "Rappel oral · Conduite inappropriée — « véhicule abandonné » (donnée sur Discord)",
+    "nom": "Yazuna Danger",
+    "cat": "cond",
+    "st": "R",
+    "act": "ajout",
+    "sid": 1798811355987
+   },
    {
     "t": 1798714708959,
     "u": "⚫ Tyler Collins (Discord)",
@@ -84486,7 +84513,7 @@
  },
  "_cid": "pyg3ed6waer",
  "_maj": 1798811240801,
- "_rev": "bcvp8j1tifj-myd1tzsf",
+ "_rev": "337s6078y2c-myd1u84g",
  "_majSec": {
   "fer": 1798725025457,
   "fact": 1798579714254,
@@ -84495,7 +84522,7 @@
   "sheets": 1798808362764,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
-  "journal": 1798794163808,
+  "journal": 1798808369275,
   "pending": 1798470681093,
   "prodDer": 1798666446244,
   "runners": 1798794113827,
@@ -84509,7 +84536,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798808361001,
+  "_tables": 1798808369275,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -84522,7 +84549,7 @@
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
   "_signeVus": 1798759901851,
-  "sanctions": 1798714709360,
+  "sanctions": 1798808369275,
   "_sancFix1": 1798470681093,
   "historique": 1798794113827,
   "_evtFix1": 1798470681093,
@@ -84540,6 +84567,11 @@
  "_qcFix1": true,
  "_wkFix1": true,
  "journal": [
+  {
+   "t": 1798811355285,
+   "u": "Tyler Collins",
+   "a": "Sanctions Discord reprises : Yazuna Danger"
+  },
   {
    "t": 1798794165217,
    "u": "Diego Herrera",
@@ -86034,11 +86066,6 @@
    "t": 1796600958499,
    "u": "Diego Herrera",
    "a": "Sanction : Draness Louhany — Avert. 2 (Quota non fait)"
-  },
-  {
-   "t": 1796600958426,
-   "u": "Diego Herrera",
-   "a": "Sanction : Doze Yassine — Avert. 1 (Quota non fait)"
   }
  ],
  "prodDer": {
@@ -88306,7 +88333,7 @@
   }
  ],
  "_statsPub": {
-  "maj": "2027-01-01T13:49:08.847Z",
+  "maj": "2027-01-01T13:49:19.648Z",
   "semaine": 53,
   "totalBarils": 152228,
   "ca": 761140,
