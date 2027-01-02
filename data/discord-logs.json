@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-02T02:17:27.151534+00:00",
+ "maj": "2027-01-02T02:19:26.058654+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588743142696550512",
+   "t": "2027-01-02T02:18:02.639000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 318x Pétrole Raffiné pour 3180$ par Dylan Cooper. 1590$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 318,
+   "montant": 3180,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588737104857399347",
    "t": "2027-01-02T01:54:03.106000+00:00",
@@ -94382,30 +94398,6 @@
     "playername": "BluntFish7744",
     "playercharacter": "Carter Collins",
     "playerid": "186233",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587957303645052986-6",
-   "t": "2026-12-30T22:15:24.009000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 64x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3088.66, 6814.58, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2326\nplayerDiscord : 833353032388837406\nplayerName : JumpyTurtle1150\nplayerCharacter : Aiden Zéphyr\nplayerId : 82429\nitemId : oil",
-   "nom": "Aiden Zéphyr",
-   "quantite": 64,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13847)",
-   "champs": {
-    "position": "-3088.66, 6814.58, 44.73",
-    "targetposition": "-3089.68, 6814.50, 43.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "2326",
-    "playerdiscord": "833353032388837406",
-    "playername": "JumpyTurtle1150",
-    "playercharacter": "Aiden Zéphyr",
-    "playerid": "82429",
     "itemid": "oil"
    }
   }
