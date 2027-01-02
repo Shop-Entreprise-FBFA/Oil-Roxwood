@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-02T03:05:27.090223+00:00",
+ "maj": "2027-01-02T03:07:27.242020+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588755472280846360",
+   "t": "2027-01-02T03:07:02.241000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 745x Pétrole Raffiné pour 7450$ par Hugo Dumont. 3725$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 745,
+   "montant": 7450,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588752443326468284-0",
    "t": "2027-01-02T02:55:00.082000+00:00",
@@ -94375,30 +94391,6 @@
     "playercharacter": "Soren Valteris",
     "playerid": "24575",
     "itemid": "refinedoil"
-   }
-  },
-  {
-   "id": "1587958047307993277-0",
-   "t": "2026-12-30T22:18:21.312000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\ndépot de 61x Pétrole Brut dans le coffre de l'entreprise (Oil RoxWood) (13838)\nposition : -1842.88, 6520.79, 16.71\ntargetPosition : -1842.58, 6521.16, 15.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2354\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nitemId : oil",
-   "nom": "Carter Collins",
-   "quantite": 61,
-   "montant": null,
-   "type": "coffre_depot",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13838)",
-   "champs": {
-    "position": "-1842.88, 6520.79, 16.71",
-    "targetposition": "-1842.58, 6521.16, 15.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "2354",
-    "playerdiscord": "1062350711695888444",
-    "playername": "BluntFish7744",
-    "playercharacter": "Carter Collins",
-    "playerid": "186233",
-    "itemid": "oil"
    }
   }
  ]
