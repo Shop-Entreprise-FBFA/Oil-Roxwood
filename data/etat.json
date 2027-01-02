@@ -11305,6 +11305,20 @@
  "sheets": {
   "rh": [
    {
+    "nom": "Yuri Diaz",
+    "grade": "Intérimaire",
+    "tel": "555 638 149",
+    "rib": "515862",
+    "idU": "170328",
+    "arrivee": "2027-01-02",
+    "discord": "1393258389076705332",
+    "avert": "",
+    "contrat": false,
+    "recrut": "Marco Bellini",
+    "dernierService": "",
+    "flagOut": false
+   },
+   {
     "nom": "Edouardo Lqn",
     "grade": "Intérimaire",
     "tel": "555892111",
@@ -84717,14 +84731,14 @@
   }
  },
  "_cid": "bot",
- "_maj": 1798853565436,
+ "_maj": 1798853606377,
  "_rev": "rw3n28m6za8-mydqymig",
  "_majSec": {
   "fer": 1798725025457,
   "fact": 1798824629411,
   "users": 1798499764726,
   "weeks": 1798470681093,
-  "sheets": 1798844712777,
+  "sheets": 1798853606377,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
   "journal": 1798844712777,
@@ -84741,7 +84755,7 @@
   "primesExtra": 1798470681093,
   "quotasComHist": 1798470681093,
   "profils": 1798488321618,
-  "_tables": 1798853565436,
+  "_tables": 1798853606377,
   "_permsFix1": 1798470681093,
   "_rolesFix4": 1788489352546,
   "_rolesFix77": 1798470681093,
@@ -84749,7 +84763,7 @@
   "_affFix1": 1798470681093,
   "produits": 1798470681093,
   "_prodFix1": 1798470681093,
-  "_recruesIgnore": 1798832858027,
+  "_recruesIgnore": 1798853606377,
   "ventesAlias": 1796408983490,
   "_ventesIgnore": 1796408983490,
   "_avertVus": 1796408983490,
@@ -100510,17 +100524,6 @@
   ],
   "oilroxwood_recrues": [
    {
-    "id": 1797180784111,
-    "nom": "martin dubos",
-    "discord": "1492972251035861225",
-    "tel": "555-576-236",
-    "rib": "572689",
-    "idU": "388018",
-    "grade": "Intérimaire",
-    "recrut": "Marco Bellini",
-    "arrivee": "2026-12-13"
-   },
-   {
     "id": 1797189554092,
     "nom": "edoardo cruz",
     "discord": "599592683048009749",
@@ -101168,6 +101171,17 @@
     "grade": "Intérimaire",
     "recrut": "Aiden Zéphyr",
     "arrivee": "2027-01-01"
+   },
+   {
+    "id": 1798853605763,
+    "nom": "Yuri Diaz",
+    "discord": "1393258389076705332",
+    "tel": "555 638 149",
+    "rib": "515862",
+    "idU": "170328",
+    "grade": "Intérimaire",
+    "recrut": "Marco Bellini",
+    "arrivee": "2027-01-02"
    }
   ],
   "oilroxwood_absences": [
@@ -106731,7 +106745,6 @@
  "_affFix1": true,
  "_prodFix1": true,
  "_recruesIgnore": [
-  "1793036677472",
   "1793047817319",
   "1793056613438",
   "1793058964853",
@@ -106930,7 +106943,8 @@
   "1798672969369",
   "1798809835100",
   "1798827910764",
-  "1798832852805"
+  "1798832852805",
+  "1798853605763"
  ],
  "_signeVus": [
   "1789477305650",
