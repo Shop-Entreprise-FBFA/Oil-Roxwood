@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-02T01:35:28.365577+00:00",
+ "maj": "2027-01-02T01:37:27.693333+00:00",
  "salon": "1247565070423167100",
  "fenetreJours": 3,
  "coffres": [
@@ -18,6 +18,22 @@
   "entreprise (Oil RoxWood) (13849)"
  ],
  "messages": [
+  {
+   "id": "1588732578515517485",
+   "t": "2027-01-02T01:36:03.942000+00:00",
+   "auteur": "Logs - Vente run",
+   "texte": "Vente run\nVente de 745x Pétrole Raffiné pour 7450$ par Hugo Dumont. 3725$ pour la société\nitemId : refinedoil\njobId : 76\njobName : Oil RoxWood",
+   "nom": null,
+   "quantite": 745,
+   "montant": 7450,
+   "type": "vente",
+   "salon": "1245400913473179729",
+   "champs": {
+    "itemid": "refinedoil",
+    "jobid": "76",
+    "jobname": "Oil RoxWood"
+   }
+  },
   {
    "id": "1588729544637030535-0",
    "t": "2027-01-02T01:24:00.609000+00:00",
@@ -94407,30 +94423,6 @@
    "champs": {
     "position": "-1842.61, 6520.72, 16.73",
     "targetposition": "-1842.58, 6521.16, 15.75",
-    "jobid": "76",
-    "jobname": "Oil RoxWood",
-    "playernetid": "2354",
-    "playerdiscord": "1062350711695888444",
-    "playername": "BluntFish7744",
-    "playercharacter": "Carter Collins",
-    "playerid": "186233",
-    "itemid": "oil"
-   }
-  },
-  {
-   "id": "1587956294952812682-0",
-   "t": "2026-12-30T22:11:23.518000+00:00",
-   "auteur": "Logs - Coffre",
-   "texte": "Coffre\na retiré 61x Pétrole Brut du coffre de l'entreprise (Oil RoxWood) (13847)\nposition : -3089.66, 6814.56, 44.73\ntargetPosition : -3089.68, 6814.50, 43.75\njobId : 76\njobName : Oil RoxWood\nplayerNetId : 2354\nplayerDiscord : 1062350711695888444\nplayerName : BluntFish7744\nplayerCharacter : Carter Collins\nplayerId : 186233\nitemId : oil",
-   "nom": "Carter Collins",
-   "quantite": 61,
-   "montant": null,
-   "type": "coffre_retrait",
-   "salon": "1245400913066066099",
-   "coffre": "entreprise (Oil RoxWood) (13847)",
-   "champs": {
-    "position": "-3089.66, 6814.56, 44.73",
-    "targetposition": "-3089.68, 6814.50, 43.75",
     "jobid": "76",
     "jobname": "Oil RoxWood",
     "playernetid": "2354",
