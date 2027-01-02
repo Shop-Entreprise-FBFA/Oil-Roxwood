@@ -18484,6 +18484,27 @@
     "client": "Citoyen ⚡",
     "quantite": 300,
     "qui": "Carter Collins"
+   },
+   {
+    "date": "2027-01-02",
+    "client": "White Ghost",
+    "quantite": 334,
+    "qui": "Carter Collins",
+    "fact": 253280
+   },
+   {
+    "date": "2027-01-02",
+    "client": "White Ghost",
+    "quantite": 333,
+    "qui": "Aiden Zéphyr",
+    "fact": 253280
+   },
+   {
+    "date": "2027-01-02",
+    "client": "White Ghost",
+    "quantite": 333,
+    "qui": "Diego Herrera",
+    "fact": 253280
    }
   ],
   "collection": [
@@ -19936,7 +19957,8 @@
     "tel": "555-187-07",
     "rib": "",
     "type": "",
-    "salon": "1588837400963055649"
+    "salon": "1588837400963055649",
+    "lastCmd": "2027-01-02"
    },
    {
     "nom": "Prestige Immo",
@@ -21208,8 +21230,31 @@
     "prix": 150
    }
   ],
-  "compteur": 253280,
+  "compteur": 253281,
   "factures": [
+   {
+    "num": 253280,
+    "date": "2027-01-02",
+    "client": "White Ghost",
+    "emetteur": "Carter Collins, Aiden Zéphyr, Diego Herrera",
+    "postop": false,
+    "lignes": [
+     {
+      "ref": "CMD",
+      "qte": 1000,
+      "tva": 0,
+      "pu": 180,
+      "ht": 180000,
+      "ttc": 180000,
+      "desc": "bidons d'essence "
+     }
+    ],
+    "offert": 0,
+    "ht": 180000,
+    "ttc": 180000,
+    "poids": 2000,
+    "statut": "attente"
+   },
    {
     "num": 253279,
     "date": "2027-01-01",
@@ -84739,14 +84784,14 @@
   }
  },
  "_cid": "ivw4g8984s",
- "_maj": 1798881804442,
- "_rev": "irctdxqfg7-mye7s8pd",
+ "_maj": 1798881816718,
+ "_rev": "1kyhu2a3um1h-mye7scnb",
  "_majSec": {
   "fer": 1798725025457,
-  "fact": 1798881804442,
+  "fact": 1798881816681,
   "users": 1798499764726,
   "weeks": 1798470681093,
-  "sheets": 1798853606377,
+  "sheets": 1798881816681,
   "_qcFix1": 1798470681093,
   "_wkFix1": 1798470681093,
   "journal": 1798844712777,
@@ -88580,13 +88625,13 @@
   }
  ],
  "_statsPub": {
-  "maj": "2027-01-02T09:23:30.962Z",
+  "maj": "2027-01-02T09:23:36.071Z",
   "semaine": 53,
   "totalBarils": 176607,
   "ca": 883035,
   "objectif": 375000,
   "effectif": 101,
-  "clientsServis": 262,
+  "clientsServis": 263,
   "theme": "",
   "top3": [
    {
